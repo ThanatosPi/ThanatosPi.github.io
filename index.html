@@ -5,17 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Sebastián Vidal · Software</title>
 <meta name="description" content="Emiliano Sebastián Vidal Merino: estudiante de Ingeniería en Software. Apps Android y full-stack, datos y agentes de IA.">
-<meta name="theme-color" content="#07060f">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2307060f'/%3E%3Cpath d='M7 9h18L16 25z' fill='none' stroke='%23ff2bd6' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#070604">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23070604'/%3E%3Cpath d='M7 9h18L16 25z' fill='none' stroke='%23e6b422' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#07060f; --bg-2:#0d0b1c;
-  --ink:#f3f1ff; --ink-2:#bdb8dd; --ink-3:#8c86b3;
-  --cyan:#22e4ff; --magenta:#ff2bd6; --violet:#8f80ff; --amber:#ffb02e;
-  --glass:rgba(22,18,48,.56); --glass-strong:rgba(14,11,32,.74);
+  --bg:#070604; --bg-2:#0e0c07;
+  --ink:#f7f1e1; --ink-2:#d2c7a8; --ink-3:#9d9172;
+  --cyan:#f7d88c; --magenta:#e6b422; --violet:#c9a45c; --amber:#ffb02e;
+  --glass:rgba(22,19,12,.56); --glass-strong:rgba(14,12,7,.74);
   --edge:rgba(255,255,255,.09); --edge-top:rgba(255,255,255,.16);
   --display:"Unbounded", "Segoe UI Variable Display", system-ui, sans-serif;
   --body:-apple-system, BlinkMacSystemFont, "Segoe UI Variable Text", "Segoe UI", Inter, Roboto, system-ui, sans-serif;
@@ -27,12 +27,12 @@ html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav-h) + 1rem);backgro
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{margin:0;color:var(--ink);font:400 1.0625rem/1.6 var(--body);-webkit-font-smoothing:antialiased;
   background:
-    radial-gradient(70rem 40rem at 110% 30%, rgba(143,128,255,.10), transparent 60%),
-    radial-gradient(60rem 40rem at -10% 70%, rgba(34,228,255,.07), transparent 60%),
-    radial-gradient(60rem 40rem at 50% 110%, rgba(255,43,214,.08), transparent 60%),
+    radial-gradient(70rem 40rem at 110% 30%, rgba(201,164,92,.10), transparent 60%),
+    radial-gradient(60rem 40rem at -10% 70%, rgba(247,216,140,.07), transparent 60%),
+    radial-gradient(60rem 40rem at 50% 110%, rgba(230,180,34,.08), transparent 60%),
     var(--bg);
   background-attachment:fixed;overflow-x:hidden}
-::selection{background:var(--magenta);color:#fff}
+::selection{background:var(--magenta);color:#0b0904}
 a{color:inherit}
 :focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:8px}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -53,7 +53,7 @@ a{color:inherit}
   display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:0 .6rem 0 1.1rem;
   border-radius:1.1rem;background:var(--glass-strong)}
 .brand{display:flex;align-items:center;gap:.6rem;text-decoration:none;font:700 .95rem/1 var(--display);letter-spacing:-.01em}
-.brand svg{width:1.5rem;height:1.5rem;filter:drop-shadow(0 0 6px rgba(255,43,214,.7))}
+.brand svg{width:1.5rem;height:1.5rem;filter:drop-shadow(0 0 6px rgba(230,180,34,.7))}
 .links{position:relative;display:flex;gap:.25rem}
 .links a{position:relative;z-index:1;text-decoration:none;font:600 .9rem/1 var(--body);color:var(--ink-2);padding:.7rem .95rem;border-radius:.7rem;transition:color .2s}
 .links a:hover,.links a[aria-current="true"]{color:var(--ink)}
@@ -61,30 +61,30 @@ a{color:inherit}
   box-shadow:inset 0 1px 0 rgba(255,255,255,.1);opacity:0;transition:opacity .3s var(--out);pointer-events:none}
 .seg{position:relative;display:flex;padding:3px;border-radius:.8rem;background:rgba(0,0,0,.35);border:1px solid var(--edge)}
 .seg .thumb{position:absolute;top:3px;bottom:3px;left:0;width:0;border-radius:.6rem;
-  background:linear-gradient(135deg,var(--magenta),#b43cff);box-shadow:0 0 18px -2px rgba(255,43,214,.75)}
+  background:linear-gradient(135deg,var(--magenta),#f5cf5c);box-shadow:0 0 18px -2px rgba(230,180,34,.75)}
 .seg button{position:relative;z-index:1;appearance:none;border:0;background:none;cursor:pointer;
   font:700 .78rem/1 var(--display);letter-spacing:.04em;color:var(--ink-2);padding:.6rem .8rem;border-radius:.6rem;transition:color .25s}
-.seg button[aria-pressed="true"]{color:#fff}
+.seg button[aria-pressed="true"]{color:#0b0904}
 .progress{position:absolute;left:1.1rem;right:1.1rem;bottom:0;height:2px;border-radius:2px;transform-origin:0 50%;transform:scaleX(0);
-  background:linear-gradient(90deg,var(--cyan),var(--violet),var(--magenta));box-shadow:0 0 10px rgba(255,43,214,.7)}
+  background:linear-gradient(90deg,var(--cyan),var(--violet),var(--magenta));box-shadow:0 0 10px rgba(230,180,34,.7)}
 
 /* ---------- hero + city ---------- */
 .hero{position:relative;min-height:100svh;display:grid;align-items:center;padding:calc(var(--nav-h) + 3rem) 0 6rem;overflow:hidden;isolation:isolate}
 .city{position:absolute;inset:0;z-index:-1;pointer-events:none}
 .city .sky{position:absolute;inset:0;background:
-  radial-gradient(80rem 22rem at 50% 78%, rgba(255,43,214,.28), transparent 70%),
-  radial-gradient(50rem 18rem at 70% 80%, rgba(34,228,255,.18), transparent 70%),
-  linear-gradient(#07060f 30%, #120a2a 78%, #07060f)}
+  radial-gradient(80rem 22rem at 50% 78%, rgba(230,180,34,.28), transparent 70%),
+  radial-gradient(50rem 18rem at 70% 80%, rgba(247,216,140,.18), transparent 70%),
+  linear-gradient(#070604 30%, #15110a 78%, #070604)}
 .city .layer{position:absolute;left:-3%;width:106%;bottom:22%;will-change:transform}
 .city .far{height:46%;opacity:.75}
 .city .near{height:38%}
 .city .floor{position:absolute;left:-60%;right:-60%;bottom:-2%;height:44%;transform-origin:50% 100%;
   transform:perspective(420px) rotateX(64deg);
-  background-image:linear-gradient(rgba(255,43,214,.5) 1px,transparent 1px),linear-gradient(90deg,rgba(255,43,214,.42) 1px,transparent 1px);
+  background-image:linear-gradient(rgba(230,180,34,.5) 1px,transparent 1px),linear-gradient(90deg,rgba(230,180,34,.42) 1px,transparent 1px);
   background-size:64px 64px;background-position:center top;
   -webkit-mask-image:linear-gradient(transparent, #000 45%);mask-image:linear-gradient(transparent, #000 45%)}
-.city .horizon{position:absolute;left:0;right:0;bottom:22%;height:2px;background:linear-gradient(90deg,transparent,var(--magenta),var(--cyan),transparent);box-shadow:0 0 24px 4px rgba(255,43,214,.45)}
-.city .scrim{position:absolute;inset:0;background:linear-gradient(90deg, rgba(7,6,15,.92) 0%, rgba(7,6,15,.55) 45%, rgba(7,6,15,.1) 75%),linear-gradient(transparent 70%, var(--bg))}
+.city .horizon{position:absolute;left:0;right:0;bottom:22%;height:2px;background:linear-gradient(90deg,transparent,var(--magenta),var(--cyan),transparent);box-shadow:0 0 24px 4px rgba(230,180,34,.45)}
+.city .scrim{position:absolute;inset:0;background:linear-gradient(90deg, rgba(7,6,4,.92) 0%, rgba(7,6,4,.55) 45%, rgba(7,6,4,.1) 75%),linear-gradient(transparent 70%, var(--bg))}
 .city .win{transition:opacity .12s}
 
 .hero-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(2rem,5vw,5rem);align-items:center}
@@ -93,9 +93,9 @@ a{color:inherit}
 .eyebrow::before{content:"";width:1.6rem;height:2px;background:var(--cyan);box-shadow:0 0 10px var(--cyan)}
 h1{margin:0;font:800 clamp(2.9rem,8.4vw,7.2rem)/.92 var(--display);letter-spacing:-.045em}
 h1 span{display:block}
-h1 .l1{text-shadow:2px 0 rgba(255,43,214,.45),-2px 0 rgba(34,228,255,.45)}
+h1 .l1{text-shadow:2px 0 rgba(230,180,34,.45),-2px 0 rgba(247,216,140,.45)}
 h1 .l2{background:linear-gradient(95deg,var(--cyan) 0%,var(--violet) 45%,var(--magenta) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
-  filter:drop-shadow(0 0 22px rgba(255,43,214,.35));padding-bottom:.06em}
+  filter:drop-shadow(0 0 22px rgba(230,180,34,.35));padding-bottom:.06em}
 .thesis{margin:1.8rem 0 0;font-size:clamp(1.15rem,1.7vw,1.4rem);line-height:1.45;max-width:32ch;color:var(--ink);text-wrap:balance}
 .fullname{margin:.8rem 0 0;color:var(--ink-3);font-size:.95rem}
 .actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:2.2rem}
@@ -104,8 +104,8 @@ h1 .l2{background:linear-gradient(95deg,var(--cyan) 0%,var(--violet) 45%,var(--m
   transition:transform .12s ease-out, box-shadow .3s var(--out), background-color .3s}
 .btn svg{width:1.1rem;height:1.1rem;flex:none}
 .btn:active{transform:scale(.96)}
-.btn-primary{color:#fff;background:linear-gradient(135deg,var(--magenta),#9b3cff);box-shadow:0 0 0 1px rgba(255,255,255,.12) inset, 0 10px 30px -8px rgba(255,43,214,.7)}
-.btn-primary:hover{box-shadow:0 0 0 1px rgba(255,255,255,.2) inset, 0 12px 40px -6px rgba(255,43,214,.95)}
+.btn-primary{color:#0b0904;background:linear-gradient(135deg,var(--magenta),#b8860b);box-shadow:0 0 0 1px rgba(255,255,255,.12) inset, 0 10px 30px -8px rgba(230,180,34,.7)}
+.btn-primary:hover{box-shadow:0 0 0 1px rgba(255,255,255,.2) inset, 0 12px 40px -6px rgba(230,180,34,.95)}
 .btn-ghost{color:var(--ink);background:rgba(255,255,255,.06);border-color:var(--edge);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
 .btn-ghost:hover{background:rgba(255,255,255,.1)}
 
@@ -114,18 +114,18 @@ h1 .l2{background:linear-gradient(95deg,var(--cyan) 0%,var(--violet) 45%,var(--m
 .idcard{position:relative;width:min(25rem,100%);aspect-ratio:1.58;padding:1.35rem 1.45rem;border-radius:1.4rem;overflow:hidden;
   display:flex;flex-direction:column;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;
   transform-style:preserve-3d;will-change:transform;
-  background:linear-gradient(140deg,rgba(40,30,90,.72),rgba(18,12,44,.78));
+  background:linear-gradient(140deg,rgba(42,34,14,.72),rgba(18,15,8,.78));
   -webkit-backdrop-filter:blur(26px) saturate(170%);backdrop-filter:blur(26px) saturate(170%);
   border:1px solid rgba(255,255,255,.14);
-  box-shadow:0 40px 80px -30px rgba(0,0,0,.9), 0 0 0 1px rgba(255,43,214,.25), 0 0 60px -10px rgba(255,43,214,.45)}
+  box-shadow:0 40px 80px -30px rgba(0,0,0,.9), 0 0 0 1px rgba(230,180,34,.25), 0 0 60px -10px rgba(230,180,34,.45)}
 .idcard.grab{cursor:grabbing}
 .idcard .sheen{position:absolute;inset:-1px;pointer-events:none;mix-blend-mode:screen;opacity:.55;
   background:
     radial-gradient(28rem 16rem at var(--gx,30%) var(--gy,20%), rgba(255,255,255,.22), transparent 55%),
-    linear-gradient(115deg, transparent 20%, rgba(34,228,255,.18) 38%, rgba(255,43,214,.2) 52%, rgba(255,176,46,.14) 64%, transparent 80%);
+    linear-gradient(115deg, transparent 20%, rgba(247,216,140,.18) 38%, rgba(230,180,34,.2) 52%, rgba(255,176,46,.14) 64%, transparent 80%);
   background-size:100% 100%, 220% 220%;background-position:0 0, var(--hx,40%) 50%}
 .id-top{display:flex;align-items:center;gap:.6rem;font:700 .8rem/1 var(--display);letter-spacing:.02em;color:var(--ink-2)}
-.id-top svg{width:1.6rem;height:1.6rem;filter:drop-shadow(0 0 6px rgba(255,43,214,.8))}
+.id-top svg{width:1.6rem;height:1.6rem;filter:drop-shadow(0 0 6px rgba(230,180,34,.8))}
 .id-top .chip{margin-left:auto;width:2.4rem;height:1.8rem;border-radius:.4rem;
   background:linear-gradient(135deg,#ffd58a,#c98a1c);box-shadow:inset 0 0 0 1px rgba(0,0,0,.25);
   background-image:linear-gradient(90deg,transparent 45%,rgba(0,0,0,.25) 45% 55%,transparent 55%),linear-gradient(transparent 45%,rgba(0,0,0,.25) 45% 55%,transparent 55%),linear-gradient(135deg,#ffd58a,#c98a1c)}
@@ -141,7 +141,7 @@ h1 .l2{background:linear-gradient(95deg,var(--cyan) 0%,var(--violet) 45%,var(--m
 .block{position:relative;padding:clamp(5rem,10vw,8.5rem) 0}
 .sec-head{display:grid;grid-template-columns:auto 1fr;gap:.2rem 1.2rem;align-items:end;margin-bottom:clamp(2.5rem,5vw,4rem)}
 .sec-head .num{grid-row:span 2;font:800 clamp(2.8rem,6vw,4.6rem)/.85 var(--display);letter-spacing:-.05em;
-  color:transparent;-webkit-text-stroke:1.5px rgba(255,43,214,.75);filter:drop-shadow(0 0 10px rgba(255,43,214,.35))}
+  color:transparent;-webkit-text-stroke:1.5px rgba(230,180,34,.75);filter:drop-shadow(0 0 10px rgba(230,180,34,.35))}
 .sec-head h2{margin:0;font:800 clamp(2rem,4.6vw,3.4rem)/1 var(--display);letter-spacing:-.035em}
 .sec-head p{margin:0;color:var(--ink-2)}
 
@@ -170,22 +170,22 @@ h1 .l2{background:linear-gradient(95deg,var(--cyan) 0%,var(--violet) 45%,var(--m
 .demo-cap{margin:0;display:flex;align-items:center;gap:.5rem;font-size:.8rem;color:var(--ink-3)}
 .off-dot{width:.5rem;height:.5rem;border-radius:50%;background:var(--amber);box-shadow:0 0 8px var(--amber);flex:none}
 .phone{position:relative;width:min(21.5rem,100%);padding:.6rem;border-radius:2.7rem;
-  background:linear-gradient(150deg,#2c2552,#0f0b22 60%);
+  background:linear-gradient(150deg,#2f2714,#100d07 60%);
   box-shadow:0 0 0 1px rgba(255,255,255,.12) inset, 0 40px 80px -30px rgba(0,0,0,.9), 0 0 60px -18px color-mix(in srgb, var(--acc) 70%, transparent)}
 .phone-bar{display:flex;align-items:center;justify-content:space-between;padding:.55rem 1.4rem .35rem;font:650 .72rem/1 var(--body);color:var(--ink-2)}
-.phone-bar .cam{width:.7rem;height:.7rem;border-radius:50%;background:#05040c;box-shadow:0 0 0 2px #1a1534}
+.phone-bar .cam{width:.7rem;height:.7rem;border-radius:50%;background:#050403;box-shadow:0 0 0 2px #1b160b}
 .sig{display:flex;align-items:flex-end;gap:2px;height:.7rem}
 .sig i{width:3px;background:var(--ink-2);border-radius:1px}
 .sig i:nth-child(1){height:35%}.sig i:nth-child(2){height:65%}.sig i:nth-child(3){height:100%}
 .sig.off i{background:rgba(255,255,255,.18)}
-.screen{border-radius:2.1rem;background:#0a0817;min-height:33rem;padding:1.2rem 1rem 1.1rem;display:flex;flex-direction:column;gap:.75rem;overflow:hidden;
+.screen{border-radius:2.1rem;background:#0a0805;min-height:33rem;padding:1.2rem 1rem 1.1rem;display:flex;flex-direction:column;gap:.75rem;overflow:hidden;
   box-shadow:inset 0 0 0 1px rgba(255,255,255,.05)}
 .app-title{margin:0;font:800 1.35rem/1 var(--display);letter-spacing:-.03em}
 .app-sub{margin:-.35rem 0 .2rem;font-size:.82rem;color:var(--ink-3)}
 .app-btn{appearance:none;cursor:pointer;border:1px solid var(--edge);background:rgba(255,255,255,.07);color:var(--ink);
   font:650 .85rem/1 var(--body);padding:.75rem .9rem;border-radius:.8rem;transition:transform .1s ease-out, background .2s;-webkit-tap-highlight-color:transparent}
 .app-btn:active{transform:scale(.96)}
-.app-btn.primary{background:var(--acc);border-color:transparent;color:#07060f;box-shadow:0 0 18px -6px var(--acc)}
+.app-btn.primary{background:var(--acc);border-color:transparent;color:#070604;box-shadow:0 0 18px -6px var(--acc)}
 .app-btn.ghost{background:transparent}
 .app-btn:disabled{opacity:.4;cursor:default}
 
@@ -205,7 +205,7 @@ h1 .l2{background:linear-gradient(95deg,var(--cyan) 0%,var(--violet) 45%,var(--m
   transition:background .2s, border-color .2s, transform .1s ease-out;-webkit-tap-highlight-color:transparent}
 .rec:active{transform:scale(.98)}
 .rec[aria-pressed="true"]{border-color:color-mix(in srgb, var(--acc) 55%, transparent);background:color-mix(in srgb, var(--acc) 9%, transparent)}
-.rec .tag{grid-row:span 2;font:800 .62rem/1 var(--display);letter-spacing:.04em;padding:.4rem .45rem;border-radius:.45rem;color:#07060f}
+.rec .tag{grid-row:span 2;font:800 .62rem/1 var(--display);letter-spacing:.04em;padding:.4rem .45rem;border-radius:.45rem;color:#070604}
 .tag.liq{background:var(--magenta)}.tag.ret{background:var(--cyan)}.tag.res{background:var(--amber)}
 .rec b{font-size:.88rem}
 .rec small{grid-column:2;font-size:.74rem;color:var(--ink-3)}
@@ -225,15 +225,15 @@ h1 .l2{background:linear-gradient(95deg,var(--cyan) 0%,var(--violet) 45%,var(--m
 .rail .ends b{color:var(--ink-2);font-weight:650}
 .dec{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
 .stamp{font-size:.78rem;font-weight:650;padding:.6rem .7rem;border-radius:.7rem}
-.stamp.ok{color:var(--cyan);background:rgba(34,228,255,.1);border:1px solid rgba(34,228,255,.35)}
-.stamp.no{color:var(--magenta);background:rgba(255,43,214,.1);border:1px solid rgba(255,43,214,.35)}
+.stamp.ok{color:var(--cyan);background:rgba(247,216,140,.1);border:1px solid rgba(247,216,140,.35)}
+.stamp.no{color:var(--magenta);background:rgba(230,180,34,.1);border:1px solid rgba(230,180,34,.35)}
 
 /* Registro IS */
 .people{list-style:none;margin:0;padding:0;display:grid;gap:.4rem}
 .people li{display:flex;align-items:center;justify-content:space-between;gap:.6rem;padding:.5rem .55rem .5rem .8rem;border-radius:.85rem;background:rgba(255,255,255,.04);border:1px solid var(--edge);font-size:.86rem}
 .mark{appearance:none;cursor:pointer;border:1px solid var(--edge);background:transparent;color:var(--ink-3);font:700 .72rem/1 var(--body);padding:.5rem .6rem;border-radius:.6rem;min-width:5.4rem;transition:background .2s, color .2s, border-color .2s, transform .1s ease-out}
 .mark:active{transform:scale(.95)}
-.mark[aria-pressed="true"]{background:var(--acc);border-color:transparent;color:#07060f}
+.mark[aria-pressed="true"]{background:var(--acc);border-color:transparent;color:#070604}
 .row-btns{display:grid;grid-template-columns:1.4fr 1fr;gap:.5rem}
 .queue-box{padding:.7rem .8rem;border-radius:1rem;background:rgba(255,255,255,.04);border:1px solid var(--edge)}
 .q-head{margin:0 0 .45rem;display:flex;justify-content:space-between;font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-2)}
@@ -267,13 +267,99 @@ h1 .l2{background:linear-gradient(95deg,var(--cyan) 0%,var(--violet) 45%,var(--m
 .chat{display:flex;flex-direction:column;gap:.45rem;max-height:13rem;overflow:auto;scrollbar-width:thin}
 .msg{max-width:88%;padding:.55rem .75rem;border-radius:.9rem;font-size:.84rem;line-height:1.45;animation:paneIn .3s var(--out)}
 .msg.bot{align-self:flex-start;background:rgba(255,255,255,.07);border-bottom-left-radius:.3rem}
-.msg.me{align-self:flex-end;background:var(--acc);color:#07060f;font-weight:600;border-bottom-right-radius:.3rem}
+.msg.me{align-self:flex-end;background:var(--acc);color:#070604;font-weight:600;border-bottom-right-radius:.3rem}
 .chips{display:flex;flex-wrap:wrap;gap:.35rem}
 .chips button{appearance:none;cursor:pointer;border:1px solid color-mix(in srgb, var(--acc) 45%, transparent);background:color-mix(in srgb, var(--acc) 10%, transparent);color:var(--ink);font:600 .74rem/1.2 var(--body);padding:.45rem .65rem;border-radius:999px;transition:transform .1s ease-out}
 .chips button:active{transform:scale(.95)}
 .ask{display:flex;gap:.5rem}
 .ask input{flex:1;min-width:0;font:inherit;font-size:.86rem;color:var(--ink);background:rgba(0,0,0,.3);border:1px solid var(--edge);border-radius:.8rem;padding:.65rem .8rem}
 .ask input:focus{outline:2px solid var(--acc);outline-offset:1px}
+
+/* CODE128 */
+.co-form{gap:.9rem}
+.co-fields{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.co-fields label{display:grid;gap:.3rem;font-size:.72rem;font-weight:650;color:var(--ink-3)}
+.co-fields input{min-width:0;font:inherit;font-size:.9rem;font-weight:500;color:var(--ink);background:rgba(0,0,0,.3);border:1px solid var(--edge);border-radius:.7rem;padding:.55rem .7rem;color-scheme:dark}
+.co-fields input:focus{outline:2px solid var(--acc);outline-offset:1px}
+.barcode{border-radius:.6rem;overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.1), 0 0 30px -12px var(--acc)}
+.barcode svg,.finder-code svg{display:block;width:100%;height:4.2rem}
+.payload{margin:0;font:600 .82rem/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.06em;color:var(--ink-2);word-break:break-all;text-align:center}
+.payload mark{background:none;color:var(--acc);font-weight:800}
+.co-err{margin:0;font-size:.78rem;color:var(--acc)}
+.phone.short .screen{min-height:0}
+.finder{position:relative;padding:1.4rem 1rem;border-radius:1rem;background:#000;overflow:hidden}
+.finder::before{content:"";position:absolute;inset:.55rem;border:2px solid color-mix(in srgb, var(--acc) 70%, transparent);border-radius:.6rem;
+  -webkit-mask:linear-gradient(#000 0 0) top left/1.2rem 1.2rem no-repeat, linear-gradient(#000 0 0) top right/1.2rem 1.2rem no-repeat, linear-gradient(#000 0 0) bottom left/1.2rem 1.2rem no-repeat, linear-gradient(#000 0 0) bottom right/1.2rem 1.2rem no-repeat;
+          mask:linear-gradient(#000 0 0) top left/1.2rem 1.2rem no-repeat, linear-gradient(#000 0 0) top right/1.2rem 1.2rem no-repeat, linear-gradient(#000 0 0) bottom left/1.2rem 1.2rem no-repeat, linear-gradient(#000 0 0) bottom right/1.2rem 1.2rem no-repeat}
+.finder-code{opacity:.9}
+.finder-code svg{height:3.2rem;border-radius:.3rem}
+.finder.read::before{border-color:#7dffa8;transition:border-color .2s}
+.laser{position:absolute;top:.9rem;bottom:.9rem;left:0;width:2px;background:var(--acc);box-shadow:0 0 12px 3px var(--acc);opacity:0}
+.finder.sweep .laser{animation:sweep .7s var(--out) 1}
+@keyframes sweep{0%{left:8%;opacity:1}100%{left:92%;opacity:.2}}
+.decoded{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:.4rem;min-height:5.6rem}
+.decoded div{padding:.5rem .6rem;border-radius:.7rem;background:rgba(255,255,255,.045);border:1px solid var(--edge);animation:paneIn .3s var(--out)}
+.decoded dt{font-size:.66rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
+.decoded dd{margin:.15rem 0 0;font:750 1rem/1.1 var(--display);font-variant-numeric:tabular-nums}
+.co-empty{grid-column:1 / -1;margin:auto 0;font-size:.8rem;color:var(--ink-3);text-align:center}
+.linkish{appearance:none;border:0;background:none;padding:0;cursor:pointer;font:inherit;font-weight:700;color:var(--acc);text-decoration:none;letter-spacing:0;text-transform:none}
+.linkish:hover{text-decoration:underline;text-underline-offset:3px}
+
+/* certifications */
+.certs{margin-top:clamp(2.5rem,5vw,4rem)}
+.certs-head{display:flex;justify-content:space-between;align-items:end;gap:1rem 2rem;flex-wrap:wrap;margin-bottom:1.2rem}
+.certs-head h3{margin:0;font:800 clamp(1.5rem,2.6vw,2rem)/1 var(--display);letter-spacing:-.03em}
+.certs-head p{margin:0;max-width:46ch;color:var(--ink-3);font-size:.92rem}
+.cert-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(16.5rem,1fr));gap:1rem}
+.cert{display:flex;flex-direction:column;overflow:hidden;border-color:color-mix(in srgb, var(--acc) 20%, transparent);transition:border-color .25s, transform .25s var(--out)}
+.cert:hover{border-color:color-mix(in srgb, var(--acc) 50%, transparent)}
+.cert-prev{appearance:none;border:0;padding:0;margin:0;cursor:zoom-in;display:block;aspect-ratio:16/10;width:100%;overflow:hidden;
+  background:radial-gradient(120% 90% at 50% 0%, color-mix(in srgb, var(--acc) 16%, transparent), rgba(0,0,0,.35));border-bottom:1px solid var(--edge)}
+.cert-prev img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;transition:transform .5s var(--out)}
+.cert-prev.badge img{object-fit:contain;padding:1rem}
+.cert-prev:hover img{transform:scale(1.04)}
+.cert-prev:active img{transform:scale(.98);transition-duration:.1s}
+.cert-prev:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
+.cert-prev.mono{cursor:default;display:grid;place-items:center}
+.cert-prev.mono span{font:800 3.2rem/1 var(--display);color:var(--acc);text-shadow:0 0 30px var(--acc)}
+.cert-body{display:flex;flex-direction:column;gap:.45rem;padding:1rem 1.1rem 1.1rem;flex:1}
+.cert-iss{margin:0;display:flex;align-items:center;gap:.5rem;font-size:.76rem;font-weight:700;color:var(--ink-2)}
+.iss-mark{display:inline-grid;place-items:center;min-width:1.5rem;height:1.5rem;padding:0 .3rem;border-radius:.4rem;background:var(--acc);color:#0b0904;font:800 .62rem/1 var(--display);letter-spacing:.02em}
+.cert h4,.cd-info h4{margin:0;font:750 1.02rem/1.25 var(--display);letter-spacing:-.015em;color:var(--ink)}
+.cert-meta{margin:0;font-size:.78rem;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.cert-act{margin-top:auto;padding-top:.5rem;display:flex;gap:1.1rem;flex-wrap:wrap;font-size:.82rem}
+.cert-none{color:var(--ink-3);font-size:.78rem}
+.langs{margin-top:1rem;padding:1.1rem 1.4rem;display:flex;align-items:center;gap:1rem 2.4rem;flex-wrap:wrap}
+.langs h3{margin:0;font:700 1.05rem/1.2 var(--display);letter-spacing:-.02em}
+.langs dl{margin:0;display:flex;gap:.6rem 2rem;flex-wrap:wrap}
+.langs dl div{display:flex;gap:.5rem}
+.langs dt{font-weight:700}.langs dd{margin:0;color:var(--ink-2)}
+
+/* certificate dialog: materializes out of the pressed card */
+.cert-dlg{border:0;padding:0;background:transparent;max-width:none;max-height:none;width:100vw;height:100dvh;margin:0;display:none;place-items:center;overflow:auto}
+.cert-dlg[open]{display:grid}
+.cert-dlg::backdrop{background:rgba(5,4,2,0);-webkit-backdrop-filter:blur(0);backdrop-filter:blur(0);transition:background .3s, backdrop-filter .3s, -webkit-backdrop-filter .3s}
+.cert-dlg.on::backdrop{background:rgba(5,4,2,.72);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.cd-card{position:relative;width:min(58rem,calc(100vw - 2rem));margin:1rem;display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);border-radius:1.4rem;overflow:hidden;
+  background:rgba(16,13,7,.92);border:1px solid color-mix(in srgb, var(--acc) 35%, transparent);
+  box-shadow:0 50px 120px -30px rgba(0,0,0,.95), 0 0 80px -30px var(--acc), inset 0 1px 0 rgba(255,255,255,.12);
+  transform:translate(var(--dx,0),var(--dy,0)) scale(.35);opacity:0;filter:blur(10px);
+  transition:transform .42s cubic-bezier(.2,.9,.25,1.04), opacity .25s, filter .3s}
+.cert-dlg.on .cd-card{transform:none;opacity:1;filter:none}
+.cd-img{background:radial-gradient(120% 90% at 50% 0%, color-mix(in srgb, var(--acc) 14%, transparent), #000);display:grid;place-items:center;min-height:16rem}
+.cd-img img{width:100%;height:100%;max-height:78dvh;object-fit:contain;display:block}
+.cd-img.badge img{max-width:22rem;padding:2rem}
+.cd-info{padding:2rem 1.6rem 1.6rem;display:flex;flex-direction:column;gap:.7rem}
+.cd-info h4{font-size:1.35rem}
+.cd-verify{margin-top:auto;align-self:flex-start}
+.cd-verify[hidden]{display:none}
+.cd-x{position:absolute;top:.7rem;right:.7rem;z-index:1;width:2.4rem;height:2.4rem;border-radius:50%;border:1px solid var(--edge);background:rgba(0,0,0,.55);color:var(--ink);display:grid;place-items:center;cursor:pointer;
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:transform .1s ease-out}
+.cd-x:active{transform:scale(.92)}
+.cd-x svg{width:1.1rem;height:1.1rem}
+html.modal-open{overflow:hidden}
+@media (prefers-reduced-motion:reduce){.cd-card{transform:none;filter:none;transition:opacity .2s}.finder.sweep .laser{animation:none}}
+@media (max-width:720px){.cd-card{grid-template-columns:1fr}.cd-info{padding:1.3rem}}
 
 /* duo cards */
 .duo{display:grid;grid-template-columns:minmax(0,1fr);gap:1.25rem;padding-top:clamp(2.5rem,5vw,4rem);border-top:1px solid rgba(255,255,255,.06)}
@@ -289,17 +375,11 @@ h1 .l2{background:linear-gradient(95deg,var(--cyan) 0%,var(--violet) 45%,var(--m
 .area ul{list-style:none;margin:0;padding:0;display:grid;gap:.55rem}
 .area li{color:var(--ink);font-size:.97rem;display:flex;align-items:center;gap:.6rem}
 .area li::before{content:"";width:.4rem;height:.4rem;border-radius:2px;background:var(--acc);box-shadow:0 0 8px var(--acc);flex:none}
-.extra{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:1rem;margin-top:1rem}
-.extra .glass{padding:1.5rem 1.4rem}
-.extra h3{margin:0 0 1rem;font:700 1.1rem/1.2 var(--display);letter-spacing:-.02em}
-.extra dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:.6rem 1.2rem}
-.extra dt{font-weight:700;color:var(--ink);white-space:nowrap}
-.extra dd{margin:0;color:var(--ink-2)}
 
 /* contact */
 .contact{padding:clamp(6rem,12vw,10rem) 0 2.5rem;text-align:center}
 .neon{margin:0;font:800 clamp(3rem,10vw,8rem)/.95 var(--display);letter-spacing:-.05em;color:rgba(255,255,255,.12);transition:color .2s}
-.neon.lit{color:#fff;text-shadow:0 0 6px #fff, 0 0 18px var(--magenta), 0 0 42px var(--magenta), 0 0 90px rgba(255,43,214,.6)}
+.neon.lit{color:#fff;text-shadow:0 0 6px #fff, 0 0 18px var(--magenta), 0 0 42px var(--magenta), 0 0 90px rgba(230,180,34,.6)}
 .neon.lit.anim{animation:ignite 1.1s steps(1,end) 1}
 @keyframes ignite{0%{opacity:.15}8%{opacity:1}12%{opacity:.2}22%{opacity:1}28%{opacity:.35}36%,100%{opacity:1}}
 .contact .lead{font-size:clamp(1.1rem,1.6vw,1.3rem);max-width:34ch;margin:1.6rem auto 2.2rem;color:var(--ink-2)}
@@ -318,10 +398,10 @@ footer{margin-top:clamp(5rem,10vw,7rem);padding-top:1.4rem;border-top:1px solid 
 }
 @media (prefers-reduced-transparency:reduce){
   .glass,.nav,.idcard,.btn-ghost{-webkit-backdrop-filter:none;backdrop-filter:none}
-  .glass,.nav{background:#15112e}.idcard{background:#1c1640}
+  .glass,.nav{background:#16120a}.idcard{background:#1e190c}
 }
 @media (prefers-contrast:more){
-  :root{--edge:rgba(255,255,255,.4);--edge-top:rgba(255,255,255,.5);--ink-2:#e2dff5;--ink-3:#c4c0e0}
+  :root{--edge:rgba(255,255,255,.4);--edge-top:rgba(255,255,255,.5);--ink-2:#efe7d2;--ink-3:#d6caa8}
 }
 
 /* ---------- responsive ---------- */
@@ -331,8 +411,7 @@ footer{margin-top:clamp(5rem,10vw,7rem);padding-top:1.4rem;border-top:1px solid 
   .proj,.duo{grid-template-columns:1fr}
   .proj.flip .proj-text{order:0}
   .stack{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .extra{grid-template-columns:1fr}
-  .city .scrim{background:linear-gradient(rgba(7,6,15,.75), rgba(7,6,15,.55) 50%, var(--bg))}
+  .city .scrim{background:linear-gradient(rgba(7,6,4,.75), rgba(7,6,4,.55) 50%, var(--bg))}
 }
 @media (max-width:720px){
   .links{display:none}
@@ -342,8 +421,6 @@ footer{margin-top:clamp(5rem,10vw,7rem);padding-top:1.4rem;border-top:1px solid 
   body{font-size:1rem}
   .stack{grid-template-columns:1fr}
   .kpis b{font-size:1.15rem}
-  .extra dl{grid-template-columns:1fr;gap:.15rem}
-  .extra dd{margin-bottom:.7rem}
   .sec-head{grid-template-columns:1fr}
   .sec-head .num{grid-row:auto}
   .stage{justify-items:center}
@@ -355,7 +432,7 @@ footer{margin-top:clamp(5rem,10vw,7rem);padding-top:1.4rem;border-top:1px solid 
 
 <header class="nav glass">
   <a class="brand" href="#top" aria-label="Sebastián Vidal">
-    <svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg" x1="0" x2="1"><stop offset="0" stop-color="#22e4ff"/><stop offset="1" stop-color="#ff2bd6"/></linearGradient></defs><path d="M5 7h22L16 26z" fill="none" stroke="url(#lg)" stroke-width="3" stroke-linejoin="round"/></svg>
+    <svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg" x1="0" x2="1"><stop offset="0" stop-color="#f7d88c"/><stop offset="1" stop-color="#e6b422"/></linearGradient></defs><path d="M5 7h22L16 26z" fill="none" stroke="url(#lg)" stroke-width="3" stroke-linejoin="round"/></svg>
     <span>S. Vidal</span>
   </a>
   <nav class="links" aria-label="Secciones" data-i18n-aria="nav.aria">
@@ -528,14 +605,45 @@ footer{margin-top:clamp(5rem,10vw,7rem);padding-top:1.4rem;border-top:1px solid 
       </article>
 
       <!-- CODE128 -->
-      <div class="duo">
-        <article class="glass card prose rv" style="--acc:var(--magenta)" id="code128">
+      <article class="proj flip" style="--acc:var(--magenta)" id="code128">
+        <div class="proj-text prose rv">
           <p class="meta">iOS · Android · 2025–2026</p>
           <h3 data-i18n="co.title">Escáner CODE128</h3>
           <p data-i18n="co.p1">La misma app nativa dos veces, con las mismas funciones: lectura de códigos CODE128 con la cámara, decodificación de un formato propio y registro persistente.</p>
-          <ul class="tech" aria-label="Tecnologías"><li>Swift</li><li>SwiftUI</li><li>Kotlin</li><li>Jetpack Compose</li></ul>
-        </article>
-      </div>
+          <p data-i18n-html="co.p2">Un formulario web codifica peso, estatura, fecha de nacimiento y edad en un solo código, separados por <strong>00</strong>. Para que el separador no se confunda con los datos, cada 0 viaja como la letra <strong>O</strong>; la app lo parte y lo restaura al leerlo.</p>
+          <ul class="tech" aria-label="Tecnologías"><li>Swift</li><li>SwiftUI</li><li>AVFoundation</li><li>Kotlin</li><li>Jetpack Compose</li></ul>
+        </div>
+        <div class="demo-wrap rv">
+          <div class="glass browser" id="demo-co" aria-label="Demo de CODE128" data-i18n-aria="dco.aria">
+            <div class="br-head"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="br-title" data-i18n="dco.title">Formulario web</span></div>
+            <form class="br-body co-form" id="co-form">
+              <div class="co-fields">
+                <label><span data-i18n="dco.w">Peso (kg)</span><input type="number" id="co-w" min="1" max="400" step="0.1" value="60" inputmode="decimal"></label>
+                <label><span data-i18n="dco.h">Estatura (cm)</span><input type="number" id="co-h" min="30" max="260" step="1" value="165" inputmode="numeric"></label>
+                <label><span data-i18n="dco.b">Fecha de nacimiento</span><input type="date" id="co-b" value="2001-03-15" min="1900-01-01"></label>
+                <label><span data-i18n="dco.a">Edad</span><input type="number" id="co-a" min="0" max="130" step="1" value="25" inputmode="numeric"></label>
+              </div>
+              <div class="barcode" id="co-code" aria-hidden="true"></div>
+              <p class="payload" id="co-payload"></p>
+              <p class="co-err" id="co-err" role="alert" hidden></p>
+            </form>
+          </div>
+          <div class="phone short" id="demo-co-app" aria-label="App lectora de CODE128" data-i18n-aria="dco.app">
+            <div class="phone-bar" aria-hidden="true"><span>10:05</span><span class="cam"></span><span class="sig"><i></i><i></i><i></i></span></div>
+            <div class="screen">
+              <p class="app-title" data-i18n="dco.scanner">Lector</p>
+              <div class="finder" id="co-finder" aria-hidden="true"><div class="finder-code" id="co-mini"></div><span class="laser"></span></div>
+              <button type="button" class="app-btn primary" id="co-scan" data-i18n="dco.scan">Escanear código</button>
+              <dl class="decoded" id="co-out" aria-live="polite"></dl>
+              <div class="queue-box">
+                <p class="q-head"><span data-i18n="dco.log">Registro</span> <button type="button" class="linkish" id="co-clear" data-i18n="dco.clear">Borrar</button></p>
+                <ul class="q-list" id="co-log"></ul>
+              </div>
+            </div>
+          </div>
+          <p class="demo-cap"><span class="off-dot" aria-hidden="true"></span><span data-i18n="dco.hint">Cambia un dato y escanea: la app lee las barras, no el texto.</span></p>
+        </div>
+      </article>
     </div>
   </section>
 
@@ -557,26 +665,34 @@ footer{margin-top:clamp(5rem,10vw,7rem);padding-top:1.4rem;border-top:1px solid 
         <div class="glass area rv" style="--acc:var(--magenta)"><h3 data-i18n="ar.i">IA aplicada</h3>
           <ul><li data-i18n="ln.i1">Agentes de IA</li><li>Claude Code</li><li>Gemini API</li><li data-i18n="ln.i4">Respaldos deterministas</li></ul></div>
       </div>
-      <div class="extra">
-        <div class="glass rv">
+      <div class="certs">
+        <header class="certs-head rv">
           <h3 data-i18n="tr.cert">Certificaciones</h3>
-          <dl>
-            <dt>Oracle</dt><dd>Agentic AI Certified Foundations Associate (2026) · Oracle Data Platform 2025 Certified Foundations Associate · Oracle Cloud Infrastructure 2025 Certified Foundations Associate</dd>
-            <dt>Oracle Academy</dt><dd>Database Foundations (2026)</dd>
-            <dt>Anthropic</dt><dd>Claude Code in Action · Claude Platform 101 · Claude Code 101 · Claude 101 · Introduction to Claude Cowork</dd>
-            <dt>IBM</dt><dd>Data Analytics for Machine Learning · Machine Learning Methods and Tools</dd>
-            <dt>Google</dt><dd data-i18n="tr.google">Certificación de Gemini para estudiantes (K12 y universitarios)</dd>
-          </dl>
-        </div>
-        <div class="glass rv">
-          <h3 data-i18n="tr.lang">Idiomas</h3>
-          <dl>
-            <dt data-i18n="tr.es">Español</dt><dd data-i18n="tr.native">Nativo</dd>
-            <dt data-i18n="tr.en">Inglés</dt><dd>C2</dd>
-            <dt data-i18n="tr.fr">Francés</dt><dd data-i18n="tr.basic">Básico, en curso</dd>
-          </dl>
-        </div>
+          <p data-i18n="cert.sub">Doce credenciales. Abre cualquiera para ver el certificado completo o verificarlo con quien lo emitió.</p>
+        </header>
+        <div class="cert-grid" id="cert-grid"></div>
+        <noscript><p>Oracle: Agentic AI Certified Foundations Associate · Oracle Data Platform 2025 Certified Foundations Associate · Oracle Cloud Infrastructure 2025 Certified Foundations Associate · Oracle Academy: Database Foundations · Anthropic: Claude Code in Action, Claude Platform 101, Introduction to Claude Cowork, Claude Code 101, Claude 101 · IBM SkillsBuild: Data Analytics for Machine Learning, Machine Learning Methods and Tools · Google: Gemini</p></noscript>
       </div>
+      <div class="glass langs rv">
+        <h3 data-i18n="tr.lang">Idiomas</h3>
+        <dl>
+          <div><dt data-i18n="tr.es">Español</dt><dd data-i18n="tr.native">Nativo</dd></div>
+          <div><dt data-i18n="tr.en">Inglés</dt><dd>C2</dd></div>
+          <div><dt data-i18n="tr.fr">Francés</dt><dd data-i18n="tr.basic">Básico, en curso</dd></div>
+        </dl>
+      </div>
+      <dialog class="cert-dlg" id="cert-dlg" aria-labelledby="cd-title">
+        <div class="cd-card">
+          <button type="button" class="cd-x" id="cd-x" aria-label="Cerrar" data-i18n-aria="cert.close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+          <div class="cd-img"><img id="cd-img" alt=""></div>
+          <div class="cd-info">
+            <p class="cert-iss" id="cd-iss"></p>
+            <h4 id="cd-title"></h4>
+            <p class="cert-meta" id="cd-meta"></p>
+            <a class="btn btn-primary cd-verify" id="cd-verify" target="_blank" rel="noopener"><span data-i18n="cert.verify">Verificar credencial</span> <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </dialog>
     </div>
   </section>
 
@@ -597,7 +713,6 @@ footer{margin-top:clamp(5rem,10vw,7rem);padding-top:1.4rem;border-top:1px solid 
       </div>
       <footer>
         <span>© 2026 Sebastián Vidal</span>
-        <span data-i18n="foot">Hecho a mano en HTML, CSS y JavaScript.</span>
       </footer>
     </div>
   </section>
@@ -673,7 +788,7 @@ footer{margin-top:clamp(5rem,10vw,7rem);padding-top:1.4rem;border-top:1px solid 
       're.c2':'La contraseña de la base cifrada se genera una sola vez y se guarda protegida por el Keystore del teléfono.',
       'bi.c1':'Sin API key el servicio responde «no disponible», y el panel contesta con su motor de reglas local.',
       'tr.cert':'Certificaciones','tr.google':'Certificación de Gemini para estudiantes (K12 y universitarios)','tr.lang':'Idiomas','tr.es':'Español','tr.native':'Nativo','tr.en':'Inglés','tr.fr':'Francés','tr.basic':'Básico, en curso',
-      'co.h':'Hablemos','co.lead':'Si algo de esto le sirve a tu equipo, escríbeme.','co.li':'Escríbeme en LinkedIn','foot':'Hecho a mano en HTML, CSS y JavaScript.'
+      'co.h':'Hablemos','co.lead':'Si algo de esto le sirve a tu equipo, escríbeme.','co.li':'Escríbeme en LinkedIn'
     },
     en: {
       skip:'Skip to content','nav.aria':'Sections','nav.pr':'Projects','nav.st':'Stack','nav.co':'Contact',
@@ -708,7 +823,7 @@ footer{margin-top:clamp(5rem,10vw,7rem);padding-top:1.4rem;border-top:1px solid 
       're.c2':'The encrypted database’s password is generated once and kept protected by the phone’s Keystore.',
       'bi.c1':'With no API key the service answers “unavailable”, and the dashboard replies with its local rules engine.',
       'tr.cert':'Certifications','tr.google':'Gemini certification for students (K12 and university)','tr.lang':'Languages','tr.es':'Spanish','tr.native':'Native','tr.en':'English','tr.fr':'French','tr.basic':'Basic, in progress',
-      'co.h':'Let’s talk','co.lead':'If any of this could help your team, get in touch.','co.li':'Message me on LinkedIn','foot':'Handmade in HTML, CSS and JavaScript.'
+      'co.h':'Let’s talk','co.lead':'If any of this could help your team, get in touch.','co.li':'Message me on LinkedIn'
     }
   };
   const store = { get(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }, set(k,v){ try { localStorage.setItem(k,v); } catch(e){} } };
@@ -735,7 +850,7 @@ footer{margin-top:clamp(5rem,10vw,7rem);padding-top:1.4rem;border-top:1px solid 
 
   /* ================= city skyline (seeded, decorative) ================= */
   let seed = 7; const rnd = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
-  const NS = 'http://www.w3.org/2000/svg', winColors = ['#22e4ff', '#ffb02e', '#ff2bd6', '#8f80ff', '#ffe9c2'];
+  const NS = 'http://www.w3.org/2000/svg', winColors = ['#f7d88c', '#ffb02e', '#e6b422', '#c9a45c', '#ffe9c2'];
   const allWins = [];
   function city(svg, H, minH, maxH, fill, winOdds, winOpacity, signs) {
     let x = -20, html = '';
@@ -754,8 +869,8 @@ footer{margin-top:clamp(5rem,10vw,7rem);padding-top:1.4rem;border-top:1px solid 
     }
     svg.innerHTML = html; allWins.push(...svg.querySelectorAll('.win'));
   }
-  city($('.city .far'), 420, 150, 380, '#120e2b', 0.16, 0.55, false);
-  city($('.city .near'), 360, 90, 300, '#08061a', 0.10, 0.9, true);
+  city($('.city .far'), 420, 150, 380, '#14110a', 0.16, 0.55, false);
+  city($('.city .near'), 360, 90, 300, '#090705', 0.10, 0.9, true);
   if (!reduce) {
     const blink = () => { const w = allWins[Math.floor(Math.random() * allWins.length)]; if (w) { const o = w.getAttribute('opacity'); w.setAttribute('opacity', '0'); setTimeout(() => w.setAttribute('opacity', o), 180 + Math.random() * 900); } setTimeout(blink, 400 + Math.random() * 1400); };
     setTimeout(blink, 1500);
@@ -879,7 +994,32 @@ footer{margin-top:clamp(5rem,10vw,7rem);padding-top:1.4rem;border-top:1px solid 
       'a.major':'Ingeniería de Software y Sistemas Computacionales, con 34 visitas. (Preparatoria es un nivel, no una carrera.)',
       'a.hour':'Aproximadamente {n} personas a las {h}:00.','a.nohour':'Sólo tengo datos de 8:00 a 18:00.',
       'a.prepa':'31 visitas de preparatoria y 81 de universidad.','a.staff':'9 docentes y 7 administrativos.',
-      'a.none':'No tengo ese dato. Puedo responder visitas totales, por carrera, por nivel o la afluencia por hora.'
+      'a.none':'No tengo ese dato. Puedo responder visitas totales, por carrera, por nivel o la afluencia por hora.',
+      'co.p2':'Un formulario web codifica peso, estatura, fecha de nacimiento y edad en un solo código, separados por <strong>00</strong>. Para que el separador no se confunda con los datos, cada 0 viaja como la letra <strong>O</strong>; la app lo parte y lo restaura al leerlo.',
+      'dco.aria':'Demo de CODE128',
+      'dco.title':'Formulario web',
+      'dco.w':'Peso (kg)',
+      'dco.h':'Estatura (cm)',
+      'dco.b':'Fecha de nacimiento',
+      'dco.a':'Edad',
+      'dco.app':'App lectora de CODE128',
+      'dco.scanner':'Lector',
+      'dco.scan':'Escanear código',
+      'dco.log':'Registro',
+      'dco.clear':'Borrar',
+      'dco.hint':'Cambia un dato y escanea: la app lee las barras, no el texto.',
+      'dco.bad':'Revisa los datos: números positivos y una fecha válida.',
+      'dco.wait':'Apunta al código y escanea.',
+      'dco.fail':'No se pudo leer el código.',
+      'dco.none':'Sin lecturas todavía',
+      'cert.sub':'Doce credenciales. Abre cualquiera para ver el certificado completo o verificarlo con quien lo emitió.',
+      'cert.open':'Expandir certificado',
+      'cert.verify':'Verificar credencial',
+      'cert.valid':'Vigente {a} – {b}',
+      'cert.issued':'Emitido en {a}',
+      'cert.nofile':'Sin archivo público',
+      'cert.close':'Cerrar',
+      'cert.es':'Curso en español'
     },
     en: {
       'demo.off':'Offline demo · sample data',
@@ -911,7 +1051,32 @@ footer{margin-top:clamp(5rem,10vw,7rem);padding-top:1.4rem;border-top:1px solid 
       'a.major':'Software and Computer Systems Engineering, with 34 visits. (High school is a level, not a major.)',
       'a.hour':'About {n} people at {h}:00.','a.nohour':'I only have data from 8:00 to 18:00.',
       'a.prepa':'31 high-school visits and 81 university visits.','a.staff':'9 teachers and 7 staff.',
-      'a.none':'I don’t have that. I can answer total visits, visits by major or level, and traffic by hour.'
+      'a.none':'I don’t have that. I can answer total visits, visits by major or level, and traffic by hour.',
+      'co.p2':'A web form packs weight, height, birth date and age into a single code, separated by <strong>00</strong>. So the separator can’t be mistaken for data, every 0 travels as the letter <strong>O</strong>; the app splits the code and restores the zeros when it reads it.',
+      'dco.aria':'CODE128 demo',
+      'dco.title':'Web form',
+      'dco.w':'Weight (kg)',
+      'dco.h':'Height (cm)',
+      'dco.b':'Birth date',
+      'dco.a':'Age',
+      'dco.app':'CODE128 reader app',
+      'dco.scanner':'Scanner',
+      'dco.scan':'Scan code',
+      'dco.log':'Log',
+      'dco.clear':'Clear',
+      'dco.hint':'Change a value and scan: the app reads the bars, not the text.',
+      'dco.bad':'Check the values: positive numbers and a valid date.',
+      'dco.wait':'Point at the code and scan.',
+      'dco.fail':'The code could not be read.',
+      'dco.none':'No scans yet',
+      'cert.sub':'Twelve credentials. Open any of them to see the full certificate or verify it with the issuer.',
+      'cert.open':'Expand certificate',
+      'cert.verify':'Verify credential',
+      'cert.valid':'Valid {a} – {b}',
+      'cert.issued':'Issued {a}',
+      'cert.nofile':'No public file',
+      'cert.close':'Close',
+      'cert.es':'Course in Spanish'
     }
   };
   Object.assign(T.es, D.es); Object.assign(T.en, D.en);
@@ -1045,8 +1210,154 @@ footer{margin-top:clamp(5rem,10vw,7rem);padding-top:1.4rem;border-top:1px solid 
     if (reset) { chat.innerHTML = ''; say(t('dbi.hello'), 'bot'); }
   }
 
+  /* ---- CODE128: real Code 128-B encoder, and a scanner that reads the bars back ---- */
+  const C128 = ('212222 222122 222221 121223 121322 131222 122213 122312 132212 221213 221312 231212 112232 122132 122231 113222 123122 123221 223211 221132 '
+    + '221231 213212 223112 312131 311222 321122 321221 312212 322112 322211 212123 212321 232121 111323 131123 131321 112313 132113 132311 211313 '
+    + '231113 231311 112133 112331 132131 113123 113321 133121 313121 211331 231131 213113 213311 213131 311123 311321 331121 312113 312311 332111 '
+    + '314111 221411 431111 111224 111422 121124 121421 141122 141221 112214 112412 122114 122411 142112 142211 241211 221114 413111 241112 134111 '
+    + '111242 121142 121241 114212 124112 124211 411212 421112 421211 212141 214121 412121 111143 111341 131141 114113 114311 411113 411311 113141 '
+    + '114131 311141 411131 211412 211214 211232').split(' ');
+  const C128_STOP = '2331112';
+  function encode128(text) {                          // -> module widths, bar first
+    const vals = [104, ...[...text].map(ch => ch.charCodeAt(0) - 32)];
+    if (vals.slice(1).some(v => v < 0 || v > 94)) throw new Error('charset');
+    const check = vals.reduce((sum, v, i) => sum + v * (i || 1), 0) % 103;
+    return [...vals, check].map(v => C128[v]).join('') + C128_STOP;
+  }
+  function decode128(widths) {                        // reads the widths like a scanner would
+    const syms = [];
+    for (let i = 0; i + 6 <= widths.length - 7; i += 6) syms.push(C128.indexOf(widths.slice(i, i + 6)));
+    if (widths.slice(-7) !== C128_STOP || syms[0] !== 104 || syms.includes(-1)) return null;
+    const data = syms.slice(1, -1);
+    const check = [104, ...data].reduce((sum, v, i) => sum + v * (i || 1), 0) % 103;
+    return check === syms.at(-1) ? data.map(v => String.fromCharCode(v + 32)).join('') : null;
+  }
+  function barsSVG(widths) {
+    const quiet = 10; let x = quiet, rects = '';
+    [...widths].forEach((w, i) => { w = +w; if (i % 2 === 0) rects += `<rect x="${x}" y="0" width="${w}" height="60"/>`; x += w; });
+    return `<svg viewBox="0 0 ${x + quiet} 60" preserveAspectRatio="none" role="img"><rect width="${x + quiet}" height="60" fill="#fff"/><g fill="#0b0904">${rects}</g></svg>`;
+  }
+  const coW = $('#co-w'), coH = $('#co-h'), coB = $('#co-b'), coA = $('#co-a'), coCode = $('#co-code'), coMini = $('#co-mini'),
+        coPay = $('#co-payload'), coErr = $('#co-err'), coOut = $('#co-out'), coLog = $('#co-log'), coScan = $('#co-scan'), coFinder = $('#co-finder');
+  let coWidths = '', coLast = null;
+  const coHistory = (() => { try { return JSON.parse(store.get('c128.log') || '[]'); } catch (e) { return []; } })();
+  const ageOn = iso => { const b = new Date(iso + 'T00:00'), n = new Date(); let a = n.getFullYear() - b.getFullYear();
+    if (n.getMonth() < b.getMonth() || (n.getMonth() === b.getMonth() && n.getDate() < b.getDate())) a--; return a; };
+  // The web form's format: fields joined with "00", every 0 inside a field sent as the letter O.
+  const fieldsToPayload = f => f.map(v => v.replace(/0/g, 'O')).join('00');
+  const payloadToFields = p => p.split('00').map(v => v.replace(/O/g, '0'));   // what the Swift app does
+  function coBuild() {
+    const w = coW.value.trim(), h = coH.value.trim(), b = coB.value, a = coA.value.trim();
+    const bad = !w || !h || !a || !/^\d{4}-\d{2}-\d{2}$/.test(b) || +w <= 0 || +h <= 0 || +a < 0 || !/^\d+(\.\d+)?$/.test(w) || !/^\d+$/.test(h) || !/^\d+$/.test(a);
+    coErr.hidden = !bad; if (bad) { coErr.textContent = t('dco.bad'); return; }
+    const [y, m, d] = b.split('-');
+    const payload = fieldsToPayload([w, h, d + m + y, a]);
+    coWidths = encode128(payload);
+    coCode.innerHTML = coMini.innerHTML = barsSVG(coWidths);
+    coPay.innerHTML = payload.replace(/00/g, '<mark>00</mark>');
+  }
+  function coDrawOut() {
+    if (!coLast) { coOut.innerHTML = `<p class="co-empty">${t('dco.wait')}</p>`; return; }
+    const [w, h, dt, a] = coLast;
+    const rows = [['dco.w', w + ' kg'], ['dco.h', h + ' cm'], ['dco.b', dt.length === 8 ? `${dt.slice(0, 2)}/${dt.slice(2, 4)}/${dt.slice(4)}` : dt], ['dco.a', a]];
+    coOut.innerHTML = rows.map(([k, v]) => `<div><dt>${t(k).replace(/\s*\(.*\)/, '')}</dt><dd>${v}</dd></div>`).join('');
+  }
+  function coDrawLog() {
+    coLog.innerHTML = coHistory.length ? coHistory.map(e => `<li><span>${e.f[0]} kg · ${e.f[1]} cm · ${e.f[3]}</span><span class="q-st done">${e.time}</span></li>`).join('')
+      : `<li class="empty">${t('dco.none')}</li>`;
+  }
+  let coBusy = false;
+  coScan.addEventListener('click', () => {
+    if (coBusy || !coWidths) return;
+    coBusy = true; coFinder.classList.remove('read'); void coFinder.offsetWidth; coFinder.classList.add('sweep');
+    setTimeout(() => {
+      coFinder.classList.remove('sweep');
+      const text = decode128(coWidths);
+      coBusy = false;
+      if (text == null) { coOut.innerHTML = `<p class="co-empty">${t('dco.fail')}</p>`; return; }
+      coLast = payloadToFields(text); coFinder.classList.add('read'); coDrawOut();
+      const now = new Date();
+      coHistory.unshift({ f: coLast, time: String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0') });
+      coHistory.length = Math.min(coHistory.length, 4);
+      store.set('c128.log', JSON.stringify(coHistory)); coDrawLog();
+    }, reduce ? 0 : 700);
+  });
+  $('#co-clear').addEventListener('click', () => { coHistory.length = 0; store.set('c128.log', '[]'); coDrawLog(); });
+  coB.addEventListener('change', () => { if (/^\d{4}-/.test(coB.value)) coA.value = Math.max(0, ageOn(coB.value)); coBuild(); });
+  [coW, coH, coA].forEach(el => el.addEventListener('input', coBuild));
+  $('#co-form').addEventListener('submit', e => e.preventDefault());
+  coA.value = ageOn(coB.value);
+  coBuild();
+  const coSync = () => { coDrawOut(); coDrawLog(); if (!coErr.hidden) coErr.textContent = t('dco.bad'); };
+
+  /* ================= certifications: cards + expandable certificate ================= */
+  const ORA = 'https://catalog-education.oracle.com/pls/certview/sharebadge?id=', SKJ = 'https://verify.skilljar.com/c/', CRED = 'https://www.credly.com/badges/';
+  const ISS = { oracle: ['Oracle', 'O', 'var(--magenta)'], academy: ['Oracle Academy', 'OA', 'var(--magenta)'], anthropic: ['Anthropic', 'A', 'var(--amber)'],
+                ibm: ['IBM SkillsBuild', 'IBM', 'var(--cyan)'], google: ['Google', 'G', 'var(--violet)'] };
+  const CERTS = [
+    { iss: 'oracle', title: 'Agentic AI Certified Foundations Associate', from: '2026-11', to: '2028-11', id: '319663649AAI26OFA', img: 'agentic-ai.jpg' },
+    { iss: 'oracle', title: 'Oracle Data Platform 2025 Certified Foundations Associate', from: '2025-06', to: '2027-06', id: '319663649OCI25DCFA', img: 'data-platform-2025.png', url: ORA + '6A68233D8CF6BEFDA32215EA8E3DBD760F17F91BC61598CBF2E11CE3D9DA80A0' },
+    { iss: 'oracle', title: 'Oracle Cloud Infrastructure 2025 Certified Foundations Associate', from: '2025-05', to: '2027-05', img: 'oci-2025.png', url: ORA + 'F6D2B289FEBE852E441CAC1E765D5BC1700E7A1F602C3E32BFCCE75B90926E1E' },
+    { iss: 'academy', title: 'Database Foundations', from: '2026-09', img: 'database-foundations.jpg', note: 'cert.es' },
+    { iss: 'anthropic', title: 'Claude Code in Action', from: '2026-08', img: 'claude-code-in-action.jpg', url: SKJ + 'sajmywrmyd7g' },
+    { iss: 'anthropic', title: 'Claude Platform 101', from: '2026-08', img: 'claude-platform-101.jpg', url: SKJ + '8qvzrz3f5urv' },
+    { iss: 'anthropic', title: 'Introduction to Claude Cowork', from: '2026-06', img: 'claude-cowork.jpg', url: SKJ + 'y86fky6ieg67' },
+    { iss: 'anthropic', title: 'Claude Code 101', from: '2026-06', img: 'claude-code-101.jpg', url: SKJ + 'nu9r35d2mvfz' },
+    { iss: 'anthropic', title: 'Claude 101', from: '2026-05', id: 'amga2t24xj33', img: 'claude-101.jpg', url: SKJ + 'amga2t24xj33' },
+    { iss: 'ibm', title: 'Data Analytics for Machine Learning', from: '2026-06', img: 'ibm-data-analytics-ml.png', url: CRED + 'f6a0de4b-54fd-4fbf-a9d2-8929e56d89a3/public_url' },
+    { iss: 'ibm', title: 'Machine Learning Methods and Tools', from: '2026-06', img: 'ibm-ml-methods.png', url: CRED + 'f47601dd-8c8f-4b0f-b179-96fd164929e3/public_url' },
+    { iss: 'google', titleKey: 'tr.google', from: '2026-05' }
+  ];
+  const ym = s => { const [y, m] = s.split('-'); return new Intl.DateTimeFormat(lang === 'es' ? 'es-MX' : 'en-US', { month: 'short', year: 'numeric' }).format(new Date(+y, +m - 1, 1)); };
+  const certTitle = c => c.titleKey ? t(c.titleKey) : c.title;
+  const certMeta = c => [c.to ? t('cert.valid', { a: ym(c.from), b: ym(c.to) }) : t('cert.issued', { a: ym(c.from) }), c.id ? 'ID ' + c.id : '', c.note ? t(c.note) : ''].filter(Boolean).join(' · ');
+  const issHTML = c => { const [name, mono] = ISS[c.iss]; return `<span class="iss-mark" aria-hidden="true">${mono}</span>${name}`; };
+  const certGrid = $('#cert-grid');
+  function drawCerts() {
+    certGrid.innerHTML = CERTS.map((c, i) => `
+      <article class="glass cert rv in" style="--acc:${ISS[c.iss][2]}">
+        ${c.img ? `<button type="button" class="cert-prev${c.img.endsWith('.png') ? ' badge' : ''}" data-cert="${i}" aria-label="${t('cert.open')}: ${certTitle(c)}"><img src="certs/${c.img}" alt="" loading="lazy" decoding="async"></button>`
+                : `<div class="cert-prev mono" aria-hidden="true"><span>${ISS[c.iss][1]}</span></div>`}
+        <div class="cert-body">
+          <p class="cert-iss">${issHTML(c)}</p>
+          <h4>${certTitle(c)}</h4>
+          <p class="cert-meta">${certMeta(c)}</p>
+          <div class="cert-act">
+            ${c.img ? `<button type="button" class="linkish" data-cert="${i}">${t('cert.open')}</button>` : `<span class="cert-none">${t('cert.nofile')}</span>`}
+            ${c.url ? `<a class="linkish" href="${c.url}" target="_blank" rel="noopener">${t('cert.verify')} <span aria-hidden="true">↗</span></a>` : ''}
+          </div>
+        </div>
+      </article>`).join('');
+  }
+  const dlg = $('#cert-dlg'), cdCard = $('.cd-card', dlg);
+  let cdFrom = null;
+  function openCert(i, from) {
+    const c = CERTS[i]; cdFrom = from;
+    $('#cd-img').src = 'certs/' + c.img; $('#cd-img').alt = certTitle(c);
+    $('#cd-img').parentElement.classList.toggle('badge', c.img.endsWith('.png'));
+    $('#cd-iss').innerHTML = issHTML(c); $('#cd-title').textContent = certTitle(c); $('#cd-meta').textContent = certMeta(c);
+    const v = $('#cd-verify'); v.hidden = !c.url; if (c.url) v.href = c.url;
+    dlg.style.setProperty('--acc', ISS[c.iss][2]);
+    // grow out of the card that was pressed (spatial consistency), and shrink back into it
+    const r = from.getBoundingClientRect();
+    dlg.style.setProperty('--dx', Math.round(r.left + r.width / 2 - innerWidth / 2) + 'px');
+    dlg.style.setProperty('--dy', Math.round(r.top + r.height / 2 - innerHeight / 2) + 'px');
+    dlg.showModal(); document.documentElement.classList.add('modal-open');
+    requestAnimationFrame(() => requestAnimationFrame(() => dlg.classList.add('on')));
+  }
+  function closeCert() {
+    if (!dlg.open) return;
+    dlg.classList.remove('on');
+    const done = () => { dlg.close(); document.documentElement.classList.remove('modal-open'); if (cdFrom) cdFrom.focus({ preventScroll: true }); };
+    reduce ? done() : setTimeout(done, 260);
+  }
+  certGrid.addEventListener('click', e => { const b = e.target.closest('[data-cert]'); if (b) openCert(+b.dataset.cert, b); });
+  $('#cd-x').addEventListener('click', closeCert);
+  dlg.addEventListener('cancel', e => { e.preventDefault(); closeCert(); });
+  dlg.addEventListener('click', e => { if (e.target === dlg) closeCert(); });
+
   function syncDemos(first) {
-    drawRecs(); drawDetail(); drawPeople(); drawQueue(); drawNet(false); drawChat(first || !chat.children.length || chat.children.length === 1);
+    coSync(); drawCerts(); drawRecs(); drawDetail(); drawPeople(); drawQueue(); drawNet(false); drawChat(first || !chat.children.length || chat.children.length === 1);
   }
 
   /* ================= reveal + neon ignition ================= */
