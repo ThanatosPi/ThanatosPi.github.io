@@ -165,33 +165,115 @@ h1 .l2{background:linear-gradient(95deg,var(--cyan) 0%,var(--violet) 45%,var(--m
 .link svg{width:1rem;height:1rem;color:var(--acc);transition:transform .3s var(--out)}
 .link:hover svg{transform:translate(3px,-3px)}
 
-/* code windows: real excerpts from the repositories */
-.code{overflow:hidden;border-color:color-mix(in srgb, var(--acc) 24%, transparent);
+/* offline demos: small working versions of each app, no backend */
+.demo-wrap{display:grid;justify-items:center;gap:.9rem}
+.demo-cap{margin:0;display:flex;align-items:center;gap:.5rem;font-size:.8rem;color:var(--ink-3)}
+.off-dot{width:.5rem;height:.5rem;border-radius:50%;background:var(--amber);box-shadow:0 0 8px var(--amber);flex:none}
+.phone{position:relative;width:min(21.5rem,100%);padding:.6rem;border-radius:2.7rem;
+  background:linear-gradient(150deg,#2c2552,#0f0b22 60%);
+  box-shadow:0 0 0 1px rgba(255,255,255,.12) inset, 0 40px 80px -30px rgba(0,0,0,.9), 0 0 60px -18px color-mix(in srgb, var(--acc) 70%, transparent)}
+.phone-bar{display:flex;align-items:center;justify-content:space-between;padding:.55rem 1.4rem .35rem;font:650 .72rem/1 var(--body);color:var(--ink-2)}
+.phone-bar .cam{width:.7rem;height:.7rem;border-radius:50%;background:#05040c;box-shadow:0 0 0 2px #1a1534}
+.sig{display:flex;align-items:flex-end;gap:2px;height:.7rem}
+.sig i{width:3px;background:var(--ink-2);border-radius:1px}
+.sig i:nth-child(1){height:35%}.sig i:nth-child(2){height:65%}.sig i:nth-child(3){height:100%}
+.sig.off i{background:rgba(255,255,255,.18)}
+.screen{border-radius:2.1rem;background:#0a0817;min-height:33rem;padding:1.2rem 1rem 1.1rem;display:flex;flex-direction:column;gap:.75rem;overflow:hidden;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.05)}
+.app-title{margin:0;font:800 1.35rem/1 var(--display);letter-spacing:-.03em}
+.app-sub{margin:-.35rem 0 .2rem;font-size:.82rem;color:var(--ink-3)}
+.app-btn{appearance:none;cursor:pointer;border:1px solid var(--edge);background:rgba(255,255,255,.07);color:var(--ink);
+  font:650 .85rem/1 var(--body);padding:.75rem .9rem;border-radius:.8rem;transition:transform .1s ease-out, background .2s;-webkit-tap-highlight-color:transparent}
+.app-btn:active{transform:scale(.96)}
+.app-btn.primary{background:var(--acc);border-color:transparent;color:#07060f;box-shadow:0 0 18px -6px var(--acc)}
+.app-btn.ghost{background:transparent}
+.app-btn:disabled{opacity:.4;cursor:default}
+
+/* switch (network) */
+.switch{appearance:none;border:0;background:none;cursor:pointer;display:inline-flex;align-items:center;padding:.3rem;border-radius:.8rem;-webkit-tap-highlight-color:transparent}
+.switch .track{position:relative;display:block;width:3.3rem;height:2rem;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid var(--edge);transition:background .3s var(--out), box-shadow .3s}
+.switch .knob{position:absolute;top:2px;left:2px;width:1.7rem;height:1.7rem;border-radius:999px;background:#fff;box-shadow:0 3px 8px rgba(0,0,0,.45);will-change:transform}
+.switch[aria-checked="true"] .track{background:var(--acc);box-shadow:0 0 18px -2px var(--acc)}
+.netctl{display:flex;align-items:center;gap:.6rem;padding:.35rem .5rem .35rem 1rem;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid var(--edge)}
+.net-lbl{font-weight:650;font-size:.9rem}
+.net-state{font-size:.82rem;color:var(--ink-3);min-width:5.5rem}
+
+/* Anaquel */
+.recs{display:grid;gap:.5rem}
+.rec{appearance:none;cursor:pointer;text-align:left;display:grid;grid-template-columns:auto 1fr auto;gap:.15rem .6rem;align-items:center;
+  padding:.7rem .75rem;border-radius:1rem;border:1px solid var(--edge);background:rgba(255,255,255,.04);color:var(--ink);font:inherit;
+  transition:background .2s, border-color .2s, transform .1s ease-out;-webkit-tap-highlight-color:transparent}
+.rec:active{transform:scale(.98)}
+.rec[aria-pressed="true"]{border-color:color-mix(in srgb, var(--acc) 55%, transparent);background:color-mix(in srgb, var(--acc) 9%, transparent)}
+.rec .tag{grid-row:span 2;font:800 .62rem/1 var(--display);letter-spacing:.04em;padding:.4rem .45rem;border-radius:.45rem;color:#07060f}
+.tag.liq{background:var(--magenta)}.tag.ret{background:var(--cyan)}.tag.res{background:var(--amber)}
+.rec b{font-size:.88rem}
+.rec small{grid-column:2;font-size:.74rem;color:var(--ink-3)}
+.rec .st{grid-row:1 / span 2;grid-column:3;font-size:.68rem;font-weight:700;color:var(--ink-3)}
+.rec .st.ok{color:var(--cyan)}.rec .st.no{color:var(--magenta)}
+.detail{display:flex;flex-direction:column;gap:.7rem;padding:.9rem .85rem;border-radius:1.1rem;background:rgba(255,255,255,.045);border:1px solid var(--edge);animation:paneIn .35s var(--out)}
+@keyframes paneIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.detail .big{display:flex;align-items:baseline;justify-content:space-between;gap:.5rem}
+.detail .big b{font:800 1.9rem/1 var(--display);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.detail .big span{font-size:.78rem;color:var(--ink-3)}
+.detail p{margin:0;font-size:.8rem;line-height:1.45;color:var(--ink-2)}
+.rail{position:relative;padding:1.1rem 0 1.3rem}
+.rail input{width:100%;margin:0;accent-color:var(--magenta);height:1.6rem;cursor:pointer;position:relative;z-index:1;background:transparent}
+.rail .tick{position:absolute;top:.55rem;width:2px;height:.55rem;margin-left:-1px;background:rgba(255,255,255,.35);border-radius:1px}
+.rail .tick.prop{background:var(--magenta);box-shadow:0 0 6px var(--magenta);height:.7rem;top:.45rem}
+.rail .ends{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;font-size:.66rem;color:var(--ink-3)}
+.rail .ends b{color:var(--ink-2);font-weight:650}
+.dec{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+.stamp{font-size:.78rem;font-weight:650;padding:.6rem .7rem;border-radius:.7rem}
+.stamp.ok{color:var(--cyan);background:rgba(34,228,255,.1);border:1px solid rgba(34,228,255,.35)}
+.stamp.no{color:var(--magenta);background:rgba(255,43,214,.1);border:1px solid rgba(255,43,214,.35)}
+
+/* Registro IS */
+.people{list-style:none;margin:0;padding:0;display:grid;gap:.4rem}
+.people li{display:flex;align-items:center;justify-content:space-between;gap:.6rem;padding:.5rem .55rem .5rem .8rem;border-radius:.85rem;background:rgba(255,255,255,.04);border:1px solid var(--edge);font-size:.86rem}
+.mark{appearance:none;cursor:pointer;border:1px solid var(--edge);background:transparent;color:var(--ink-3);font:700 .72rem/1 var(--body);padding:.5rem .6rem;border-radius:.6rem;min-width:5.4rem;transition:background .2s, color .2s, border-color .2s, transform .1s ease-out}
+.mark:active{transform:scale(.95)}
+.mark[aria-pressed="true"]{background:var(--acc);border-color:transparent;color:#07060f}
+.row-btns{display:grid;grid-template-columns:1.4fr 1fr;gap:.5rem}
+.queue-box{padding:.7rem .8rem;border-radius:1rem;background:rgba(255,255,255,.04);border:1px solid var(--edge)}
+.q-head{margin:0 0 .45rem;display:flex;justify-content:space-between;font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-2)}
+.q-head b{color:var(--acc)}
+.q-list{list-style:none;margin:0;padding:0;display:grid;gap:.35rem;min-height:1.6rem}
+.q-list li{display:flex;justify-content:space-between;gap:.5rem;font-size:.8rem;animation:paneIn .3s var(--out)}
+.q-list .empty{color:var(--ink-3)}
+.q-st{font-weight:700;font-size:.72rem;color:var(--ink-3);white-space:nowrap}
+.q-st.up{color:var(--amber)}.q-st.done{color:var(--cyan)}.q-st.err{color:var(--magenta)}
+.lock{margin:auto 0 0;display:flex;align-items:center;gap:.45rem;font-size:.74rem;color:var(--ink-3)}
+.lock svg{width:.95rem;height:.95rem;color:var(--acc)}
+
+/* Biblioteca */
+.browser{width:100%;max-width:34rem;overflow:hidden;border-color:color-mix(in srgb, var(--acc) 24%, transparent);
   box-shadow:0 30px 60px -30px rgba(0,0,0,.85), 0 0 50px -22px color-mix(in srgb, var(--acc) 65%, transparent)}
-.code-head{display:flex;align-items:center;gap:1rem;padding:.7rem .8rem .7rem 1.1rem;border-bottom:1px solid var(--edge);background:rgba(0,0,0,.22)}
+.br-head{display:flex;align-items:center;gap:.9rem;padding:.75rem 1rem;border-bottom:1px solid var(--edge);background:rgba(0,0,0,.25)}
 .dots{display:flex;gap:.4rem;flex:none}
 .dots i{width:.65rem;height:.65rem;border-radius:50%;background:rgba(255,255,255,.14)}
 .dots i:first-child{background:var(--acc);box-shadow:0 0 8px var(--acc)}
-.tabs{position:relative;display:flex;gap:.2rem;min-width:0;overflow-x:auto;scrollbar-width:none}
-.tabs button{position:relative;z-index:1;appearance:none;border:0;background:none;cursor:pointer;white-space:nowrap;
-  font:600 .8rem/1 var(--body);color:var(--ink-3);padding:.55rem .75rem;border-radius:.55rem;transition:color .2s;-webkit-tap-highlight-color:transparent}
-.tabs button[aria-selected="true"]{color:var(--ink)}
-.tabs button:hover{color:var(--ink)}
-.tab-ind{position:absolute;top:0;left:0;height:100%;width:0;border-radius:.55rem;background:rgba(255,255,255,.08);box-shadow:inset 0 1px 0 rgba(255,255,255,.1);pointer-events:none}
-.pane{animation:paneIn .35s var(--out)}
-@keyframes paneIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-.pane pre{margin:0;max-height:24rem;overflow:auto;padding:1rem 0 1.1rem;tab-size:4;
-  font:400 .8rem/1.7 ui-monospace,"SF Mono","Cascadia Code",Consolas,monospace;color:#e6e3f7;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.15) transparent}
-.pane .ln{display:block;position:relative;padding:0 1.2rem 0 3.6rem;white-space:pre}
-.pane .ln::before{content:attr(data-n);position:absolute;left:0;width:2.6rem;text-align:right;color:var(--ink-3);opacity:.55}
-.pane .note{margin:0;padding:.85rem 1.2rem;font-size:.88rem;line-height:1.5;color:var(--ink-2);border-top:1px solid var(--edge)}
-.pane .note::before{content:"";display:inline-block;width:.45rem;height:.45rem;border-radius:2px;margin-right:.55rem;vertical-align:.1em;background:var(--acc);box-shadow:0 0 8px var(--acc)}
-.tk-k{color:#ff7ae6}.tk-s{color:#ffc56b}.tk-n{color:#b9a8ff}.tk-c{color:#7f79a8;font-style:italic}.tk-t{color:#7fe3ff}.tk-a{color:#ffb02e}
-.code-foot{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.75rem 1.2rem;border-top:1px solid var(--edge);background:rgba(0,0,0,.22);font-size:.75rem;color:var(--ink-3)}
-.code-foot .path{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:ui-monospace,"SF Mono",Consolas,monospace;direction:rtl;text-align:left}
-.src-link{color:var(--acc);font-weight:650;text-decoration:none;white-space:nowrap}
-.src-link:hover{text-decoration:underline}
-.src-note{white-space:nowrap}
+.br-title{font:700 .85rem/1 var(--display);letter-spacing:-.01em}
+.br-body{padding:1rem;display:flex;flex-direction:column;gap:.8rem}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem}
+.kpis div{padding:.7rem .75rem;border-radius:.8rem;background:rgba(255,255,255,.05);border:1px solid var(--edge)}
+.kpis b{display:block;font:800 1.4rem/1 var(--display);letter-spacing:-.03em}
+.kpis span{font-size:.72rem;color:var(--ink-3)}
+.mini-h{margin:0;font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
+.bars{display:flex;align-items:flex-end;gap:.3rem;height:4.2rem}
+.bars span{flex:1;position:relative;border-radius:.25rem .25rem 0 0;background:linear-gradient(var(--acc),color-mix(in srgb, var(--acc) 30%, transparent));opacity:.85}
+.bars span em{position:absolute;bottom:-1.1rem;left:50%;transform:translateX(-50%);font-style:normal;font-size:.58rem;color:var(--ink-3)}
+.engine{display:flex;align-items:center;gap:.5rem;margin-top:.6rem;font-size:.76rem;color:var(--ink-2)}
+.chat{display:flex;flex-direction:column;gap:.45rem;max-height:13rem;overflow:auto;scrollbar-width:thin}
+.msg{max-width:88%;padding:.55rem .75rem;border-radius:.9rem;font-size:.84rem;line-height:1.45;animation:paneIn .3s var(--out)}
+.msg.bot{align-self:flex-start;background:rgba(255,255,255,.07);border-bottom-left-radius:.3rem}
+.msg.me{align-self:flex-end;background:var(--acc);color:#07060f;font-weight:600;border-bottom-right-radius:.3rem}
+.chips{display:flex;flex-wrap:wrap;gap:.35rem}
+.chips button{appearance:none;cursor:pointer;border:1px solid color-mix(in srgb, var(--acc) 45%, transparent);background:color-mix(in srgb, var(--acc) 10%, transparent);color:var(--ink);font:600 .74rem/1.2 var(--body);padding:.45rem .65rem;border-radius:999px;transition:transform .1s ease-out}
+.chips button:active{transform:scale(.95)}
+.ask{display:flex;gap:.5rem}
+.ask input{flex:1;min-width:0;font:inherit;font-size:.86rem;color:var(--ink);background:rgba(0,0,0,.3);border:1px solid var(--edge);border-radius:.8rem;padding:.65rem .8rem}
+.ask input:focus{outline:2px solid var(--acc);outline-offset:1px}
 
 /* duo cards */
 .duo{display:grid;grid-template-columns:minmax(0,1fr);gap:1.25rem;padding-top:clamp(2.5rem,5vw,4rem);border-top:1px solid rgba(255,255,255,.06)}
@@ -259,7 +341,7 @@ footer{margin-top:clamp(5rem,10vw,7rem);padding-top:1.4rem;border-top:1px solid 
 @media (max-width:520px){
   body{font-size:1rem}
   .stack{grid-template-columns:1fr}
-  .pane pre{font-size:.72rem}
+  .kpis b{font-size:1.15rem}
   .extra dl{grid-template-columns:1fr;gap:.15rem}
   .extra dd{margin-bottom:.7rem}
   .sec-head{grid-template-columns:1fr}
@@ -360,35 +442,17 @@ footer{margin-top:clamp(5rem,10vw,7rem);padding-top:1.4rem;border-top:1px solid 
           <a class="link" href="https://github.com/ThanatosPi/anaquel" target="_blank" rel="noopener"><span data-i18n="an.repo">Ver el repositorio</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
         </div>
-        <div class="glass code rv" data-code>
-          <div class="code-head">
-            <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
-            <div class="tabs" role="tablist" aria-label="Archivos" data-i18n-aria="code.files"><span class="tab-ind" aria-hidden="true"></span>
-              <button type="button" role="tab">PriceScale.kt</button>
-              <button type="button" role="tab">DecisionRulesTest.kt</button>
+        <div class="demo-wrap rv">
+          <div class="phone" id="demo-an" aria-label="Demo de Anaquel" data-i18n-aria="dan.aria">
+            <div class="phone-bar" aria-hidden="true"><span>21:30</span><span class="cam"></span><span class="sig"><i></i><i></i><i></i></span></div>
+            <div class="screen">
+              <p class="app-title">Anaquel</p>
+              <p class="app-sub" data-i18n="dan.sub">Ejecución de esta noche</p>
+              <div class="recs" role="list"></div>
+              <div class="detail" aria-live="polite"></div>
             </div>
           </div>
-          <div class="pane" role="tabpanel" data-path="app/mobile/src/main/java/mx/anaquel/app/ui/PriceScale.kt" data-start="8" data-note="an.c1"><script type="text/plain">/**
- * Geometría del control de precio. Ningún precio que devuelve iguala el mínimo ni el original
- * (BIT-003); los escalones son los de 10 % que caben estrictamente en el rango (BIT-011).
- */
-class PriceScale(quote: PriceQuote) {
-    private val half = BigDecimal("0.50")
-    val min: BigDecimal = quote.minimum
-    val max: BigDecimal = quote.original
-    val steps: List<BigDecimal> = (1..9)
-        .map { k -> max.multiply(BigDecimal(10 - k)).divide(BigDecimal.TEN, 2, RoundingMode.HALF_UP) }
-        .filter { it > min && it < max }</script></div>
-          <div class="pane" role="tabpanel" data-path="app/mobile/src/test/java/mx/anaquel/app/DecisionRulesTest.kt" data-start="15" data-note="an.c2" hidden><script type="text/plain">    @Test fun bothPriceBoundariesAreStrict() {
-        val quote = rec.quote!!
-        assertFalse(DecisionRules.validPrice(quote.minimum, quote))
-        assertFalse(DecisionRules.validPrice(quote.original, quote))
-        assertFalse(DecisionRules.validPrice("43.39".toBigDecimal(), quote))
-        assertFalse(DecisionRules.validPrice("95.01".toBigDecimal(), quote))
-        assertTrue(DecisionRules.validPrice("43.41".toBigDecimal(), quote))
-        assertTrue(DecisionRules.validPrice("94.99".toBigDecimal(), quote))
-    }</script></div>
-          <div class="code-foot"><span class="path"></span><a class="src-link" href="https://github.com/ThanatosPi/anaquel" target="_blank" rel="noopener" data-i18n="code.public">Repositorio público</a></div>
+          <p class="demo-cap"><span class="off-dot" aria-hidden="true"></span><span data-i18n="demo.off">Demo sin conexión · datos de ejemplo</span></p>
         </div>
       </article>
 
@@ -402,63 +466,30 @@ class PriceScale(quote: PriceQuote) {
           <p data-i18n="re.p3">Diseñé e impartí el taller (3 horas diarias) y construí la app que lo sostiene. 49 pruebas instrumentadas.</p>
           <ul class="tech" aria-label="Tecnologías"><li>Kotlin</li><li>Jetpack Compose</li><li>Room + SQLCipher</li><li>Drive / Sheets API</li><li>OAuth</li></ul>
         </div>
-        <div class="glass code rv" data-code>
-          <div class="code-head">
-            <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
-            <div class="tabs" role="tablist" aria-label="Archivos" data-i18n-aria="code.files"><span class="tab-ind" aria-hidden="true"></span>
-              <button type="button" role="tab">Sincronizador.kt</button>
-              <button type="button" role="tab">AppDatabase.kt</button>
+        <div class="demo-wrap rv">
+          <div class="netctl">
+            <span class="net-lbl" data-i18n="dre.net">Red</span>
+            <button type="button" class="switch" role="switch" aria-checked="false" id="re-net" aria-label="Red" data-i18n-aria="dre.net"><span class="track"><span class="knob"></span></span></button>
+            <span class="net-state" id="re-net-state">Sin red</span>
+          </div>
+          <div class="phone" id="demo-re" aria-label="Demo de Registro IS" data-i18n-aria="dre.aria">
+            <div class="phone-bar" aria-hidden="true"><span>10:05</span><span class="cam"></span><span class="sig" id="re-sig"><i></i><i></i><i></i></span></div>
+            <div class="screen">
+              <p class="app-title">Registro IS</p>
+              <p class="app-sub" data-i18n="dre.title">Taller de hoy</p>
+              <ul class="people" id="re-people"></ul>
+              <div class="row-btns">
+                <button type="button" class="app-btn primary" id="re-save" data-i18n="dre.save">Guardar asistencia</button>
+                <button type="button" class="app-btn" id="re-photo" data-i18n="dre.photo">+ Evidencia</button>
+              </div>
+              <div class="queue-box">
+                <p class="q-head"><span data-i18n="dre.queue">Por subir</span> <b id="re-count">0</b></p>
+                <ul class="q-list" id="re-queue" aria-live="polite"></ul>
+              </div>
+              <p class="lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span data-i18n="dre.lock">Cifrado en el teléfono (SQLCipher)</span></p>
             </div>
           </div>
-          <div class="pane" role="tabpanel" data-path="app/src/main/java/mx/ulsaneza/registrois/sync/Sincronizador.kt" data-start="35" data-note="re.c1"><script type="text/plain">/** Encola y dispara la subida. La UI no habla con WorkManager directamente. */
-class Sincronizador(private val context: Context) {
-
-    fun pedirSincronizacion() {
-        val trabajo = OneTimeWorkRequestBuilder<TrabajadorSubida>()
-            .setConstraints(
-                Constraints.Builder()
-                    .setRequiredNetworkType(NetworkType.CONNECTED)
-                    .build()
-            )
-            .build()
-        WorkManager.getInstance(context)
-            // KEEP, no REPLACE: REPLACE cancela la subida que va a medias, y si la mata justo
-            // después de que el archivo llegó a Drive pero antes de marcarlo, se vuelve a subir.
-            // Así se llenó de duplicados la carpeta del 30 de agosto.
-            .enqueueUniqueWork(TRABAJO, ExistingWorkPolicy.KEEP, trabajo)
-    }</script></div>
-          <div class="pane" role="tabpanel" data-path="app/src/main/java/mx/ulsaneza/registrois/data/AppDatabase.kt" data-start="110" data-note="re.c2" hidden><script type="text/plain">/**
- * La contraseña de la base. Se genera una sola vez al azar y se guarda en unas preferencias
- * cifradas con la llave del Keystore del teléfono, que no sale del hardware.
- *
- * Esto protege los datos en reposo: si le sacan el almacenamiento al celular, el archivo de la
- * base no se puede leer. No protege contra alguien que agarre el teléfono desbloqueado; para
- * eso está el bloqueo con huella, que por ahora viene apagado.
- */
-private object Llave {
-    private const val PREFS = "registrois_llave"
-    private const val CLAVE = "passphrase"
-
-    fun obtener(context: Context): ByteArray {
-        val master = MasterKey.Builder(context)
-            .setKeyScheme(MasterKey.KeyScheme.AES256_GCM)
-            .build()
-        val prefs = EncryptedSharedPreferences.create(
-            context,
-            PREFS,
-            master,
-            EncryptedSharedPreferences.PrefKeyEncryptionScheme.AES256_SIV,
-            EncryptedSharedPreferences.PrefValueEncryptionScheme.AES256_GCM,
-        )
-        prefs.getString(CLAVE, null)?.let { return it.toByteArray() }
-
-        val bytes = ByteArray(32).also { SecureRandom().nextBytes(it) }
-        val texto = bytes.joinToString("") { "%02x".format(it) }
-        prefs.edit().putString(CLAVE, texto).apply()
-        return texto.toByteArray()
-    }
-}</script></div>
-          <div class="code-foot"><span class="path"></span><span class="src-note" data-i18n="code.private">Repositorio privado · extracto</span></div>
+          <p class="demo-cap"><span class="off-dot" aria-hidden="true"></span><span data-i18n="dre.hint">Marca asistencia sin red; luego enciende la red.</span></p>
         </div>
       </article>
 
@@ -472,43 +503,27 @@ private object Llave {
           <p data-i18n="bi.p3">Un asistente responde preguntas sobre los datos reales con Google Gemini; si no hay red o API key, un motor de reglas local contesta en su lugar.</p>
           <ul class="tech" aria-label="Tecnologías"><li>React 19</li><li>Vite</li><li>Node.js</li><li>Express 5</li><li>SQL Server</li><li>Gemini API</li></ul>
         </div>
-        <div class="glass code rv" data-code>
-          <div class="code-head">
-            <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
-            <div class="tabs" role="tablist" aria-label="Archivos" data-i18n-aria="code.files"><span class="tab-ind" aria-hidden="true"></span>
-              <button type="button" role="tab">chatService.js</button>
+        <div class="demo-wrap rv">
+          <div class="glass browser" id="demo-bi" aria-label="Demo de Biblioteca" data-i18n-aria="dbi.aria">
+            <div class="br-head"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="br-title" data-i18n="dbi.title">Panel de la biblioteca</span></div>
+            <div class="br-body">
+              <div class="kpis">
+                <div><b>128</b><span data-i18n="dbi.today">Visitas hoy</span></div>
+                <div><b>81</b><span data-i18n="dbi.uni">Universidad</span></div>
+                <div><b>31</b><span data-i18n="dbi.prepa">Preparatoria</span></div>
+              </div>
+              <p class="mini-h" data-i18n="dbi.hours">Afluencia promedio por hora</p>
+              <div class="bars" id="bi-bars" aria-hidden="true"></div>
+              <div class="engine"><span class="off-dot" aria-hidden="true"></span><span data-i18n="dbi.engine">Gemini sin conexión → motor de reglas local</span></div>
+              <div class="chat" id="bi-chat" aria-live="polite"></div>
+              <div class="chips" id="bi-chips"></div>
+              <form class="ask" id="bi-form">
+                <input type="text" id="bi-input" autocomplete="off" placeholder="Pregunta algo sobre los datos…" data-i18n-ph="dbi.ph" aria-label="Pregunta" data-i18n-aria="dbi.ph">
+                <button type="submit" class="app-btn primary" data-i18n="dbi.send">Enviar</button>
+              </form>
             </div>
           </div>
-          <div class="pane" role="tabpanel" data-path="server/business/services/chatService.js" data-start="40" data-note="bi.c1"><script type="text/plain">export async function responder(pregunta, contexto) {
-    const apiKey = process.env.GEMINI_API_KEY;
-    if (!apiKey) {
-        return { disponible: false };
-    }
-
-    const prompt = construirPrompt(pregunta, contexto);
-    const body = {
-        contents: [{ parts: [{ text: prompt }] }],
-        generationConfig: {
-            temperature: 0.2,
-            maxOutputTokens: 512,
-            // gemini-2.5-flash usa "thinking" por defecto y consume tokens de salida;
-            // lo desactivamos para respuestas cortas y completas.
-            thinkingConfig: { thinkingBudget: 0 }
-        }
-    };
-
-    const { data } = await axios.post(`${GEMINI_URL}?key=${apiKey}`, body, {
-        headers: { 'Content-Type': 'application/json' },
-        timeout: 20000
-    });
-
-    const texto = data?.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
-    if (!texto) {
-        throw new Error('Gemini no devolvió texto');
-    }
-    return { disponible: true, respuesta: texto };
-}</script></div>
-          <div class="code-foot"><span class="path"></span><span class="src-note" data-i18n="code.private">Repositorio privado · extracto</span></div>
+          <p class="demo-cap"><span class="off-dot" aria-hidden="true"></span><span data-i18n="demo.off">Demo sin conexión · datos de ejemplo</span></p>
         </div>
       </article>
 
@@ -713,7 +728,8 @@ private object Llave {
     $$('[data-i18n]').forEach(el => { const v = T[lang][el.dataset.i18n]; if (v != null) el.textContent = v; });
     $$('[data-i18n-html]').forEach(el => { const v = T[lang][el.dataset.i18nHtml]; if (v != null) el.innerHTML = v; });
     $$('[data-i18n-aria]').forEach(el => el.setAttribute('aria-label', T[lang][el.dataset.i18nAria]));
-    syncCode(); placeThumb(animate); placeInd(animate);
+    $$('[data-i18n-ph]').forEach(el => el.placeholder = T[lang][el.dataset.i18nPh]);
+    syncDemos(); placeThumb(animate); placeInd(animate);
   }
   segBtns.forEach(b => b.addEventListener('click', () => { if (b.dataset.lang !== lang) apply(b.dataset.lang, true); }));
 
@@ -829,65 +845,209 @@ private object Llave {
   }
   let sraf = 0;
   addEventListener('scroll', () => { if (!sraf) sraf = requestAnimationFrame(() => { sraf = 0; onScroll(); }); }, { passive: true });
-  addEventListener('resize', () => { placeThumb(false); placeInd(false); onScroll(); codeWins.forEach(c => c.relayout()); });
+  addEventListener('resize', () => { placeThumb(false); placeInd(false); onScroll(); drawNet(false); });
 
-  /* ================= code windows: real excerpts, real line numbers ================= */
-  const KW = new Set('class object interface val var fun private internal public const return if else when for while in is as try catch finally throw override suspend companion import package export async await function new true false null let const this super'.split(' '));
-  const esc = t => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-  const TOK = /(\/\/[^\n]*|\/\*[\s\S]*?\*\/)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)|(@[A-Za-z]+)|\b(\d+(?:\.\d+)?)\b|\b([A-Za-z_]\w*)\b/g;
-  function highlight(src) {
-    let out = '', last = 0, m;
-    TOK.lastIndex = 0;
-    while ((m = TOK.exec(src))) {
-      out += esc(src.slice(last, m.index)); last = TOK.lastIndex;
-      const [t, com, str, ann, num, word] = m;
-      if (com) out += com.split('\n').map(l => `<span class="tk-c">${esc(l)}</span>`).join('\n');
-      else if (str) out += `<span class="tk-s">${esc(str)}</span>`;
-      else if (ann) out += `<span class="tk-a">${ann}</span>`;
-      else if (num) out += `<span class="tk-n">${num}</span>`;
-      else if (KW.has(word)) out += `<span class="tk-k">${word}</span>`;
-      else if (/^[A-Z][a-z]/.test(word)) out += `<span class="tk-t">${word}</span>`;
-      else out += word;
+  /* ================= offline demos ================= */
+  const D = {
+    es: {
+      'demo.off':'Demo sin conexión · datos de ejemplo',
+      'dan.aria':'Demo de Anaquel','dan.sub':'Ejecución de esta noche',
+      'dan.n0':'Café molido 500 g','dan.n1':'Galletas navideñas','dan.n2':'Atún en agua',
+      'dan.w0':'118 días sin venta','dan.w1':'De temporada: vuelve en noviembre','dan.w2':'Existencia para 4 días',
+      'dan.t0':'Liquidar','dan.t1':'Retener','dan.t2':'Resurtir',
+      'dan.d1':'Fuera de temporada no es muerto: liquidarlas destruiría la venta del año que viene. Se retienen hasta noviembre.',
+      'dan.d2':'Rota bien y se está agotando: se recomienda resurtir 24 piezas antes del fin de semana.',
+      'dan.rule':'Misma regla que la app: el precio va estrictamente entre el mínimo y el original, en escalones de 10 %.',
+      'dan.min':'Mínimo','dan.orig':'Original','dan.out':'fuera','dan.off':'de descuento',
+      'n.prop':'Es lo que propongo: escalón de {s} %.','n.low':'Más abajo de lo que propongo. El mínimo es un piso, no una meta.',
+      'n.mkt':'Arriba del precio público de referencia ({m}). Puede tardar más en venderse.','n.high':'Más arriba de lo que propongo, todavía dentro del rango.',
+      'dan.ok':'Autorizar','dan.no':'Rechazar','dan.undo':'Deshacer',
+      'st.pend':'Pendiente','st.ok':'Autorizado','st.no':'Rechazado',
+      'stamp.ok':'Autorizado por el dueño · {p}','stamp.okx':'Autorizado por el dueño','stamp.no':'Rechazado: la próxima propuesta no bajará de precio.',
+      'dre.aria':'Demo de Registro IS','dre.net':'Red','dre.off':'Sin red','dre.on':'En línea','dre.title':'Taller de hoy',
+      'dre.save':'Guardar asistencia','dre.photo':'+ Evidencia','dre.queue':'Por subir','dre.empty':'Nada pendiente',
+      'dre.lock':'Cifrado en el teléfono (SQLCipher)','dre.hint':'Marca asistencia sin red; luego enciende la red.',
+      'dre.p':'Participante','dre.yes':'Presente','dre.nope':'Falta',
+      'q.att':'Asistencia del día ({n}/4)','q.photo':'Evidencia fotográfica {n}',
+      'q.queued':'en cola','q.up':'subiendo…','q.done':'subido','q.err':'sin red · reintenta',
+      'dbi.aria':'Demo de Biblioteca','dbi.title':'Panel de la biblioteca','dbi.today':'Visitas hoy','dbi.uni':'Universidad','dbi.prepa':'Preparatoria',
+      'dbi.hours':'Afluencia promedio por hora','dbi.engine':'Gemini sin conexión → motor de reglas local',
+      'dbi.ph':'Pregunta algo sobre los datos…','dbi.send':'Enviar',
+      'dbi.hello':'Gemini no está disponible, así que contesto con reglas locales sobre los datos de hoy.',
+      'dbi.q1':'¿Cuántas visitas hubo hoy?','dbi.q2':'¿Qué carrera asiste más?','dbi.q3':'¿Cuánta gente llega a las 12?','dbi.q4':'¿Cuántos de prepa?',
+      'a.total':'Hoy hubo 128 visitas: 112 alumnos, 9 docentes y 7 administrativos.',
+      'a.major':'Ingeniería de Software y Sistemas Computacionales, con 34 visitas. (Preparatoria es un nivel, no una carrera.)',
+      'a.hour':'Aproximadamente {n} personas a las {h}:00.','a.nohour':'Sólo tengo datos de 8:00 a 18:00.',
+      'a.prepa':'31 visitas de preparatoria y 81 de universidad.','a.staff':'9 docentes y 7 administrativos.',
+      'a.none':'No tengo ese dato. Puedo responder visitas totales, por carrera, por nivel o la afluencia por hora.'
+    },
+    en: {
+      'demo.off':'Offline demo · sample data',
+      'dan.aria':'Anaquel demo','dan.sub':'Tonight’s run',
+      'dan.n0':'Ground coffee 500 g','dan.n1':'Christmas cookies','dan.n2':'Canned tuna',
+      'dan.w0':'118 days without a sale','dan.w1':'Seasonal: back in November','dan.w2':'Stock for 4 days',
+      'dan.t0':'Liquidate','dan.t1':'Hold','dan.t2':'Restock',
+      'dan.d1':'Out of season is not dead: liquidating would destroy next year’s sales. Hold until November.',
+      'dan.d2':'It sells well and is running out: restock 24 units before the weekend.',
+      'dan.rule':'Same rule as the app: the price sits strictly between the minimum and the original, in 10 % steps.',
+      'dan.min':'Minimum','dan.orig':'Original','dan.out':'excluded','dan.off':'off',
+      'n.prop':'This is my proposal: the {s} % step.','n.low':'Below my proposal. The minimum is a floor, not a target.',
+      'n.mkt':'Above the public reference price ({m}). It may take longer to sell.','n.high':'Above my proposal, still inside the range.',
+      'dan.ok':'Approve','dan.no':'Reject','dan.undo':'Undo',
+      'st.pend':'Pending','st.ok':'Approved','st.no':'Rejected',
+      'stamp.ok':'Approved by the owner · {p}','stamp.okx':'Approved by the owner','stamp.no':'Rejected: the next proposal will not lower the price.',
+      'dre.aria':'Registro IS demo','dre.net':'Network','dre.off':'Offline','dre.on':'Online','dre.title':'Today’s workshop',
+      'dre.save':'Save attendance','dre.photo':'+ Evidence','dre.queue':'To upload','dre.empty':'Nothing pending',
+      'dre.lock':'Encrypted on the phone (SQLCipher)','dre.hint':'Mark attendance offline, then turn the network on.',
+      'dre.p':'Participant','dre.yes':'Present','dre.nope':'Absent',
+      'q.att':'Today’s attendance ({n}/4)','q.photo':'Photo evidence {n}',
+      'q.queued':'queued','q.up':'uploading…','q.done':'uploaded','q.err':'offline · will retry',
+      'dbi.aria':'Library demo','dbi.title':'Library dashboard','dbi.today':'Visits today','dbi.uni':'University','dbi.prepa':'High school',
+      'dbi.hours':'Average traffic by hour','dbi.engine':'Gemini offline → local rules engine',
+      'dbi.ph':'Ask about the data…','dbi.send':'Send',
+      'dbi.hello':'Gemini is unavailable, so I answer with local rules over today’s data.',
+      'dbi.q1':'How many visits today?','dbi.q2':'Which major visits most?','dbi.q3':'How many people come at 12?','dbi.q4':'How many from high school?',
+      'a.total':'There were 128 visits today: 112 students, 9 teachers and 7 staff.',
+      'a.major':'Software and Computer Systems Engineering, with 34 visits. (High school is a level, not a major.)',
+      'a.hour':'About {n} people at {h}:00.','a.nohour':'I only have data from 8:00 to 18:00.',
+      'a.prepa':'31 high-school visits and 81 university visits.','a.staff':'9 teachers and 7 staff.',
+      'a.none':'I don’t have that. I can answer total visits, visits by major or level, and traffic by hour.'
     }
-    return out + esc(src.slice(last));
+  };
+  Object.assign(T.es, D.es); Object.assign(T.en, D.en);
+  const t = (k, v = {}) => (T[lang][k] || k).replace(/\{(\w+)\}/g, (_, x) => v[x]);
+  const money = n => '$' + n.toFixed(2);
+
+  /* ---- Anaquel: the app's price rule (PriceScale.kt) ported 1:1 ---- */
+  const Q = { min: 43.40, max: 95.00, market: 89.00 };
+  Q.steps = [1,2,3,4,5,6,7,8,9].map(k => Math.round(Q.max * (10 - k) * 10) / 100).filter(p => p > Q.min && p < Q.max);
+  Q.low = (Math.floor(Q.min / 0.5) + 1) * 0.5;
+  Q.high = (Math.ceil(Q.max / 0.5) - 1) * 0.5;
+  Q.proposed = Q.steps[0];
+  const snap = raw => {
+    const tol = (Q.max - Q.min) * 0.03;
+    const near = Q.steps.reduce((a, s) => Math.abs(s - raw) < Math.abs(a - raw) ? s : a, Q.steps[0]);
+    if (Math.abs(near - raw) <= tol) return near;
+    return Math.min(Q.high, Math.max(Q.low, Math.round(raw / 0.5) * 0.5));
+  };
+  const note = p => p === Q.proposed ? t('n.prop', { s: 10 }) : p < Q.proposed ? t('n.low') : p > Q.market ? t('n.mkt', { m: money(Q.market) }) : t('n.high');
+  const recs = [{ k: 'liq', st: 'pend', price: Q.proposed }, { k: 'ret', st: 'pend' }, { k: 'res', st: 'pend' }];
+  let sel = 0;
+  const recBox = $('#demo-an .recs'), detail = $('#demo-an .detail');
+  function drawRecs() {
+    recBox.innerHTML = recs.map((r, i) => `<button type="button" class="rec" role="listitem" aria-pressed="${i === sel}" data-i="${i}">
+      <span class="tag ${r.k}">${t('dan.t' + i)}</span><b>${t('dan.n' + i)}</b><small>${t('dan.w' + i)}</small>
+      <span class="st ${r.st === 'ok' ? 'ok' : r.st === 'no' ? 'no' : ''}">${t('st.' + r.st)}</span></button>`).join('');
   }
-  function dedent(src) {
-    const lines = src.replace(/\s+$/, '').split('\n');
-    const pad = Math.min(...lines.filter(l => l.trim()).map(l => l.match(/^ */)[0].length));
-    return lines.map(l => l.slice(pad)).join('\n');
-  }
-  const codeWins = $$('[data-code]').map(win => {
-    const tabs = $$('[role=tab]', win), panes = $$('.pane', win), ind = $('.tab-ind', win), path = $('.code-foot .path', win);
-    const uid = Math.random().toString(36).slice(2, 7);
-    panes.forEach((pane, i) => {
-      const raw = $('script', pane).textContent, start = +pane.dataset.start || 1;
-      const html = highlight(dedent(raw)).split('\n').map((l, j) => `<span class="ln" data-n="${start + j}">${l || ' '}</span>`).join('');
-      pane.insertAdjacentHTML('beforeend', `<pre tabindex="0"><code>${html}</code></pre><p class="note"></p>`);
-      pane.id = `p-${uid}-${i}`; tabs[i].id = `t-${uid}-${i}`;
-      pane.setAttribute('aria-labelledby', tabs[i].id); tabs[i].setAttribute('aria-controls', pane.id);
-    });
-    const x = new Spring(0, v => ind.style.transform = `translateX(${v}px)`), w = new Spring(0, v => ind.style.width = v + 'px');
-    let cur = 0;
-    function show(i, animate) {
-      cur = i;
-      tabs.forEach((t, j) => { t.setAttribute('aria-selected', String(j === i)); t.tabIndex = j === i ? 0 : -1; });
-      panes.forEach((p, j) => p.hidden = j !== i);
-      path.textContent = panes[i].dataset.path; path.title = panes[i].dataset.path;
-      const t = tabs[i], opt = { damping: 1, response: 0.32 };
-      if (animate) { x.to(t.offsetLeft, opt); w.to(t.offsetWidth, opt); } else { x.set(t.offsetLeft); w.set(t.offsetWidth); }
+  function drawDetail() {
+    const r = recs[sel];
+    let html = '';
+    if (r.k === 'liq') {
+      const pct = Math.round((1 - r.price / Q.max) * 1000) / 10;
+      const ticks = Q.steps.map(s => `<span class="tick${s === Q.proposed ? ' prop' : ''}" style="left:${(s - Q.low) / (Q.high - Q.low) * 100}%"></span>`).join('');
+      html = `<div class="big"><b id="an-price">${money(r.price)}</b><span id="an-pct">−${pct} % ${t('dan.off')}</span></div>
+        <div class="rail">${ticks}<input type="range" id="an-range" min="${Q.low * 100}" max="${Q.high * 100}" step="50" value="${Math.round(r.price * 100)}" aria-label="Precio" ${r.st !== 'pend' ? 'disabled' : ''}>
+        <div class="ends"><span>${t('dan.min')} <b>${money(Q.min)}</b> · ${t('dan.out')}</span><span>${t('dan.orig')} <b>${money(Q.max)}</b> · ${t('dan.out')}</span></div></div>
+        <p id="an-note">${note(r.price)}</p><p>${t('dan.rule')}</p>`;
+    } else {
+      html = `<p>${t(r.k === 'ret' ? 'dan.d1' : 'dan.d2')}</p>`;
     }
-    tabs.forEach((t, i) => {
-      t.addEventListener('click', () => { if (i !== cur) show(i, true); });
-      t.addEventListener('keydown', e => {
-        const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
-        if (!d) return; e.preventDefault();
-        const n = (cur + d + tabs.length) % tabs.length; show(n, true); tabs[n].focus();
-      });
+    if (r.st === 'pend') html += `<div class="dec"><button type="button" class="app-btn" data-act="no">${t('dan.no')}</button><button type="button" class="app-btn primary" data-act="ok">${t('dan.ok')}</button></div>`;
+    else html += `<div class="stamp ${r.st}">${r.st === 'ok' ? (r.k === 'liq' ? t('stamp.ok', { p: money(r.price) }) : t('stamp.okx')) : t('stamp.no')}</div>
+      <button type="button" class="app-btn ghost" data-act="undo">${t('dan.undo')}</button>`;
+    detail.innerHTML = html;
+    const range = $('#an-range');
+    if (range) range.addEventListener('input', () => {
+      const p = snap(range.value / 100); r.price = p;
+      if (Math.round(p * 100) !== +range.value) range.value = Math.round(p * 100);
+      $('#an-price').textContent = money(p);
+      $('#an-pct').textContent = `−${Math.round((1 - p / Q.max) * 1000) / 10} % ${t('dan.off')}`;
+      $('#an-note').textContent = note(p);
     });
-    show(0, false);
-    return { notes: () => panes.forEach(p => $('.note', p).textContent = T[lang][p.dataset.note] || ''), relayout: () => show(cur, false) };
+  }
+  recBox.addEventListener('click', e => { const b = e.target.closest('.rec'); if (!b) return; sel = +b.dataset.i; drawRecs(); drawDetail(); });
+  detail.addEventListener('click', e => {
+    const b = e.target.closest('[data-act]'); if (!b) return;
+    const r = recs[sel], a = b.dataset.act;
+    r.st = a === 'undo' ? 'pend' : a;
+    drawRecs(); drawDetail();
   });
-  function syncCode() { codeWins.forEach(c => c.notes()); }
+
+  /* ---- Registro IS: offline-first queue (WorkManager, KEEP) ---- */
+  const people = [{ n: 'A', on: true }, { n: 'B', on: false }, { n: 'C', on: true }, { n: 'D', on: true }];
+  let online = false, photos = 0, uploading = false;
+  const queue = [];
+  const netBtn = $('#re-net'), netKnob = $('#re-net .knob'), netState = $('#re-net-state'), sig = $('#re-sig');
+  const netX = new Spring(0, v => netKnob.style.transform = `translateX(${v}px)`);
+  const pList = $('#re-people'), qList = $('#re-queue'), qCount = $('#re-count');
+  function drawPeople() {
+    pList.innerHTML = people.map((p, i) => `<li><span>${t('dre.p')} ${p.n}</span><button type="button" class="mark" aria-pressed="${p.on}" data-i="${i}">${t(p.on ? 'dre.yes' : 'dre.nope')}</button></li>`).join('');
+  }
+  function drawQueue() {
+    const pending = queue.filter(q => q.st !== 'done').length;
+    qCount.textContent = pending;
+    qList.innerHTML = queue.length ? queue.map(q => `<li><span>${q.k === 'att' ? t('q.att', { n: q.n }) : t('q.photo', { n: q.n })}</span><span class="q-st ${q.st}">${t('q.' + (q.st === 'queued' ? 'queued' : q.st))}</span></li>`).join('')
+      : `<li class="empty">${t('dre.empty')}</li>`;
+  }
+  function drawNet(animate) {
+    netBtn.setAttribute('aria-checked', String(online));
+    netState.textContent = t(online ? 'dre.on' : 'dre.off');
+    sig.classList.toggle('off', !online);
+    const travel = $('#re-net .track').clientWidth - netKnob.offsetWidth - 4;
+    animate ? netX.to(online ? travel : 0, { damping: 0.82, response: 0.3 }) : netX.set(online ? travel : 0);
+  }
+  // One worker at a time: asking again while it runs does not restart it (ExistingWorkPolicy.KEEP).
+  function requestSync() {
+    if (uploading || !online) return;
+    const next = queue.find(q => q.st === 'queued' || q.st === 'err');
+    if (!next) return;
+    uploading = true; next.st = 'up'; drawQueue();
+    setTimeout(() => {
+      uploading = false;
+      next.st = online ? 'done' : 'err';
+      drawQueue();
+      requestSync();
+    }, reduce ? 200 : 1100);
+  }
+  pList.addEventListener('click', e => { const b = e.target.closest('.mark'); if (!b) return; const p = people[+b.dataset.i]; p.on = !p.on; drawPeople(); });
+  $('#re-save').addEventListener('click', () => {
+    const n = people.filter(p => p.on).length;
+    const waiting = queue.find(q => q.k === 'att' && (q.st === 'queued' || q.st === 'err'));
+    if (waiting) waiting.n = n; else queue.push({ k: 'att', n, st: 'queued' });
+    drawQueue(); requestSync();
+  });
+  $('#re-photo').addEventListener('click', () => { queue.push({ k: 'photo', n: ++photos, st: 'queued' }); drawQueue(); requestSync(); });
+  netBtn.addEventListener('click', () => { online = !online; drawNet(true); requestSync(); });
+
+  /* ---- Biblioteca: the local rules engine used when Gemini is unavailable ---- */
+  const HOURS = { 8: 6, 9: 11, 10: 14, 11: 19, 12: 22, 13: 17, 14: 9, 15: 8, 16: 12, 17: 7, 18: 3 };
+  $('#bi-bars').innerHTML = Object.entries(HOURS).map(([h, v]) => `<span style="height:${v / 22 * 100}%"><em>${h}</em></span>`).join('');
+  const chat = $('#bi-chat'), chips = $('#bi-chips'), form = $('#bi-form'), input = $('#bi-input');
+  const norm = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+  function answer(q) {
+    const s = norm(q), h = s.match(/\b(\d{1,2})(?::00)?\s*(h|hrs|am|pm)?\b/);
+    if (h && /(hora|a las|llega|gente|people|hour|at|come)/.test(s)) {
+      let hr = +h[1]; if (h[2] === 'pm' && hr < 12) hr += 12;
+      return HOURS[hr] != null ? t('a.hour', { n: HOURS[hr], h: hr }) : t('a.nohour');
+    }
+    if (/(carrera|major|career|program)/.test(s)) return t('a.major');
+    if (/(prepa|bachiller|high school|nivel|level)/.test(s)) return t('a.prepa');
+    if (/(docente|maestr|profes|administrativ|teacher|staff)/.test(s)) return t('a.staff');
+    if (/(visita|total|cuant|hoy|how many|today|visits)/.test(s)) return t('a.total');
+    return t('a.none');
+  }
+  const say = (txt, who) => { const m = document.createElement('div'); m.className = 'msg ' + who; m.textContent = txt; chat.appendChild(m); chat.scrollTop = chat.scrollHeight; };
+  function ask(q) { if (!q.trim()) return; say(q, 'me'); setTimeout(() => say(answer(q), 'bot'), reduce ? 0 : 260); }
+  form.addEventListener('submit', e => { e.preventDefault(); ask(input.value); input.value = ''; });
+  chips.addEventListener('click', e => { const b = e.target.closest('button'); if (b) ask(b.textContent); });
+  function drawChat(reset) {
+    chips.innerHTML = ['dbi.q1', 'dbi.q2', 'dbi.q3', 'dbi.q4'].map(k => `<button type="button">${t(k)}</button>`).join('');
+    if (reset) { chat.innerHTML = ''; say(t('dbi.hello'), 'bot'); }
+  }
+
+  function syncDemos(first) {
+    drawRecs(); drawDetail(); drawPeople(); drawQueue(); drawNet(false); drawChat(first || !chat.children.length || chat.children.length === 1);
+  }
 
   /* ================= reveal + neon ignition ================= */
   const neon = $('#neon');
@@ -901,7 +1061,7 @@ private object Llave {
 
   apply(lang, false);
   onScroll();
-  (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => { placeThumb(false); placeInd(false); codeWins.forEach(c => c.relayout()); });
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => { placeThumb(false); placeInd(false); drawNet(false); });
 })();
 </script>
 </body>
