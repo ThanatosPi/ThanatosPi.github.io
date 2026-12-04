@@ -1,0 +1,5 @@
+# Design-process files: never served by GitHub Pages
+.impeccable/
+PRODUCT.md
+DESIGN.md
+.claude/

@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sebastián Vidal · Software</title>
+<meta name="description" content="Emiliano Sebastián Vidal Merino: estudiante de Ingeniería en Software. Apps Android y full-stack, datos y agentes de IA.">
+<meta name="theme-color" content="#0e0c1d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230e0c1d'/%3E%3Cpath d='M6 8h20L16 26z' fill='none' stroke='%23ffb547' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Big+Shoulders+Display:wght@600;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#0e0c1d;
+  --night-2:#151229;
+  --panel:#1b1734;
+  --panel-2:#221d40;
+  --rule:#342d5c;
+  --ink:#eeeaf8;
+  --ink-2:#b9b2d6;
+  --ink-3:#8f87b3;
+  --sodium:#ffb547;
+  --datos:#3fd2d6;
+  --movil:#ffb547;
+  --web:#9b9bff;
+  --ia:#ff5fae;
+  --flap:#0a0915;
+  --display:"Big Shoulders Display", "Arial Narrow", sans-serif;
+  --body:"Atkinson Hyperlegible", system-ui, sans-serif;
+  --mono:"JetBrains Mono", ui-monospace, Consolas, monospace;
+  --rail-w:5.5rem;
+  --ease-out:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scrollbar-color:var(--rule) var(--night)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{
+  margin:0;background:var(--night);color:var(--ink);
+  font:400 1.0625rem/1.6 var(--body);
+  -webkit-font-smoothing:antialiased;
+  background-image:
+    radial-gradient(60rem 30rem at 85% -10%, rgba(255,181,71,.10), transparent 70%),
+    radial-gradient(40rem 30rem at 0% 40%, rgba(63,210,214,.06), transparent 70%),
+    radial-gradient(50rem 40rem at 100% 85%, rgba(255,95,174,.06), transparent 70%);
+  background-attachment:fixed;
+}
+::selection{background:var(--sodium);color:var(--night)}
+::-webkit-scrollbar{width:10px}
+::-webkit-scrollbar-track{background:var(--night)}
+::-webkit-scrollbar-thumb{background:var(--rule);border-radius:10px;border:2px solid var(--night)}
+a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:1px}
+:focus-visible{outline:2px solid var(--sodium);outline-offset:3px;border-radius:4px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- top bar ---------- */
+.top{
+  position:fixed;inset:0 0 auto 0;z-index:20;height:3.75rem;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 clamp(1rem,3vw,2rem) 0 calc(var(--rail-w) + .5rem);
+  background:linear-gradient(var(--night) 55%, rgba(14,12,29,0));
+}
+.brand{display:flex;align-items:center;gap:.6rem;text-decoration:none;font:800 1.15rem/1 var(--display);letter-spacing:.06em;text-transform:uppercase}
+.brand svg{width:1.4rem;height:1.4rem}
+.lang{display:flex;border:1px solid var(--rule);border-radius:999px;padding:3px;background:var(--night-2)}
+.lang button{
+  appearance:none;border:0;background:transparent;color:var(--ink-2);cursor:pointer;
+  font:600 .8rem/1 var(--mono);letter-spacing:.08em;padding:.5rem .8rem;border-radius:999px;
+  transition:background .25s var(--ease-out), color .25s var(--ease-out);
+}
+.lang button[aria-pressed="true"]{background:var(--sodium);color:var(--night)}
+.lang button:not([aria-pressed="true"]):hover{color:var(--ink)}
+
+/* ---------- rail ---------- */
+.rail{
+  position:fixed;z-index:15;left:0;top:0;bottom:0;width:var(--rail-w);
+  display:flex;justify-content:center;
+}
+.rail-track{position:absolute;top:5.5rem;bottom:2.5rem;left:50%;width:6px;margin-left:-3px;border-radius:6px;
+  background:linear-gradient(var(--movil),var(--datos) 30%,var(--web) 60%,var(--ia));opacity:.35}
+.rail-fill{position:absolute;top:5.5rem;left:50%;width:6px;margin-left:-3px;border-radius:6px;height:0;
+  background:linear-gradient(var(--movil),var(--datos) 30%,var(--web) 60%,var(--ia));background-size:100% var(--track-h,100vh)}
+.rail ol{list-style:none;margin:0;padding:0;position:absolute;top:5.5rem;bottom:2.5rem;left:0;right:0}
+.rail li{position:absolute;left:0;right:0;transform:translateY(-50%)}
+.rail a{
+  display:block;margin:0 auto;width:1.15rem;height:1.15rem;border-radius:50%;
+  background:var(--night);border:3px solid var(--ink-3);
+  transition:border-color .3s var(--ease-out), transform .3s var(--ease-out), background .3s;
+}
+.rail a:hover{transform:scale(1.2);border-color:var(--ink)}
+.rail a[aria-current="true"]{border-color:var(--sodium);background:var(--sodium)}
+.rail a span{
+  position:absolute;left:calc(50% + 1.1rem);top:50%;transform:translateY(-50%) translateX(-.4rem);
+  white-space:nowrap;font:600 .72rem/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;
+  color:var(--ink);background:var(--panel-2);padding:.35rem .5rem;border-radius:4px;
+  opacity:0;pointer-events:none;transition:opacity .2s, transform .3s var(--ease-out);
+}
+.rail a:hover span,.rail a:focus-visible span{opacity:1;transform:translateY(-50%)}
+.train{
+  position:absolute;left:50%;top:5.5rem;width:1.6rem;height:2.6rem;margin-left:-.8rem;margin-top:-1.3rem;
+  border-radius:.8rem;background:var(--ink);box-shadow:0 6px 18px rgba(0,0,0,.55);
+  display:grid;place-items:center;pointer-events:none;will-change:transform;
+}
+.train::before{content:"";width:.5rem;height:.5rem;border-radius:50%;background:var(--sodium)}
+
+.progress{display:none}
+
+/* ---------- layout ---------- */
+main{padding-left:var(--rail-w)}
+.wrap{width:min(72rem,100% - clamp(2rem,6vw,5rem));margin-inline:auto}
+section{scroll-margin-top:4rem}
+
+/* ---------- hero ---------- */
+.hero{min-height:100svh;display:grid;align-items:center;padding:6.5rem 0 4rem}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(2rem,5vw,4.5rem);align-items:center}
+.hero h1{
+  margin:0;font:900 clamp(4rem,10.5vw,8.6rem)/.86 var(--display);letter-spacing:-.01em;text-transform:uppercase;
+}
+.hero h1 .l2{display:block;color:var(--sodium)}
+.fullname{margin:1.1rem 0 0;font:600 .88rem/1.4 var(--mono);letter-spacing:.02em;color:var(--ink-3)}
+.thesis{margin:1.6rem 0 0;font-size:clamp(1.2rem,1.9vw,1.45rem);line-height:1.45;max-width:30ch;text-wrap:balance}
+.where{margin:.9rem 0 0;color:var(--ink-2);max-width:42ch}
+.actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:2rem}
+.btn{
+  display:inline-flex;align-items:center;gap:.55rem;text-decoration:none;cursor:pointer;
+  font:700 1rem/1 var(--body);padding:.95rem 1.3rem;border-radius:.6rem;border:1px solid transparent;
+  transition:transform .25s var(--ease-out), background .25s, border-color .25s, color .25s;
+}
+.btn svg{width:1.1rem;height:1.1rem;flex:none}
+.btn-primary{background:var(--sodium);color:var(--night)}
+.btn-primary:hover{transform:translateY(-2px);background:#ffc56e}
+.btn-ghost{border-color:var(--rule);color:var(--ink);background:rgba(27,23,52,.6)}
+.btn-ghost:hover{border-color:var(--ink-2);transform:translateY(-2px)}
+.btn:active{transform:translateY(0) scale(.98)}
+
+/* ---------- flap board ---------- */
+.board{
+  background:var(--flap);border-radius:.9rem;padding:1.1rem 1.1rem 1.25rem;
+  box-shadow:0 14px 24px -10px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.04);
+}
+.board-head{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:0 .3rem .85rem;border-bottom:1px solid var(--rule)}
+.board-title{font:800 1.35rem/1 var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--sodium)}
+.board-clock{font:600 .82rem/1 var(--mono);color:var(--ink-3);font-variant-numeric:tabular-nums}
+.board-row{display:grid;grid-template-columns:5.6rem minmax(0,1fr) auto;gap:.4rem .9rem;align-items:center;padding:.85rem .3rem;border-bottom:1px dashed #2a2449}
+.board-row:last-child{border-bottom:0;padding-bottom:.2rem}
+.board-cols{display:grid;grid-template-columns:5.6rem minmax(0,1fr) auto;gap:.9rem;padding:.7rem .3rem .2rem;font:600 .72rem/1 var(--mono);letter-spacing:.12em;color:var(--ink-3);text-transform:uppercase}
+.board-row .dest{min-width:0}.board-row .st{justify-self:end}
+.badges{display:flex;gap:.3rem;flex-wrap:wrap}
+.badge{
+  display:inline-grid;place-items:center;min-width:1.65rem;height:1.65rem;padding:0 .35rem;border-radius:999px;
+  font:800 .8rem/1 var(--display);letter-spacing:.04em;color:var(--night);
+}
+.badge.d{background:var(--datos)}.badge.m{background:var(--movil)}.badge.w{background:var(--web)}.badge.i{background:var(--ia)}
+.flap{display:inline-flex;flex-wrap:nowrap;gap:2px;font:600 clamp(.72rem,1vw,.86rem)/1 var(--mono);text-transform:uppercase;min-width:0;overflow:hidden}
+.flap .c{
+  display:inline-grid;place-items:center;width:1.12em;height:1.6em;border-radius:2px;
+  background:linear-gradient(#1d1936 50%,#171330 50%);color:var(--ink);position:relative;
+}
+.flap .c::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(0,0,0,.6)}
+.flap .c.sp{background:transparent}
+.flap.status .c{color:var(--sodium)}
+.flap .c.turn{animation:flip .09s linear}
+@keyframes flip{0%{transform:scaleY(1)}50%{transform:scaleY(.15)}100%{transform:scaleY(1)}}
+
+/* ---------- stations ---------- */
+.station{padding:clamp(5rem,11vw,9rem) 0}
+.station + .station{border-top:1px solid #231e42}
+.sign{display:grid;grid-template-columns:auto 1fr;gap:.6rem 1.2rem;align-items:center;margin-bottom:2.6rem}
+.sign .badges{grid-row:1 / span 2}
+.sign .badge{min-width:2.4rem;height:2.4rem;font-size:1.05rem}
+.sign h2{margin:0;font:900 clamp(3rem,7vw,5.6rem)/.9 var(--display);text-transform:uppercase;letter-spacing:-.005em}
+.sign p{margin:0;color:var(--ink-2);font:600 .9rem/1.45 var(--mono);letter-spacing:.01em}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2rem,5vw,4.5rem);align-items:start}
+.prose p{margin:0 0 1.1rem;max-width:62ch}
+.prose p:first-child{font-size:1.25rem;line-height:1.5;color:var(--ink)}
+.prose strong{color:var(--sodium);font-weight:700}
+.role{display:inline-block;margin-bottom:1.3rem;font:700 .95rem/1.3 var(--body);color:var(--night);background:var(--ink);padding:.45rem .75rem;border-radius:.35rem}
+.tech{display:flex;flex-wrap:wrap;gap:.45rem;margin:1.6rem 0 0;padding:0;list-style:none}
+.tech li{font:400 .8rem/1 var(--mono);padding:.5rem .65rem;border:1px solid var(--rule);border-radius:.35rem;color:var(--ink-2)}
+.link-arrow{display:inline-flex;align-items:center;gap:.5rem;margin-top:1.6rem;font-weight:700;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--sodium);padding-bottom:.15rem}
+.link-arrow:hover{color:var(--sodium)}
+.link-arrow svg{width:1rem;height:1rem;transition:transform .25s var(--ease-out)}
+.link-arrow:hover svg{transform:translate(3px,-3px)}
+
+/* demo panel shared */
+.demo{background:var(--panel);border-radius:.9rem;overflow:hidden;box-shadow:0 12px 22px -12px rgba(0,0,0,.6)}
+.demo-head{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.9rem 1.1rem;border-bottom:1px solid var(--rule);background:var(--panel-2)}
+.demo-head strong{font:800 1.1rem/1 var(--display);letter-spacing:.06em;text-transform:uppercase}
+.demo-note{font:400 .72rem/1.3 var(--mono);color:var(--ink-3);text-align:right}
+
+/* anaquel demo */
+.reco{width:100%;border-collapse:collapse;font-size:.92rem}
+.reco th{font:600 .72rem/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);text-align:left;padding:.9rem 1.1rem .5rem}
+.reco td{padding:.85rem 1.1rem;border-top:1px solid #2a2449;vertical-align:middle}
+.reco .act{font:800 .95rem/1 var(--display);letter-spacing:.08em}
+.act.liq{color:var(--ia)}.act.ret{color:var(--datos)}.act.res{color:var(--movil)}
+.range{font:400 .8rem/1.3 var(--mono);color:var(--ink-2);white-space:nowrap;font-variant-numeric:tabular-nums}
+.range b{color:var(--ink);font-weight:600}
+.approve{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem 1.1rem;border-top:1px solid var(--rule);background:var(--panel-2)}
+.approve p{margin:0;font-size:.9rem;color:var(--ink-2)}
+.approve button{
+  appearance:none;cursor:pointer;border:1px solid var(--sodium);background:transparent;color:var(--sodium);
+  font:700 .92rem/1 var(--body);padding:.75rem 1rem;border-radius:.5rem;white-space:nowrap;
+  transition:background .25s var(--ease-out), color .25s;
+}
+.approve button:hover{background:rgba(255,181,71,.12)}
+.approve button[aria-pressed="true"]{background:var(--sodium);color:var(--night)}
+
+/* registro demo */
+.queue{list-style:none;margin:0;padding:.4rem 0}
+.queue li{display:grid;grid-template-columns:1fr auto;gap:1rem;align-items:center;padding:.85rem 1.1rem;border-top:1px solid #2a2449}
+.queue li:first-child{border-top:0}
+.queue .what{font-weight:700}
+.queue .what small{display:block;font:400 .75rem/1.4 var(--mono);color:var(--ink-3)}
+.pill{font:600 .72rem/1 var(--mono);letter-spacing:.04em;padding:.45rem .6rem;border-radius:999px;white-space:nowrap;border:1px solid var(--rule);color:var(--ink-2);transition:background .4s var(--ease-out), color .4s, border-color .4s}
+.pill.ok{background:rgba(63,210,214,.14);border-color:var(--datos);color:var(--datos)}
+.net{display:flex;align-items:center;gap:.5rem;font:600 .72rem/1 var(--mono);color:var(--ink-3)}
+.net i{width:.55rem;height:.55rem;border-radius:50%;background:var(--ia);transition:background .4s}
+.net.on i{background:var(--datos)}
+.replay{appearance:none;border:0;background:none;color:var(--ink-2);cursor:pointer;font:600 .75rem/1 var(--mono);text-decoration:underline;text-underline-offset:.25em;padding:.3rem}
+.replay:hover{color:var(--ink)}
+
+/* quiet station */
+.station.quiet .sign h2{font-size:clamp(2.4rem,5vw,3.8rem)}
+.station.quiet .prose p:first-child{font-size:1.1rem}
+
+/* ---------- line map ---------- */
+.map{display:grid;gap:2.4rem;margin-top:1rem}
+.line{display:grid;grid-template-columns:9rem minmax(0,1fr);gap:1.2rem;align-items:start}
+.line h3{margin:.15rem 0 0;display:flex;align-items:center;gap:.6rem;font:800 1.35rem/1 var(--display);letter-spacing:.06em;text-transform:uppercase}
+.stops{position:relative;display:flex;flex-wrap:wrap;gap:1.1rem 0;list-style:none;margin:0;padding:0}
+.stops li{position:relative;padding:1.55rem 1.4rem 0 0;font-size:.98rem;color:var(--ink)}
+.stops li::before{content:"";position:absolute;left:0;right:0;top:.5rem;height:6px;background:var(--c);border-radius:0}
+.stops li:first-child::before{border-radius:6px 0 0 6px}
+.stops li:last-child::before{right:auto;width:1rem;border-radius:0 6px 6px 0}
+.stops li::after{content:"";position:absolute;left:0;top:.08rem;width:.95rem;height:.95rem;border-radius:50%;background:var(--night);border:3px solid var(--c);box-sizing:border-box;transform:translateY(-1px)}
+.line.d{--c:var(--datos)}.line.m{--c:var(--movil)}.line.w{--c:var(--web)}.line.i{--c:var(--ia)}
+
+.transfers{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(2rem,5vw,4rem);margin-top:clamp(4rem,8vw,6rem);padding-top:2.5rem;border-top:1px solid var(--rule)}
+.transfers h3{margin:0 0 1rem;font:800 1.35rem/1 var(--display);letter-spacing:.06em;text-transform:uppercase;color:var(--sodium)}
+.transfers dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:.6rem 1.2rem}
+.transfers dt{font:600 .8rem/1.6 var(--mono);color:var(--ink-3);text-transform:uppercase;letter-spacing:.06em;white-space:nowrap}
+.transfers dd{margin:0;color:var(--ink-2)}
+
+/* ---------- terminal ---------- */
+.terminal{padding:clamp(6rem,12vw,10rem) 0 3rem;border-top:1px solid #231e42}
+.terminal h2{margin:0;font:900 clamp(3.4rem,9vw,7.5rem)/.88 var(--display);text-transform:uppercase}
+.terminal h2 span{color:var(--sodium)}
+.terminal p.lead{font-size:1.3rem;max-width:36ch;margin:1.5rem 0 2.2rem;color:var(--ink-2)}
+footer{margin-top:clamp(5rem,10vw,8rem);padding-top:1.4rem;border-top:1px solid var(--rule);display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font:400 .78rem/1.4 var(--mono);color:var(--ink-3)}
+
+/* ---------- reveal ---------- */
+.js .rv{opacity:0;transform:translateY(18px);filter:blur(4px);transition:opacity .9s var(--ease-out), transform .9s var(--ease-out), filter .9s var(--ease-out)}
+.js .rv.in{opacity:1;transform:none;filter:none}
+@media (prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;filter:none;transition:none}}
+
+/* ---------- responsive ---------- */
+@media (max-width:960px){
+  :root{--rail-w:0rem}
+  .rail{display:none}
+  .progress{display:block;position:fixed;z-index:21;top:3.75rem;left:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);
+    background:linear-gradient(90deg,var(--movil),var(--datos),var(--web),var(--ia))}
+  .top{padding-left:clamp(1rem,4vw,2rem)}
+  .hero{padding-top:5.5rem}
+  .hero .wrap{grid-template-columns:1fr}
+  .cols{grid-template-columns:1fr}
+  .transfers{grid-template-columns:1fr}
+  .line{grid-template-columns:1fr;gap:.9rem}
+}
+@media (max-width:520px){
+  body{font-size:1rem}
+  .board{padding:.9rem .7rem 1rem}
+  .board-row,.board-cols{grid-template-columns:4.4rem minmax(0,1fr)}
+  .board-cols span:last-child{display:none}
+  .board-row .st{grid-column:2;justify-self:start}
+  .flap{font-size:.74rem}
+  .reco th:nth-child(3),.reco td:nth-child(3){display:none}
+  .approve{flex-direction:column;align-items:stretch}
+  .sign{grid-template-columns:1fr;gap:.9rem}
+  .sign .badges{grid-row:auto}
+  /* line map turns vertical: one continuous line per route, like a strip map */
+  .stops{flex-direction:column;gap:0;padding-left:.2rem}
+  .stops li{padding:.15rem 0 1rem 1.9rem}
+  .stops li::before,.stops li:first-child::before{left:.36rem;right:auto;top:0;bottom:0;width:6px;height:auto;border-radius:0}
+  .stops li:first-child::before{top:.6rem;border-radius:6px 6px 0 0}
+  .stops li:last-child::before{top:0;bottom:auto;height:.6rem;width:6px;border-radius:0 0 6px 6px}
+  .stops li::after{left:0;top:.2rem}
+  .transfers dl{grid-template-columns:1fr;gap:.2rem}
+  .transfers dd{margin-bottom:.7rem}
+}
+</style>
+</head>
+<body>
+<a class="sr-only" href="#anaquel" data-i18n="skip">Saltar al contenido</a>
+
+<header class="top">
+  <a class="brand" href="#inicio" aria-label="Sebastián Vidal">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 7h22L16 26z" fill="none" stroke="#ffb547" stroke-width="3" stroke-linejoin="round"/></svg>
+    <span>S. Vidal</span>
+  </a>
+  <div class="lang" role="group" aria-label="Idioma / Language">
+    <button type="button" data-lang="es" aria-pressed="true">ES</button>
+    <button type="button" data-lang="en" aria-pressed="false">EN</button>
+  </div>
+</header>
+<div class="progress" aria-hidden="true"></div>
+
+<nav class="rail" aria-label="Estaciones">
+  <div class="rail-track"></div>
+  <div class="rail-fill"></div>
+  <ol>
+    <li><a href="#inicio"><span data-i18n="st.inicio">Inicio</span></a></li>
+    <li><a href="#anaquel"><span>Anaquel</span></a></li>
+    <li><a href="#registro"><span>Registro IS</span></a></li>
+    <li><a href="#biblioteca"><span data-i18n="st.biblio">Biblioteca</span></a></li>
+    <li><a href="#code128"><span>CODE128</span></a></li>
+    <li><a href="#mapa"><span data-i18n="st.mapa">Mapa de líneas</span></a></li>
+    <li><a href="#terminal"><span data-i18n="st.terminal">Terminal</span></a></li>
+  </ol>
+  <div class="train" aria-hidden="true"></div>
+</nav>
+
+<main>
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="inicio" data-station>
+    <div class="wrap">
+      <div>
+        <h1><span>Sebastián</span><span class="l2">Vidal</span></h1>
+        <p class="fullname">Emiliano Sebastián Vidal Merino</p>
+        <p class="thesis" data-i18n="thesis">Construyo herramientas que la gente usa de verdad, y convierto procesos desordenados en datos confiables.</p>
+        <p class="where" data-i18n="where">Ingeniería en Software y Sistemas Computacionales · Universidad La Salle Nezahualcóyotl · Ciudad de México</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#anaquel">
+            <span data-i18n="cta.ride">Recorrer la línea</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="https://www.linkedin.com/in/emiliano-sebastian-vidal-merino-8948a5210" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4V21H3V9.75Zm6.5 0h3.83v1.54h.06c.53-1 1.84-2.06 3.8-2.06 4.06 0 4.81 2.6 4.81 6V21h-4v-5.1c0-1.22-.02-2.78-1.7-2.78-1.7 0-1.96 1.33-1.96 2.7V21h-4V9.75Z"/></svg>
+            LinkedIn
+          </a>
+        </div>
+      </div>
+
+      <div class="board" role="table" aria-label="Proyectos" data-i18n-aria="board.aria">
+        <div class="board-head" role="presentation">
+          <span class="board-title" data-i18n="board.title">Salidas</span>
+          <span class="board-clock" aria-hidden="true">--:--</span>
+        </div>
+        <div class="board-cols" role="row">
+          <span role="columnheader" data-i18n="board.line">Línea</span>
+          <span role="columnheader" data-i18n="board.dest">Destino</span>
+          <span role="columnheader" data-i18n="board.status">Estado</span>
+        </div>
+        <div class="board-row" role="row">
+          <span class="badges" role="cell"><b class="badge d">D</b><b class="badge m">M</b><b class="badge i">IA</b></span>
+          <span class="dest" role="cell"><span class="flap" data-flap="b1.dest">Anaquel</span></span><span class="st" role="cell"><span class="flap status" data-flap="b1.st">En servicio</span></span>
+        </div>
+        <div class="board-row" role="row">
+          <span class="badges" role="cell"><b class="badge m">M</b><b class="badge d">D</b></span>
+          <span class="dest" role="cell"><span class="flap" data-flap="b2.dest">Registro IS</span></span><span class="st" role="cell"><span class="flap status" data-flap="b2.st">Entregado</span></span>
+        </div>
+        <div class="board-row" role="row">
+          <span class="badges" role="cell"><b class="badge w">W</b><b class="badge d">D</b><b class="badge i">IA</b></span>
+          <span class="dest" role="cell"><span class="flap" data-flap="b3.dest">Biblioteca</span></span><span class="st" role="cell"><span class="flap status" data-flap="b3.st">En uso</span></span>
+        </div>
+        <div class="board-row" role="row">
+          <span class="badges" role="cell"><b class="badge m">M</b></span>
+          <span class="dest" role="cell"><span class="flap" data-flap="b4.dest">CODE128</span></span><span class="st" role="cell"><span class="flap status" data-flap="b4.st">iOS+Android</span></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ANAQUEL ============ -->
+  <section class="station" id="anaquel" data-station>
+    <div class="wrap">
+      <div class="sign rv">
+        <span class="badges"><b class="badge d">D</b><b class="badge m">M</b><b class="badge i">IA</b></span>
+        <h2>Anaquel</h2>
+        <p data-i18n="an.sub">Agente de rotación de inventario · Proyecto Integrador · 2026</p>
+      </div>
+      <div class="cols">
+        <div class="prose rv">
+          <span class="role" data-i18n="an.role">Director de proyecto · equipo de 9</span>
+          <p data-i18n="an.p1">Cada noche, un agente revisa las ventas de un comercio local y recomienda qué liquidar, qué retener y qué resurtir.</p>
+          <p data-i18n-html="an.p2">El dueño <strong>autoriza</strong> antes de que se ejecute nada. Los límites de precio son deterministas (mínimo &lt; propuesto &lt; original): el agente los lee, pero nunca los calcula.</p>
+          <p data-i18n="an.p3">La app Android se construye dirigiendo agentes de IA, con revisión cruzada entre ellos y pruebas en cada incremento.</p>
+          <ul class="tech" aria-label="Tecnologías">
+            <li>Kotlin</li><li>Jetpack Compose</li><li>PostgreSQL</li><li>Python</li>
+          </ul>
+          <a class="link-arrow" href="https://github.com/ThanatosPi/anaquel" target="_blank" rel="noopener"><span data-i18n="an.repo">Ver el repositorio</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        </div>
+        <div class="demo rv">
+          <div class="demo-head"><strong data-i18n="an.demo">Recomendaciones de esta noche</strong><span class="demo-note" data-i18n="demo.sample">datos de ejemplo</span></div>
+          <table class="reco">
+            <thead><tr><th data-i18n="an.th1">Producto</th><th data-i18n="an.th2">Acción</th><th data-i18n="an.th3">Precio · mín &lt; prop &lt; orig</th></tr></thead>
+            <tbody>
+              <tr><td data-i18n="an.r1">Café molido 500 g</td><td class="act liq" data-i18n="an.liq">Liquidar</td><td class="range">$89 &lt; <b>$104</b> &lt; $129</td></tr>
+              <tr><td data-i18n="an.r2">Galletas surtidas</td><td class="act ret" data-i18n="an.ret">Retener</td><td class="range">—</td></tr>
+              <tr><td data-i18n="an.r3">Atún en agua</td><td class="act res" data-i18n="an.res">Resurtir</td><td class="range">—</td></tr>
+            </tbody>
+          </table>
+          <div class="approve">
+            <p data-i18n="an.wait" id="approve-state">Esperando autorización del dueño.</p>
+            <button type="button" aria-pressed="false" id="approve-btn" data-i18n="an.btn">Autorizar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ REGISTRO IS ============ -->
+  <section class="station" id="registro" data-station>
+    <div class="wrap">
+      <div class="sign rv">
+        <span class="badges"><b class="badge m">M</b><b class="badge d">D</b></span>
+        <h2>Registro IS</h2>
+        <p data-i18n="re.sub">Servicio social · Centros Comunitarios La Salle Neza · 08–11/2026</p>
+      </div>
+      <div class="cols">
+        <div class="demo rv" id="queue-demo">
+          <div class="demo-head"><strong data-i18n="re.demo">Cola de sincronización</strong><span class="net" id="net"><i></i><span data-i18n="re.off">sin red</span></span></div>
+          <ul class="queue">
+            <li><span class="what" data-i18n-html="re.q1">Asistencia del día<small>Room + SQLCipher</small></span><span class="pill" data-i18n="re.queued">en cola</span></li>
+            <li><span class="what" data-i18n-html="re.q2">Evidencia fotográfica<small>Google Drive</small></span><span class="pill" data-i18n="re.queued">en cola</span></li>
+            <li><span class="what" data-i18n-html="re.q3">Bitácora<small>Google Sheets</small></span><span class="pill" data-i18n="re.queued">en cola</span></li>
+          </ul>
+          <div class="approve"><p data-i18n="re.note">Simulación del comportamiento real de la app.</p><button type="button" class="replay" id="replay" data-i18n="re.replay">Repetir</button></div>
+        </div>
+        <div class="prose rv">
+          <p data-i18n="re.p1">Una app Android que lleva el registro diario de un taller para adultos mayores: asistencia, evidencias y bitácora.</p>
+          <p data-i18n-html="re.p2">Los datos personales se guardan <strong>cifrados</strong> en el teléfono y se sincronizan con Google Drive y Sheets por OAuth. Si no hay red, todo espera en una cola y se envía después, sin perder nada.</p>
+          <p data-i18n="re.p3">Diseñé e impartí el taller (3 horas diarias) y construí la app que lo sostiene. 49 pruebas instrumentadas.</p>
+          <ul class="tech" aria-label="Tecnologías">
+            <li>Kotlin</li><li>Jetpack Compose</li><li>Room + SQLCipher</li><li>Drive / Sheets API</li><li>OAuth</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ BIBLIOTECA ============ -->
+  <section class="station" id="biblioteca" data-station>
+    <div class="wrap">
+      <div class="sign rv">
+        <span class="badges"><b class="badge w">W</b><b class="badge d">D</b><b class="badge i">IA</b></span>
+        <h2 data-i18n="bi.title">Biblioteca</h2>
+        <p data-i18n="bi.sub">Sistema de registro de visitantes · Universidad La Salle · 2025–2026</p>
+      </div>
+      <div class="cols">
+        <div class="prose rv">
+          <p data-i18n="bi.p1">Un sistema web en uso real para registrar y analizar las visitas a la biblioteca de la universidad.</p>
+          <p data-i18n="bi.p2">Backend por capas en Express 5 sobre SQL Server, y un panel con filtros, estadísticas y exportación a PDF y Excel.</p>
+        </div>
+        <div class="prose rv">
+          <p data-i18n="bi.p3">Un asistente responde preguntas sobre los datos reales con Google Gemini; si no hay red o API key, un motor de reglas local contesta en su lugar.</p>
+          <ul class="tech" aria-label="Tecnologías">
+            <li>React 19</li><li>Vite</li><li>Node.js</li><li>Express 5</li><li>SQL Server</li><li>Gemini API</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CODE128 ============ -->
+  <section class="station quiet" id="code128" data-station>
+    <div class="wrap">
+      <div class="sign rv">
+        <span class="badges"><b class="badge m">M</b></span>
+        <h2 data-i18n="co.title">Escáner CODE128</h2>
+        <p>iOS · Android · 2025–2026</p>
+      </div>
+      <div class="cols">
+        <div class="prose rv">
+          <p data-i18n="co.p1">La misma app nativa dos veces, con las mismas funciones: lectura de códigos CODE128 con la cámara, decodificación de un formato propio y registro persistente.</p>
+        </div>
+        <div class="prose rv">
+          <ul class="tech" aria-label="Tecnologías" style="margin-top:.4rem">
+            <li>Swift</li><li>SwiftUI</li><li>Kotlin</li><li>Jetpack Compose</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ MAPA ============ -->
+  <section class="station" id="mapa" data-station>
+    <div class="wrap">
+      <div class="sign rv">
+        <span class="badges"><b class="badge d">D</b><b class="badge m">M</b><b class="badge w">W</b><b class="badge i">IA</b></span>
+        <h2 data-i18n="ma.title">Mapa de líneas</h2>
+        <p data-i18n="ma.sub">Lo que uso, por línea</p>
+      </div>
+      <div class="map">
+        <div class="line d rv"><h3><b class="badge d">D</b><span data-i18n="ln.d">Datos</span></h3>
+          <ul class="stops"><li>SQL Server</li><li>PostgreSQL</li><li>MySQL</li><li>Oracle SQL</li><li>Python</li><li>Excel · Sheets</li><li data-i18n="ln.d7">Modelado relacional</li></ul></div>
+        <div class="line m rv"><h3><b class="badge m">M</b><span data-i18n="ln.m">Móvil</span></h3>
+          <ul class="stops"><li>Kotlin</li><li>Jetpack Compose</li><li>Room · SQLCipher</li><li>Swift</li><li>SwiftUI</li></ul></div>
+        <div class="line w rv"><h3><b class="badge w">W</b><span>Web</span></h3>
+          <ul class="stops"><li>React</li><li>Vite</li><li>Node.js</li><li>Express</li><li>PHP</li><li data-i18n="ln.w6">APIs REST</li></ul></div>
+        <div class="line i rv"><h3><b class="badge i">IA</b><span data-i18n="ln.i">IA aplicada</span></h3>
+          <ul class="stops"><li data-i18n="ln.i1">Agentes de IA</li><li>Claude Code</li><li>Gemini API</li><li data-i18n="ln.i4">Respaldos deterministas</li></ul></div>
+      </div>
+
+      <div class="transfers">
+        <div class="rv">
+          <h3 data-i18n="tr.cert">Certificaciones 2026</h3>
+          <dl>
+            <dt>Oracle Academy</dt><dd>Database Foundations</dd>
+            <dt>Anthropic</dt><dd>Claude Code in Action · Claude Platform 101 · Claude Code 101 · Claude 101 · Introduction to Claude Cowork</dd>
+            <dt>IBM</dt><dd>Data Analytics for Machine Learning · Machine Learning Methods and Tools</dd>
+            <dt>Google</dt><dd data-i18n="tr.google">Certificación de Gemini para estudiantes (K12 y universitarios)</dd>
+          </dl>
+        </div>
+        <div class="rv">
+          <h3 data-i18n="tr.lang">Idiomas</h3>
+          <dl>
+            <dt data-i18n="tr.es">Español</dt><dd data-i18n="tr.native">Nativo</dd>
+            <dt data-i18n="tr.en">Inglés</dt><dd>C2</dd>
+            <dt data-i18n="tr.fr">Francés</dt><dd data-i18n="tr.basic">Básico, en curso</dd>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TERMINAL ============ -->
+  <section class="terminal" id="terminal" data-station>
+    <div class="wrap">
+      <h2 class="rv"><span data-i18n="te.h1">Fin de</span><br><span data-i18n="te.h2">la línea</span></h2>
+      <p class="lead rv" data-i18n="te.lead">Si algo de esto te sirve para tu equipo, hablemos.</p>
+      <div class="actions rv">
+        <a class="btn btn-primary" href="https://www.linkedin.com/in/emiliano-sebastian-vidal-merino-8948a5210" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4V21H3V9.75Zm6.5 0h3.83v1.54h.06c.53-1 1.84-2.06 3.8-2.06 4.06 0 4.81 2.6 4.81 6V21h-4v-5.1c0-1.22-.02-2.78-1.7-2.78-1.7 0-1.96 1.33-1.96 2.7V21h-4V9.75Z"/></svg>
+          <span data-i18n="te.li">Escríbeme en LinkedIn</span>
+        </a>
+        <a class="btn btn-ghost" href="https://github.com/ThanatosPi" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+          GitHub
+        </a>
+      </div>
+      <footer>
+        <span>© 2026 Sebastián Vidal</span>
+        <span data-i18n="te.foot">Hecho a mano en HTML, CSS y JavaScript.</span>
+      </footer>
+    </div>
+  </section>
+</main>
+
+<script>
+(() => {
+  document.documentElement.classList.add('js');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------------- i18n ---------------- */
+  const T = {
+    es: {
+      skip:'Saltar al contenido','st.inicio':'Inicio','st.biblio':'Biblioteca','st.mapa':'Mapa de líneas','st.terminal':'Terminal',
+      thesis:'Construyo herramientas que la gente usa de verdad, y convierto procesos desordenados en datos confiables.',
+      where:'Ingeniería en Software y Sistemas Computacionales · Universidad La Salle Nezahualcóyotl · Ciudad de México',
+      'cta.ride':'Recorrer la línea','board.aria':'Proyectos','board.title':'Salidas','board.line':'Línea','board.dest':'Destino','board.status':'Estado',
+      'b1.dest':'Anaquel','b1.st':'En servicio','b2.dest':'Registro IS','b2.st':'Entregado','b3.dest':'Biblioteca','b3.st':'En uso','b4.dest':'CODE128','b4.st':'iOS+Android',
+      'an.sub':'Agente de rotación de inventario · Proyecto Integrador · 2026','an.role':'Director de proyecto · equipo de 9',
+      'an.p1':'Cada noche, un agente revisa las ventas de un comercio local y recomienda qué liquidar, qué retener y qué resurtir.',
+      'an.p2':'El dueño <strong>autoriza</strong> antes de que se ejecute nada. Los límites de precio son deterministas (mínimo &lt; propuesto &lt; original): el agente los lee, pero nunca los calcula.',
+      'an.p3':'La app Android se construye dirigiendo agentes de IA, con revisión cruzada entre ellos y pruebas en cada incremento.',
+      'an.repo':'Ver el repositorio','an.demo':'Recomendaciones de esta noche','demo.sample':'datos de ejemplo',
+      'an.th1':'Producto','an.th2':'Acción','an.th3':'Precio · mín < prop < orig','an.r1':'Café molido 500 g','an.r2':'Galletas surtidas','an.r3':'Atún en agua',
+      'an.liq':'Liquidar','an.ret':'Retener','an.res':'Resurtir','an.wait':'Esperando autorización del dueño.','an.done':'Autorizado: ahora sí se ejecuta.','an.btn':'Autorizar','an.btn2':'Autorizado',
+      're.sub':'Servicio social · Centros Comunitarios La Salle Neza · 08–11/2026','re.demo':'Cola de sincronización','re.off':'sin red','re.on':'en línea',
+      're.q1':'Asistencia del día<small>Room + SQLCipher</small>','re.q2':'Evidencia fotográfica<small>Google Drive</small>','re.q3':'Bitácora<small>Google Sheets</small>',
+      're.queued':'en cola','re.synced':'sincronizado','re.note':'Simulación del comportamiento real de la app.','re.replay':'Repetir',
+      're.p1':'Una app Android que lleva el registro diario de un taller para adultos mayores: asistencia, evidencias y bitácora.',
+      're.p2':'Los datos personales se guardan <strong>cifrados</strong> en el teléfono y se sincronizan con Google Drive y Sheets por OAuth. Si no hay red, todo espera en una cola y se envía después, sin perder nada.',
+      're.p3':'Diseñé e impartí el taller (3 horas diarias) y construí la app que lo sostiene. 49 pruebas instrumentadas.',
+      'bi.title':'Biblioteca','bi.sub':'Sistema de registro de visitantes · Universidad La Salle · 2025–2026',
+      'bi.p1':'Un sistema web en uso real para registrar y analizar las visitas a la biblioteca de la universidad.',
+      'bi.p2':'Backend por capas en Express 5 sobre SQL Server, y un panel con filtros, estadísticas y exportación a PDF y Excel.',
+      'bi.p3':'Un asistente responde preguntas sobre los datos reales con Google Gemini; si no hay red o API key, un motor de reglas local contesta en su lugar.',
+      'co.title':'Escáner CODE128','co.p1':'La misma app nativa dos veces, con las mismas funciones: lectura de códigos CODE128 con la cámara, decodificación de un formato propio y registro persistente.',
+      'ma.title':'Mapa de líneas','ma.sub':'Lo que uso, por línea','ln.d':'Datos','ln.d7':'Modelado relacional','ln.m':'Móvil','ln.w6':'APIs REST','ln.i':'IA aplicada','ln.i1':'Agentes de IA','ln.i4':'Respaldos deterministas',
+      'tr.cert':'Certificaciones 2026','tr.google':'Certificación de Gemini para estudiantes (K12 y universitarios)','tr.lang':'Idiomas','tr.es':'Español','tr.native':'Nativo','tr.en':'Inglés','tr.fr':'Francés','tr.basic':'Básico, en curso',
+      'te.h1':'Fin de','te.h2':'la línea','te.lead':'Si algo de esto te sirve para tu equipo, hablemos.','te.li':'Escríbeme en LinkedIn','te.foot':'Hecho a mano en HTML, CSS y JavaScript.'
+    },
+    en: {
+      skip:'Skip to content','st.inicio':'Start','st.biblio':'Library','st.mapa':'Line map','st.terminal':'Terminal',
+      thesis:'I build tools people actually use, and turn messy processes into reliable data.',
+      where:'Software and Computer Systems Engineering · Universidad La Salle Nezahualcóyotl · Mexico City',
+      'cta.ride':'Ride the line','board.aria':'Projects','board.title':'Departures','board.line':'Line','board.dest':'Destination','board.status':'Status',
+      'b1.dest':'Anaquel','b1.st':'In service','b2.dest':'Registro IS','b2.st':'Delivered','b3.dest':'Library','b3.st':'In use','b4.dest':'CODE128','b4.st':'iOS+Android',
+      'an.sub':'Inventory rotation agent · Capstone project · 2026','an.role':'Project lead · 9-person team',
+      'an.p1':'Every night, an agent reviews a local shop’s sales and recommends what to liquidate, what to hold and what to restock.',
+      'an.p2':'The owner <strong>approves</strong> before anything runs. Price limits are deterministic (minimum &lt; proposed &lt; original): the agent reads them but never computes them.',
+      'an.p3':'The Android app is built by directing AI agents, with cross-review between them and tests on every increment.',
+      'an.repo':'See the repository','an.demo':'Tonight’s recommendations','demo.sample':'sample data',
+      'an.th1':'Product','an.th2':'Action','an.th3':'Price · min < prop < orig','an.r1':'Ground coffee 500 g','an.r2':'Assorted cookies','an.r3':'Canned tuna',
+      'an.liq':'Liquidate','an.ret':'Hold','an.res':'Restock','an.wait':'Waiting for the owner’s approval.','an.done':'Approved: now it runs.','an.btn':'Approve','an.btn2':'Approved',
+      're.sub':'Community service · Centros Comunitarios La Salle Neza · 08–11/2026','re.demo':'Sync queue','re.off':'offline','re.on':'online',
+      're.q1':'Today’s attendance<small>Room + SQLCipher</small>','re.q2':'Photo evidence<small>Google Drive</small>','re.q3':'Daily log<small>Google Sheets</small>',
+      're.queued':'queued','re.synced':'synced','re.note':'A simulation of how the real app behaves.','re.replay':'Replay',
+      're.p1':'An Android app that keeps the daily records of a workshop for older adults: attendance, evidence and a daily log.',
+      're.p2':'Personal data is stored <strong>encrypted</strong> on the phone and synced to Google Drive and Sheets over OAuth. With no network, everything waits in a queue and goes out later, with nothing lost.',
+      're.p3':'I designed and ran the workshop (3 hours a day) and built the app behind it. 49 instrumented tests.',
+      'bi.title':'Library','bi.sub':'Visitor registration system · Universidad La Salle · 2025–2026',
+      'bi.p1':'A web system in real use to register and analyze visits to the university library.',
+      'bi.p2':'A layered Express 5 backend on SQL Server, and a dashboard with filters, statistics and PDF/Excel export.',
+      'bi.p3':'An assistant answers questions about the real data with Google Gemini; with no network or API key, a local rules engine answers instead.',
+      'co.title':'CODE128 Scanner','co.p1':'The same native app twice, with the same features: camera-based CODE128 scanning, decoding of a custom data format and persistent storage.',
+      'ma.title':'Line map','ma.sub':'What I use, by line','ln.d':'Data','ln.d7':'Relational modeling','ln.m':'Mobile','ln.w6':'REST APIs','ln.i':'Applied AI','ln.i1':'AI agents','ln.i4':'Deterministic fallbacks',
+      'tr.cert':'Certifications 2026','tr.google':'Gemini certification for students (K12 and university)','tr.lang':'Languages','tr.es':'Spanish','tr.native':'Native','tr.en':'English','tr.fr':'French','tr.basic':'Basic, in progress',
+      'te.h1':'End of','te.h2':'the line','te.lead':'If any of this could help your team, let’s talk.','te.li':'Message me on LinkedIn','te.foot':'Handmade in HTML, CSS and JavaScript.'
+    }
+  };
+  const store = {
+    get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  };
+  let lang = store.get('lang') || ((navigator.language || 'es').toLowerCase().startsWith('es') ? 'es' : 'en');
+
+  /* ---------------- flap board ---------------- */
+  const CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZÁÉÍÓÚÑ0123456789+';
+  function buildFlap(el, text, delay) {
+    text = text.toUpperCase();
+    el.setAttribute('aria-label', text);
+    if (reduce) { el.innerHTML = [...text].map(ch => `<span class="c${ch===' '?' sp':''}" aria-hidden="true">${ch===' '?'&nbsp;':ch}</span>`).join(''); return; }
+    el.innerHTML = '';
+    const cells = [...text].map(ch => {
+      const s = document.createElement('span');
+      s.className = 'c' + (ch === ' ' ? ' sp' : '');
+      s.setAttribute('aria-hidden', 'true');
+      s.innerHTML = '&nbsp;';
+      el.appendChild(s);
+      return { s, ch };
+    });
+    cells.forEach(({ s, ch }, i) => {
+      if (ch === ' ') return;
+      let n = 5 + Math.floor(Math.random() * 6);
+      const start = delay + i * 45;
+      setTimeout(function tick() {
+        s.classList.remove('turn'); void s.offsetWidth; s.classList.add('turn');
+        if (n-- <= 0) { s.textContent = ch; return; }
+        s.textContent = CHARS[Math.floor(Math.random() * CHARS.length)];
+        setTimeout(tick, 70);
+      }, start);
+    });
+  }
+  function runBoard() {
+    document.querySelectorAll('[data-flap]').forEach((el, i) => buildFlap(el, T[lang][el.dataset.flap], 200 + i * 110));
+  }
+
+  /* ---------------- apply language ---------------- */
+  function apply(next, flip) {
+    lang = next;
+    document.documentElement.lang = lang;
+    store.set('lang', lang);
+    document.querySelectorAll('[data-lang]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
+    document.querySelectorAll('[data-i18n]').forEach(el => { const v = T[lang][el.dataset.i18n]; if (v != null) el.textContent = v; });
+    document.querySelectorAll('[data-i18n-html]').forEach(el => { const v = T[lang][el.dataset.i18nHtml]; if (v != null) el.innerHTML = v; });
+    document.querySelectorAll('[data-i18n-aria]').forEach(el => el.setAttribute('aria-label', T[lang][el.dataset.i18nAria]));
+    document.querySelector('.rail').setAttribute('aria-label', lang === 'es' ? 'Estaciones' : 'Stations');
+    document.title = lang === 'es' ? 'Sebastián Vidal · Software' : 'Sebastián Vidal · Software';
+    syncApprove(); syncQueueText();
+    if (flip) runBoard();
+  }
+  document.querySelectorAll('[data-lang]').forEach(b => b.addEventListener('click', () => { if (b.dataset.lang !== lang) apply(b.dataset.lang, true); }));
+
+  /* ---------------- clock ---------------- */
+  const clock = document.querySelector('.board-clock');
+  const tickClock = () => { const d = new Date(); clock.textContent = String(d.getHours()).padStart(2,'0') + ':' + String(d.getMinutes()).padStart(2,'0'); };
+  tickClock(); setInterval(tickClock, 20000);
+
+  /* ---------------- anaquel approve ---------------- */
+  const abtn = document.getElementById('approve-btn'), astate = document.getElementById('approve-state');
+  function syncApprove() {
+    const on = abtn.getAttribute('aria-pressed') === 'true';
+    abtn.textContent = T[lang][on ? 'an.btn2' : 'an.btn'];
+    astate.textContent = T[lang][on ? 'an.done' : 'an.wait'];
+  }
+  abtn.addEventListener('click', () => { abtn.setAttribute('aria-pressed', String(abtn.getAttribute('aria-pressed') !== 'true')); syncApprove(); });
+
+  /* ---------------- registro queue ---------------- */
+  const pills = [...document.querySelectorAll('#queue-demo .pill')], net = document.getElementById('net');
+  let synced = 0, timers = [];
+  function syncQueueText() {
+    pills.forEach((p, i) => { p.textContent = T[lang][i < synced ? 're.synced' : 're.queued']; p.classList.toggle('ok', i < synced); });
+    net.classList.toggle('on', synced > 0);
+    net.querySelector('span').textContent = T[lang][synced > 0 ? 're.on' : 're.off'];
+  }
+  function playQueue() {
+    timers.forEach(clearTimeout); timers = []; synced = 0; syncQueueText();
+    if (reduce) { synced = pills.length; syncQueueText(); return; }
+    timers.push(setTimeout(() => {
+      pills.forEach((_, i) => timers.push(setTimeout(() => { synced = i + 1; syncQueueText(); }, 300 + i * 650)));
+    }, 1400));
+  }
+  document.getElementById('replay').addEventListener('click', playQueue);
+
+  /* ---------------- reveal + queue trigger ---------------- */
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add('in'); io.unobserve(e.target);
+    if (e.target.id === 'queue-demo') playQueue();
+  }), { rootMargin: '0px 0px -12% 0px' });
+  document.querySelectorAll('.rv').forEach(el => io.observe(el));
+
+  /* ---------------- rail + train ---------------- */
+  const stations = [...document.querySelectorAll('[data-station]')];
+  const dots = [...document.querySelectorAll('.rail li')];
+  const links = [...document.querySelectorAll('.rail a')];
+  const railOl = document.querySelector('.rail ol'), train = document.querySelector('.train'), fill = document.querySelector('.rail-fill');
+  const prog = document.querySelector('.progress');
+  let marks = [];
+  function layoutRail() {
+    const docH = document.documentElement.scrollHeight - innerHeight;
+    const h = railOl.clientHeight;
+    marks = stations.map(s => Math.min(1, Math.max(0, (s.offsetTop - 0) / docH)));
+    dots.forEach((li, i) => li.style.top = (marks[i] * h) + 'px');
+    fill.style.setProperty('--track-h', h + 'px');
+    onScroll();
+  }
+  function onScroll() {
+    const docH = document.documentElement.scrollHeight - innerHeight;
+    const p = docH > 0 ? Math.min(1, Math.max(0, scrollY / docH)) : 0;
+    const h = railOl.clientHeight;
+    train.style.transform = `translateY(${p * h}px)`;
+    fill.style.height = (p * h) + 'px';
+    prog.style.transform = `scaleX(${p})`;
+    let cur = 0;
+    stations.forEach((s, i) => { if (s.getBoundingClientRect().top < innerHeight * .45) cur = i; });
+    links.forEach((a, i) => a.setAttribute('aria-current', String(i === cur)));
+  }
+  let raf = 0;
+  addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; onScroll(); }); }, { passive: true });
+  addEventListener('resize', layoutRail);
+  addEventListener('load', layoutRail);
+
+  apply(lang, false);
+  layoutRail();
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => { layoutRail(); runBoard(); });
+})();
+</script>
+</body>
+</html>
