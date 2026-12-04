@@ -10,7 +10,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23070604'/%3E%3Cpath d='M7 9h18L16 25z' fill='none' stroke='%23e6b422' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&family=Unbounded:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#070604; --bg-2:#0e0c07;
@@ -477,6 +477,102 @@ html[data-theme="light"] .cert-prev{background:radial-gradient(120% 90% at 50% 0
 @media (prefers-reduced-transparency:reduce){
   html[data-theme="light"] :is(.glass,.nav){background:#fffaf0}
 }
+
+/* ================= PIXEL ART SKIN (2026-12-04) =================
+   Square pixels everywhere: no rounded corners, no blur, no glows.
+   Panels get a 4px border drawn as four offset shadows (so the corners stay notched)
+   and a hard drop shadow; motion steps instead of easing. */
+:root{
+  --display:"Pixelify Sans", "Silkscreen", ui-monospace, monospace;
+  --pxe:#6b4e0e; --pxs:rgba(0,0,0,.6); --pxh:#3a2d0e;
+  --pxb:0 -4px 0 0 var(--pxe), 0 4px 0 0 var(--pxe), -4px 0 0 0 var(--pxe), 4px 0 0 0 var(--pxe);
+  --pxb2:0 -2px 0 0 var(--pxe), 0 2px 0 0 var(--pxe), -2px 0 0 0 var(--pxe), 2px 0 0 0 var(--pxe);
+}
+html[data-theme="light"]{--pxe:#9a7a3c; --pxs:rgba(110,80,20,.3); --pxh:rgba(184,134,11,.4)}
+*,*::before,*::after{border-radius:0 !important}
+h1,h2,h3,h4,.neon,.sec-head .num,.app-title,.brand,.br-title,.id-name,.id-top,.kpis b,.detail .big b,.decoded dd,.iss-mark,.seg button,.rec .tag,.cert-prev.mono span{letter-spacing:0 !important}
+:focus-visible{outline:4px solid var(--cyan);outline-offset:4px}
+body{background:var(--bg)}
+
+/* panels */
+.glass{-webkit-backdrop-filter:none !important;backdrop-filter:none !important;border:0 !important;
+  background:rgba(18,15,8,.94);box-shadow:var(--pxb), 10px 10px 0 0 var(--pxs) !important}
+html[data-theme="light"] .glass{background:#fffaf0}
+html[data-theme="light"] :is(.browser){background:#120f08 !important}
+.nav{background:rgba(12,10,5,.96)}
+html[data-theme="light"] .nav{background:#fffaf0}
+.card,.cert,.browser,.area,.langs{border:0 !important}
+.cert:hover{transform:translate(-2px,-2px)}
+.area::before{height:4px;box-shadow:none;left:0;right:0}
+.area li::before{box-shadow:none;width:.5rem;height:.5rem}
+.proj + .proj{border-top:4px dashed rgba(230,180,34,.16)}
+html[data-theme="light"] .proj + .proj{border-top-color:rgba(138,101,8,.22)}
+
+/* buttons: flat fill, bevel, hard shadow, press down on :active */
+.btn{border:0 !important;font-family:var(--display);font-weight:600;letter-spacing:.02em;transition:none}
+.btn-primary{background:var(--magenta) !important;color:#0b0904;
+  box-shadow:inset 0 4px 0 0 rgba(255,255,255,.28), inset 0 -4px 0 0 rgba(0,0,0,.22), 0 -4px 0 0 #8a6508, 0 4px 0 0 #8a6508, -4px 0 0 0 #8a6508, 4px 0 0 0 #8a6508, 8px 8px 0 0 var(--pxs) !important}
+.btn-ghost{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(255,255,255,.04);box-shadow:var(--pxb), 8px 8px 0 0 var(--pxs) !important}
+html[data-theme="light"] .btn-ghost{background:#fffaf0}
+.btn:active{transform:translate(4px,4px)}
+.btn-primary:active{box-shadow:inset 0 4px 0 0 rgba(0,0,0,.18), 0 -4px 0 0 #8a6508, 0 4px 0 0 #8a6508, -4px 0 0 0 #8a6508, 4px 0 0 0 #8a6508 !important}
+.btn-ghost:active{box-shadow:var(--pxb) !important}
+.seg,.theme-btn{border:0 !important;box-shadow:var(--pxb2)}
+.seg .thumb{background:var(--magenta);box-shadow:inset 0 3px 0 0 rgba(255,255,255,.3), inset 0 -3px 0 0 rgba(0,0,0,.2)}
+.links .ind{box-shadow:none}
+.progress{height:4px;box-shadow:none;background:repeating-linear-gradient(90deg,var(--magenta) 0 12px,transparent 12px 16px)}
+.tech li{border:0;box-shadow:var(--pxb2)}
+.app-btn,.mark,.rec,.chips button,.co-fields input,.ask input,.people li,.queue-box,.detail,.kpis div,.decoded div{border-color:transparent !important;box-shadow:var(--pxb2)}
+.app-btn.primary{box-shadow:inset 0 3px 0 0 rgba(255,255,255,.28), inset 0 -3px 0 0 rgba(0,0,0,.25), 0 -2px 0 0 #8a6508, 0 2px 0 0 #8a6508, -2px 0 0 0 #8a6508, 2px 0 0 0 #8a6508}
+.app-btn:active,.mark:active,.rec:active,.chips button:active{transform:translate(2px,2px)}
+
+/* type: hard pixel shadows instead of glows */
+h1 .l1{text-shadow:6px 6px 0 var(--pxh)}
+h1 .l2{background:none !important;-webkit-background-clip:border-box;background-clip:border-box;color:var(--magenta) !important;filter:none !important;text-shadow:6px 6px 0 var(--pxh)}
+h1{line-height:.95}
+.proj h3{text-shadow:4px 4px 0 var(--pxh) !important}
+.sec-head .num{color:var(--magenta);-webkit-text-stroke:0 !important;filter:none !important;text-shadow:4px 4px 0 var(--pxh)}
+.eyebrow::before{height:4px;box-shadow:none}
+.brand svg,.id-top svg{filter:none}
+.neon.lit{color:var(--magenta) !important;text-shadow:6px 6px 0 var(--pxh) !important}
+html[data-theme="light"] .neon.lit{color:#b8860b !important}
+.neon.lit.anim{animation:ignite 1.1s steps(1,end) 1}
+
+/* hero: banded sky, stars, pixel city, dotted floor */
+.city .sky{background:linear-gradient(var(--bg) 0 46%, #0d0a05 46% 62%, #130f07 62% 74%, #1a1408 74% 100%) !important}
+html[data-theme="light"] .city .sky{background:linear-gradient(var(--bg) 0 46%, #f2e7cb 46% 62%, #eddbb0 62% 74%, #e8cf93 74% 100%) !important}
+.city .stars{position:absolute;inset:0;width:100%;height:100%}
+.city .stars .sun{display:none}
+html[data-theme="light"] .city .stars .star{display:none}
+html[data-theme="light"] .city .stars .moon{display:none}
+html[data-theme="light"] .city .stars .sun{display:inline}
+.city .horizon{height:4px;background:var(--magenta);box-shadow:none}
+.city .floor{left:0;right:0;bottom:0;height:22%;transform:none;-webkit-mask-image:none;mask-image:none;opacity:.55;
+  background-image:linear-gradient(var(--bg) 0 12px, transparent 12px 16px), linear-gradient(90deg, #b8860b 0 4px, transparent 4px 16px) !important;
+  background-size:16px 16px;background-position:0 4px}
+.city .win{transition:none}
+.idcard{-webkit-backdrop-filter:none;backdrop-filter:none;border:0;background:#1c1609 !important;
+  box-shadow:0 -4px 0 0 var(--magenta), 0 4px 0 0 var(--magenta), -4px 0 0 0 var(--magenta), 4px 0 0 0 var(--magenta), 12px 12px 0 0 var(--pxs) !important}
+.idcard .sheen{display:none}
+.tags li{border:0;box-shadow:0 -2px 0 0 currentColor, 0 2px 0 0 currentColor, -2px 0 0 0 currentColor, 2px 0 0 0 currentColor}
+
+/* demos */
+.phone{background:#1c1609 !important;box-shadow:0 -4px 0 0 var(--pxe), 0 4px 0 0 var(--pxe), -4px 0 0 0 var(--pxe), 4px 0 0 0 var(--pxe), 12px 12px 0 0 var(--pxs) !important}
+.barcode{box-shadow:var(--pxb2)}
+.cert-prev{border-bottom:4px solid var(--pxe)}
+.cert-dlg::backdrop{-webkit-backdrop-filter:none !important;backdrop-filter:none !important}
+.cd-card{filter:none !important;border:0;box-shadow:var(--pxb), 14px 14px 0 0 rgba(0,0,0,.6) !important;
+  transition:transform .4s steps(6,end), opacity .2s steps(3,end)}
+.cd-x{-webkit-backdrop-filter:none;backdrop-filter:none;border:0;box-shadow:var(--pxb2)}
+.off-dot{box-shadow:none}
+.switch .knob{box-shadow:none}
+.switch[aria-checked="true"] .track{box-shadow:none}
+
+/* motion: frame-stepped reveal instead of blur-in */
+.js .rv{filter:none !important;transform:translateY(16px);transition:opacity .48s steps(4,end), transform .48s steps(4,end)}
+.js .rv.in{transform:none}
+@media (prefers-reduced-motion:reduce){.js .rv{transform:none;transition:opacity .3s steps(3,end)}}
+
 </style>
 </head>
 <body>
@@ -512,8 +608,9 @@ html[data-theme="light"] .cert-prev{background:radial-gradient(120% 90% at 50% 0
   <section class="hero" id="top">
     <div class="city" aria-hidden="true">
       <div class="sky"></div>
-      <svg class="layer far" viewBox="0 0 1600 420" preserveAspectRatio="xMidYMax slice"></svg>
-      <svg class="layer near" viewBox="0 0 1600 360" preserveAspectRatio="xMidYMax slice"></svg>
+      <svg class="stars" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMin slice" shape-rendering="crispEdges"></svg>
+      <svg class="layer far" viewBox="0 0 1600 420" preserveAspectRatio="xMidYMax slice" shape-rendering="crispEdges"></svg>
+      <svg class="layer near" viewBox="0 0 1600 360" preserveAspectRatio="xMidYMax slice" shape-rendering="crispEdges"></svg>
       <div class="horizon"></div>
       <div class="floor"></div>
       <div class="scrim"></div>
@@ -532,6 +629,10 @@ html[data-theme="light"] .cert-prev{background:radial-gradient(120% 90% at 50% 0
           <a class="btn btn-ghost" href="https://www.linkedin.com/in/emiliano-sebastian-vidal-merino-8948a5210" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4V21H3V9.75Zm6.5 0h3.83v1.54h.06c.53-1 1.84-2.06 3.8-2.06 4.06 0 4.81 2.6 4.81 6V21h-4v-5.1c0-1.22-.02-2.78-1.7-2.78-1.7 0-1.96 1.33-1.96 2.7V21h-4V9.75Z"/></svg>
             LinkedIn
+          </a>
+          <a class="btn btn-ghost" href="https://wa.me/17276583775" target="_blank" rel="noopener" aria-label="WhatsApp +1 727 658 3775">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.4.8 3.2.6.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.5-.3Z"/></svg>
+            WhatsApp
           </a>
         </div>
       </div>
@@ -765,6 +866,10 @@ html[data-theme="light"] .cert-prev{background:radial-gradient(120% 90% at 50% 0
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4V21H3V9.75Zm6.5 0h3.83v1.54h.06c.53-1 1.84-2.06 3.8-2.06 4.06 0 4.81 2.6 4.81 6V21h-4v-5.1c0-1.22-.02-2.78-1.7-2.78-1.7 0-1.96 1.33-1.96 2.7V21h-4V9.75Z"/></svg>
           <span data-i18n="co.li">Escríbeme en LinkedIn</span>
         </a>
+        <a class="btn btn-ghost" href="https://wa.me/17276583775" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.4.8 3.2.6.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.5-.3Z"/></svg>
+          <span data-i18n="co.wa">WhatsApp de trabajo</span>
+        </a>
         <a class="btn btn-ghost" href="https://github.com/ThanatosPi" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
           GitHub
@@ -772,6 +877,7 @@ html[data-theme="light"] .cert-prev{background:radial-gradient(120% 90% at 50% 0
       </div>
       <footer>
         <span>© 2026 Sebastián Vidal</span>
+        <span>WhatsApp +1 (727) 658-3775</span>
       </footer>
     </div>
   </section>
@@ -847,7 +953,7 @@ html[data-theme="light"] .cert-prev{background:radial-gradient(120% 90% at 50% 0
       're.c2':'La contraseña de la base cifrada se genera una sola vez y se guarda protegida por el Keystore del teléfono.',
       'bi.c1':'Sin API key el servicio responde «no disponible», y el panel contesta con su motor de reglas local.',
       'tr.cert':'Certificaciones','tr.google':'Certificación de Gemini para estudiantes (K12 y universitarios)','tr.lang':'Idiomas','tr.es':'Español','tr.native':'Nativo','tr.en':'Inglés','tr.fr':'Francés','tr.basic':'Básico, en curso',
-      'co.h':'Hablemos','co.lead':'Si algo de esto le sirve a tu equipo, escríbeme.','co.li':'Escríbeme en LinkedIn'
+      'co.h':'Hablemos','co.lead':'Si algo de esto le sirve a tu equipo, escríbeme.','co.li':'Escríbeme en LinkedIn','co.wa':'WhatsApp de trabajo'
     },
     en: {
       skip:'Skip to content','nav.aria':'Sections','nav.pr':'Projects','nav.st':'Stack','nav.co':'Contact',
@@ -882,7 +988,7 @@ html[data-theme="light"] .cert-prev{background:radial-gradient(120% 90% at 50% 0
       're.c2':'The encrypted database’s password is generated once and kept protected by the phone’s Keystore.',
       'bi.c1':'With no API key the service answers “unavailable”, and the dashboard replies with its local rules engine.',
       'tr.cert':'Certifications','tr.google':'Gemini certification for students (K12 and university)','tr.lang':'Languages','tr.es':'Spanish','tr.native':'Native','tr.en':'English','tr.fr':'French','tr.basic':'Basic, in progress',
-      'co.h':'Let’s talk','co.lead':'If any of this could help your team, get in touch.','co.li':'Message me on LinkedIn'
+      'co.h':'Let’s talk','co.lead':'If any of this could help your team, get in touch.','co.li':'Message me on LinkedIn','co.wa':'Work WhatsApp'
     }
   };
   const store = { get(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }, set(k,v){ try { localStorage.setItem(k,v); } catch(e){} } };
@@ -911,32 +1017,49 @@ html[data-theme="light"] .cert-prev{background:radial-gradient(120% 90% at 50% 0
   let seed = 7; const rnd = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
   const NS = 'http://www.w3.org/2000/svg', winColors = ['#f7d88c', '#ffb02e', '#e6b422', '#c9a45c', '#ffe9c2'];
   const allWins = [];
+  const q = v => Math.round(v / 4) * 4; /* everything lands on the 4px pixel grid */
   function city(svg, H, minH, maxH, fill, winOdds, winOpacity, signs) {
-    let x = -20, html = '';
-    while (x < 1620) {
-      const w = 40 + rnd() * 90, h = minH + rnd() * (maxH - minH), top = H - h;
-      html += `<rect x="${x.toFixed(1)}" y="${top.toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" fill="${fill}"/>`;
-      if (rnd() < 0.35) html += `<rect x="${(x + w / 2 - 1).toFixed(1)}" y="${(top - 18 - rnd() * 22).toFixed(1)}" width="2" height="40" fill="${fill}"/>`;
-      for (let wy = top + 10; wy < H - 8; wy += 12) for (let wx = x + 7; wx < x + w - 8; wx += 10) {
-        if (rnd() < winOdds) html += `<rect class="win" x="${wx.toFixed(1)}" y="${wy.toFixed(1)}" width="4" height="6" fill="${winColors[Math.floor(rnd() * winColors.length)]}" opacity="${(winOpacity * (0.5 + rnd() * 0.5)).toFixed(2)}"/>`;
+    let x = -24, html = '';
+    while (x < 1624) {
+      const w = q(40 + rnd() * 88), h = q(minH + rnd() * (maxH - minH)), top = H - h;
+      html += `<rect x="${x}" y="${top}" width="${w}" height="${h}" fill="${fill}"/>`;
+      if (rnd() < 0.3) { const sw = q(w * .5); html += `<rect x="${x + q((w - sw) / 2)}" y="${top - 8}" width="${sw}" height="8" fill="${fill}"/>`; }
+      if (rnd() < 0.35) { const ah = q(16 + rnd() * 24); html += `<rect x="${x + q(w / 2)}" y="${top - ah}" width="4" height="${ah}" fill="${fill}"/>`;
+        if (rnd() < .5) html += `<rect class="win" x="${x + q(w / 2)}" y="${top - ah}" width="4" height="4" fill="#ffb02e" opacity=".9"/>`; }
+      for (let wy = top + 12; wy < H - 12; wy += 12) for (let wx = x + 8; wx < x + w - 8; wx += 8) {
+        if (rnd() < winOdds) html += `<rect class="win" x="${wx}" y="${wy}" width="4" height="4" fill="${winColors[Math.floor(rnd() * winColors.length)]}" opacity="${(winOpacity * (0.5 + rnd() * 0.5)).toFixed(2)}"/>`;
       }
       if (signs && rnd() < 0.22 && h > 140) {
-        const c = winColors[Math.floor(rnd() * 3)], sy = top + 20 + rnd() * 50;
-        html += `<rect x="${(x + 6).toFixed(1)}" y="${sy.toFixed(1)}" width="5" height="${(40 + rnd() * 50).toFixed(1)}" rx="2" fill="${c}" opacity=".9" style="filter:drop-shadow(0 0 6px ${c})"/>`;
+        const c = winColors[Math.floor(rnd() * 3)], sy = q(top + 20 + rnd() * 50), sh = q(40 + rnd() * 48);
+        html += `<rect x="${x + 4}" y="${sy}" width="8" height="${sh}" fill="${c}" opacity=".9"/><rect x="${x + 8}" y="${sy + 4}" width="4" height="${sh - 8}" fill="#090705" opacity=".35"/>`;
       }
-      x += w + 2 + rnd() * 8;
+      x += w + 4 + q(rnd() * 8);
     }
     svg.innerHTML = html; allWins.push(...svg.querySelectorAll('.win'));
   }
-  city($('.city .far'), 420, 150, 380, '#14110a', 0.16, 0.55, false);
-  city($('.city .near'), 360, 90, 300, '#090705', 0.10, 0.9, true);
+  /* sky: square stars that twinkle, a pixel crescent moon (dark) or a pixel sun (light) */
+  (function sky() {
+    const svg = $('.city .stars'); let h = '';
+    for (let i = 0; i < 70; i++) {
+      const x = q(rnd() * 1600), y = q(rnd() * 380), big = rnd() < .18;
+      h += `<rect class="star win" x="${x}" y="${y}" width="${big ? 8 : 4}" height="${big ? 8 : 4}" fill="${big ? '#f7d88c' : '#d2c7a8'}" opacity="${(0.35 + rnd() * 0.5).toFixed(2)}"/>`;
+    }
+    const disc = (cx, cy, r, cut, cls, fill) => { let o = ''; for (let gy = -r; gy <= r; gy++) for (let gx = -r; gx <= r; gx++) {
+      if (gx * gx + gy * gy > r * r + r) continue; if (cut && (gx - cut) * (gx - cut) + (gy + 2) * (gy + 2) <= r * r) continue;
+      o += `<rect class="${cls}" x="${cx + gx * 8}" y="${cy + gy * 8}" width="8" height="8" fill="${typeof fill === 'function' ? fill(gx, gy) : fill}"/>`; } return o; };
+    h += disc(1240, 140, 7, 4, 'moon', (gx, gy) => (gx + gy < -6 ? '#ffe9c2' : '#f7d88c'));
+    h += disc(1240, 150, 8, 0, 'sun', (gx, gy) => (gx + gy < -6 ? '#ffd76a' : gx + gy > 6 ? '#d99a0b' : '#f0b429'));
+    svg.innerHTML = h; allWins.push(...svg.querySelectorAll('.star'));
+  })();
+  city($('.city .far'), 420, 152, 380, '#14110a', 0.16, 0.55, false);
+  city($('.city .near'), 360, 88, 300, '#090705', 0.10, 0.9, true);
   if (!reduce) {
     const blink = () => { const w = allWins[Math.floor(Math.random() * allWins.length)]; if (w) { const o = w.getAttribute('opacity'); w.setAttribute('opacity', '0'); setTimeout(() => w.setAttribute('opacity', o), 180 + Math.random() * 900); } setTimeout(blink, 400 + Math.random() * 1400); };
     setTimeout(blink, 1500);
   }
   /* pointer parallax: slow, critically damped, small amplitude */
   const far = $('.city .far'), near = $('.city .near'), hero = $('.hero');
-  const par = new Spring(0, v => { far.style.transform = `translateX(${-v * 14}px)`; near.style.transform = `translateX(${-v * 32}px)`; });
+  const par = new Spring(0, v => { far.style.transform = `translateX(${Math.round(-v * 14 / 4) * 4}px)`; near.style.transform = `translateX(${Math.round(-v * 32 / 4) * 4}px)`; });
   if (fine && !reduce) {
     hero.addEventListener('pointermove', e => par.to(e.clientX / innerWidth - 0.5, { damping: 1, response: 0.9 }));
     hero.addEventListener('pointerleave', () => par.to(0, { damping: 1, response: 0.9 }));
