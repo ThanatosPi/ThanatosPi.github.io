@@ -509,7 +509,7 @@ html[data-theme="light"] .nav{background:#fffaf0}
 html[data-theme="light"] .proj + .proj{border-top-color:rgba(138,101,8,.22)}
 
 /* buttons: flat fill, bevel, hard shadow, press down on :active */
-.btn{border:0 !important;font-family:var(--display);font-weight:600;letter-spacing:.02em;transition:none}
+.btn{border:0 !important;font-family:var(--display);font-weight:600;letter-spacing:.02em}
 .btn-primary{background:var(--magenta) !important;color:#0b0904;
   box-shadow:inset 0 4px 0 0 rgba(255,255,255,.28), inset 0 -4px 0 0 rgba(0,0,0,.22), 0 -4px 0 0 #8a6508, 0 4px 0 0 #8a6508, -4px 0 0 0 #8a6508, 4px 0 0 0 #8a6508, 8px 8px 0 0 var(--pxs) !important}
 .btn-ghost{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(255,255,255,.04);box-shadow:var(--pxb), 8px 8px 0 0 var(--pxs) !important}
@@ -536,7 +536,6 @@ h1{line-height:.95}
 .brand svg,.id-top svg{filter:none}
 .neon.lit{color:var(--magenta) !important;text-shadow:6px 6px 0 var(--pxh) !important}
 html[data-theme="light"] .neon.lit{color:#b8860b !important}
-.neon.lit.anim{animation:ignite 1.1s steps(1,end) 1}
 
 /* hero: banded sky, stars, pixel city, dotted floor */
 .city .sky{background:linear-gradient(var(--bg) 0 46%, #0d0a05 46% 62%, #130f07 62% 74%, #1a1408 74% 100%) !important}
@@ -550,7 +549,6 @@ html[data-theme="light"] .city .stars .sun{display:inline}
 .city .floor{left:0;right:0;bottom:0;height:22%;transform:none;-webkit-mask-image:none;mask-image:none;opacity:.55;
   background-image:linear-gradient(var(--bg) 0 12px, transparent 12px 16px), linear-gradient(90deg, #b8860b 0 4px, transparent 4px 16px) !important;
   background-size:16px 16px;background-position:0 4px}
-.city .win{transition:none}
 .idcard{-webkit-backdrop-filter:none;backdrop-filter:none;border:0;background:#1c1609 !important;
   box-shadow:0 -4px 0 0 var(--magenta), 0 4px 0 0 var(--magenta), -4px 0 0 0 var(--magenta), 4px 0 0 0 var(--magenta), 12px 12px 0 0 var(--pxs) !important}
 .idcard .sheen{display:none}
@@ -561,17 +559,12 @@ html[data-theme="light"] .city .stars .sun{display:inline}
 .barcode{box-shadow:var(--pxb2)}
 .cert-prev{border-bottom:4px solid var(--pxe)}
 .cert-dlg::backdrop{-webkit-backdrop-filter:none !important;backdrop-filter:none !important}
-.cd-card{filter:none !important;border:0;box-shadow:var(--pxb), 14px 14px 0 0 rgba(0,0,0,.6) !important;
-  transition:transform .4s steps(6,end), opacity .2s steps(3,end)}
+.cd-card{border:0;box-shadow:var(--pxb), 14px 14px 0 0 rgba(0,0,0,.6) !important}
 .cd-x{-webkit-backdrop-filter:none;backdrop-filter:none;border:0;box-shadow:var(--pxb2)}
 .off-dot{box-shadow:none}
 .switch .knob{box-shadow:none}
 .switch[aria-checked="true"] .track{box-shadow:none}
 
-/* motion: frame-stepped reveal instead of blur-in */
-.js .rv{filter:none !important;transform:translateY(16px);transition:opacity .48s steps(4,end), transform .48s steps(4,end)}
-.js .rv.in{transform:none}
-@media (prefers-reduced-motion:reduce){.js .rv{transform:none;transition:opacity .3s steps(3,end)}}
 
 </style>
 </head>
@@ -1059,7 +1052,7 @@ html[data-theme="light"] .city .stars .sun{display:inline}
   }
   /* pointer parallax: slow, critically damped, small amplitude */
   const far = $('.city .far'), near = $('.city .near'), hero = $('.hero');
-  const par = new Spring(0, v => { far.style.transform = `translateX(${Math.round(-v * 14 / 4) * 4}px)`; near.style.transform = `translateX(${Math.round(-v * 32 / 4) * 4}px)`; });
+  const par = new Spring(0, v => { far.style.transform = `translateX(${-v * 14}px)`; near.style.transform = `translateX(${-v * 32}px)`; });
   if (fine && !reduce) {
     hero.addEventListener('pointermove', e => par.to(e.clientX / innerWidth - 0.5, { damping: 1, response: 0.9 }));
     hero.addEventListener('pointerleave', () => par.to(0, { damping: 1, response: 0.9 }));
