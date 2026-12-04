@@ -536,13 +536,6 @@ h1{line-height:.95}
 .brand svg,.id-top svg{filter:none}
 .neon.lit{color:var(--magenta) !important;text-shadow:6px 6px 0 var(--pxh) !important}
 html[data-theme="light"] .neon.lit{color:#b8860b !important}
-/* Pixelify's H has a bump on its crossbar: the first letter of «Hablemos» is drawn from a mask instead */
-.neon .ph{position:relative;color:transparent !important;text-shadow:none !important;--phc:rgba(255,255,255,.12)}
-.neon .ph::before{content:"";position:absolute;transition:background-color .2s;left:.06em;top:.285em;width:.48em;height:.635em;background:var(--phc);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 127'%3E%3Cpath d='M0 0h26v51h45V0h25v127H71V78H26v49H0z'/%3E%3C/svg%3E") center/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 127'%3E%3Cpath d='M0 0h26v51h45V0h25v127H71V78H26v49H0z'/%3E%3C/svg%3E") center/100% 100% no-repeat}
-.neon.lit .ph{--phc:var(--magenta)}
-.neon.lit .ph::before{filter:drop-shadow(6px 6px 0 var(--pxh))}
-html[data-theme="light"] .neon .ph{--phc:rgba(60,45,15,.12)}
-html[data-theme="light"] .neon.lit .ph{--phc:#b8860b}
 
 /* hero: banded sky, stars, pixel city, dotted floor */
 .city .sky{background:linear-gradient(var(--bg) 0 46%, #0d0a05 46% 62%, #130f07 62% 74%, #1a1408 74% 100%) !important}
@@ -859,7 +852,7 @@ html[data-theme="light"] .city .stars .sun{display:inline}
   <!-- ============ CONTACTO ============ -->
   <section class="contact" id="contacto">
     <div class="wrap">
-      <h2 class="neon" id="neon" data-i18n-html="co.h"><span class="ph">H</span>ablemos</h2>
+      <h2 class="neon" id="neon" data-i18n="co.h">Hablemos</h2>
       <p class="lead rv" data-i18n="co.lead">Si algo de esto le sirve a tu equipo, escríbeme.</p>
       <div class="actions rv">
         <a class="btn btn-primary" href="https://www.linkedin.com/in/emiliano-sebastian-vidal-merino-8948a5210" target="_blank" rel="noopener">
@@ -953,7 +946,7 @@ html[data-theme="light"] .city .stars .sun{display:inline}
       're.c2':'La contraseña de la base cifrada se genera una sola vez y se guarda protegida por el Keystore del teléfono.',
       'bi.c1':'Sin API key el servicio responde «no disponible», y el panel contesta con su motor de reglas local.',
       'tr.cert':'Certificaciones','tr.google':'Certificación de Gemini para estudiantes (K12 y universitarios)','tr.lang':'Idiomas','tr.es':'Español','tr.native':'Nativo','tr.en':'Inglés','tr.fr':'Francés','tr.basic':'Básico, en curso',
-      'co.h':'<span class="ph">H</span>ablemos','co.lead':'Si algo de esto le sirve a tu equipo, escríbeme.','co.li':'Escríbeme en LinkedIn','co.wa':'WhatsApp de trabajo'
+      'co.h':'Hablemos','co.lead':'Si algo de esto le sirve a tu equipo, escríbeme.','co.li':'Escríbeme en LinkedIn','co.wa':'WhatsApp de trabajo'
     },
     en: {
       skip:'Skip to content','nav.aria':'Sections','nav.pr':'Projects','nav.st':'Stack','nav.co':'Contact',
