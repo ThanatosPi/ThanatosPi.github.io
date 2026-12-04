@@ -6,6 +6,7 @@
 <title>Sebastián Vidal · Software</title>
 <meta name="description" content="Emiliano Sebastián Vidal Merino: estudiante de Ingeniería en Software. Apps Android y full-stack, datos y agentes de IA.">
 <meta name="theme-color" content="#070604">
+<script>try{var th=localStorage.getItem('theme');document.documentElement.dataset.theme=th||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch(e){document.documentElement.dataset.theme='dark'}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23070604'/%3E%3Cpath d='M7 9h18L16 25z' fill='none' stroke='%23e6b422' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -329,10 +330,10 @@ h1 .l2{background:linear-gradient(95deg,var(--cyan) 0%,var(--violet) 45%,var(--m
 .cert-meta{margin:0;font-size:.78rem;color:var(--ink-3);font-variant-numeric:tabular-nums}
 .cert-act{margin-top:auto;padding-top:.5rem;display:flex;gap:1.1rem;flex-wrap:wrap;font-size:.82rem}
 .cert-none{color:var(--ink-3);font-size:.78rem}
-.langs{margin-top:1rem;padding:1.1rem 1.4rem;display:flex;align-items:center;gap:1rem 2.4rem;flex-wrap:wrap}
+.langs{margin-top:1rem;padding:1.4rem 1.4rem 1.5rem;display:flex;flex-direction:column;align-items:center;text-align:center;gap:1rem}
 .langs h3{margin:0;font:700 1.05rem/1.2 var(--display);letter-spacing:-.02em}
-.langs dl{margin:0;display:flex;gap:.6rem 2rem;flex-wrap:wrap}
-.langs dl div{display:flex;gap:.5rem}
+.langs dl{margin:0;display:flex;justify-content:center;gap:1rem 3rem;flex-wrap:wrap}
+.langs dl div{display:flex;flex-direction:column;align-items:center;gap:.15rem}
 .langs dt{font-weight:700}.langs dd{margin:0;color:var(--ink-2)}
 
 /* certificate dialog: materializes out of the pressed card */
@@ -425,6 +426,57 @@ footer{margin-top:clamp(5rem,10vw,7rem);padding-top:1.4rem;border-top:1px solid 
   .sec-head .num{grid-row:auto}
   .stage{justify-items:center}
 }
+
+/* ---------- theme button ---------- */
+.nav-tools{display:flex;align-items:center;gap:.5rem}
+.theme-btn{appearance:none;flex:none;width:2.6rem;height:2.6rem;border-radius:.8rem;border:1px solid var(--edge);background:rgba(0,0,0,.35);color:var(--ink);
+  display:grid;place-items:center;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .12s ease-out, background .3s}
+.theme-btn:active{transform:scale(.9)}
+.theme-btn svg{grid-area:1 / 1;width:1.15rem;height:1.15rem;transition:transform .5s var(--out), opacity .25s}
+.theme-btn .moon,[data-theme="light"] .theme-btn .sun{opacity:0;transform:rotate(-90deg) scale(.4)}
+[data-theme="light"] .theme-btn .moon{opacity:1;transform:none}
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+
+/* ---------- light theme: paper and dark gold; app mockups stay in dark mode ---------- */
+html[data-theme="light"]{
+  --bg:#f6f0e1; --bg-2:#ece3cc;
+  --ink:#1c160a; --ink-2:#4b402a; --ink-3:#6f6347;
+  --cyan:#94700f; --magenta:#b8860b; --violet:#86662c; --amber:#b06500;
+  --glass:rgba(255,251,241,.66); --glass-strong:rgba(255,250,238,.82);
+  --edge:rgba(60,45,15,.14); --edge-top:rgba(255,255,255,.9);
+  color-scheme:light}
+html[data-theme="light"] :is(.phone,.browser,.idcard,.cert-dlg){
+  --ink:#f7f1e1; --ink-2:#d2c7a8; --ink-3:#9d9172;
+  --cyan:#f7d88c; --magenta:#e6b422; --violet:#c9a45c; --amber:#ffb02e;
+  --glass:rgba(22,19,12,.56); --glass-strong:rgba(14,12,7,.74);
+  --edge:rgba(255,255,255,.09); --edge-top:rgba(255,255,255,.16);
+  color:var(--ink); color-scheme:dark}
+html[data-theme="light"] .glass{box-shadow:0 30px 60px -34px rgba(90,65,20,.32), 0 0 0 1px rgba(60,45,15,.04)}
+html[data-theme="light"] .browser{background:rgba(16,13,7,.95)}
+html[data-theme="light"] .idcard{background:linear-gradient(140deg,#2c2410,#110e07)}
+html[data-theme="light"] .links .ind{background:rgba(60,45,15,.08);box-shadow:inset 0 1px 0 rgba(255,255,255,.7)}
+html[data-theme="light"] :is(.seg,.theme-btn){background:rgba(60,45,15,.07)}
+html[data-theme="light"] .btn-ghost{background:rgba(255,255,255,.6)}
+html[data-theme="light"] .btn-ghost:hover{background:rgba(255,255,255,.85)}
+html[data-theme="light"] .city .sky{background:radial-gradient(80rem 22rem at 50% 78%, rgba(230,180,34,.38), transparent 70%), linear-gradient(#f6f0e1 25%, #f0d79c 78%, #f6f0e1)}
+html[data-theme="light"] .city .far{opacity:.3}
+html[data-theme="light"] .city .scrim{background:linear-gradient(90deg, rgba(246,240,225,.95) 0%, rgba(246,240,225,.62) 45%, rgba(246,240,225,.08) 75%),linear-gradient(transparent 70%, var(--bg))}
+html[data-theme="light"] .sec-head .num{-webkit-text-stroke-color:#b8860b;filter:none}
+html[data-theme="light"] :is(.proj + .proj,.duo){border-top-color:rgba(60,45,15,.12)}
+html[data-theme="light"] .neon{color:rgba(60,45,15,.12)}
+html[data-theme="light"] .neon.lit{color:#1c160a;text-shadow:0 0 16px rgba(230,180,34,.6), 0 0 40px rgba(230,180,34,.35)}
+html[data-theme="light"] .proj h3{text-shadow:0 0 26px rgba(230,180,34,.32)}
+html[data-theme="light"] .tech li{background:rgba(255,255,255,.55)}
+html[data-theme="light"] .netctl{background:rgba(60,45,15,.05)}
+html[data-theme="light"] .netctl .switch .track{background:rgba(60,45,15,.16)}
+html[data-theme="light"] .netctl .switch[aria-checked="true"] .track{background:var(--acc)}
+html[data-theme="light"] .cert-prev{background:radial-gradient(120% 90% at 50% 0%, color-mix(in srgb, var(--acc) 18%, transparent), rgba(60,45,15,.06))}
+@media (max-width:980px){
+  html[data-theme="light"] .city .scrim{background:linear-gradient(rgba(246,240,225,.82), rgba(246,240,225,.6) 50%, var(--bg))}
+}
+@media (prefers-reduced-transparency:reduce){
+  html[data-theme="light"] :is(.glass,.nav){background:#fffaf0}
+}
 </style>
 </head>
 <body>
@@ -441,10 +493,16 @@ footer{margin-top:clamp(5rem,10vw,7rem);padding-top:1.4rem;border-top:1px solid 
     <a href="#stack" data-i18n="nav.st">Stack</a>
     <a href="#contacto" data-i18n="nav.co">Contacto</a>
   </nav>
+  <div class="nav-tools">
   <div class="seg" role="group" aria-label="Idioma / Language">
     <span class="thumb" aria-hidden="true"></span>
     <button type="button" data-lang="es" aria-pressed="true">ES</button>
     <button type="button" data-lang="en" aria-pressed="false">EN</button>
+  </div>
+  <button type="button" class="theme-btn" id="theme-btn" aria-label="Cambiar a modo claro">
+    <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
+    <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.3A8.5 8.5 0 0 1 9.7 3.5a8.5 8.5 0 1 0 10.8 10.8Z"/></svg>
+  </button>
   </div>
   <div class="progress" aria-hidden="true"></div>
 </header>
@@ -679,6 +737,7 @@ footer{margin-top:clamp(5rem,10vw,7rem);padding-top:1.4rem;border-top:1px solid 
           <div><dt data-i18n="tr.es">Español</dt><dd data-i18n="tr.native">Nativo</dd></div>
           <div><dt data-i18n="tr.en">Inglés</dt><dd>C2</dd></div>
           <div><dt data-i18n="tr.fr">Francés</dt><dd data-i18n="tr.basic">Básico, en curso</dd></div>
+          <div><dt data-i18n="tr.ja">Japonés</dt><dd data-i18n="tr.jlvl">Básico</dd></div>
         </dl>
       </div>
       <dialog class="cert-dlg" id="cert-dlg" aria-labelledby="cd-title">
@@ -995,6 +1054,7 @@ footer{margin-top:clamp(5rem,10vw,7rem);padding-top:1.4rem;border-top:1px solid 
       'a.hour':'Aproximadamente {n} personas a las {h}:00.','a.nohour':'Sólo tengo datos de 8:00 a 18:00.',
       'a.prepa':'31 visitas de preparatoria y 81 de universidad.','a.staff':'9 docentes y 7 administrativos.',
       'a.none':'No tengo ese dato. Puedo responder visitas totales, por carrera, por nivel o la afluencia por hora.',
+      'tr.ja':'Japonés','tr.jlvl':'Básico','th.light':'Cambiar a modo claro','th.dark':'Cambiar a modo oscuro',
       'co.p2':'Un formulario web codifica peso, estatura, fecha de nacimiento y edad en un solo código, separados por <strong>00</strong>. Para que el separador no se confunda con los datos, cada 0 viaja como la letra <strong>O</strong>; la app lo parte y lo restaura al leerlo.',
       'dco.aria':'Demo de CODE128',
       'dco.title':'Formulario web',
@@ -1052,6 +1112,7 @@ footer{margin-top:clamp(5rem,10vw,7rem);padding-top:1.4rem;border-top:1px solid 
       'a.hour':'About {n} people at {h}:00.','a.nohour':'I only have data from 8:00 to 18:00.',
       'a.prepa':'31 high-school visits and 81 university visits.','a.staff':'9 teachers and 7 staff.',
       'a.none':'I don’t have that. I can answer total visits, visits by major or level, and traffic by hour.',
+      'tr.ja':'Japanese','tr.jlvl':'Basic','th.light':'Switch to light mode','th.dark':'Switch to dark mode',
       'co.p2':'A web form packs weight, height, birth date and age into a single code, separated by <strong>00</strong>. So the separator can’t be mistaken for data, every 0 travels as the letter <strong>O</strong>; the app splits the code and restores the zeros when it reads it.',
       'dco.aria':'CODE128 demo',
       'dco.title':'Web form',
@@ -1356,8 +1417,27 @@ footer{margin-top:clamp(5rem,10vw,7rem);padding-top:1.4rem;border-top:1px solid 
   dlg.addEventListener('cancel', e => { e.preventDefault(); closeCert(); });
   dlg.addEventListener('click', e => { if (e.target === dlg) closeCert(); });
 
+  /* ================= light / dark ================= */
+  const root = document.documentElement, themeBtn = $('#theme-btn'), metaTheme = $('meta[name="theme-color"]');
+  function themeSync() {
+    const light = root.dataset.theme === 'light';
+    themeBtn.setAttribute('aria-label', t(light ? 'th.dark' : 'th.light'));
+    metaTheme.content = light ? '#f6f0e1' : '#070604';
+  }
+  function setTheme(th, remember) { root.dataset.theme = th; if (remember) store.set('theme', th); themeSync(); }
+  themeBtn.addEventListener('click', () => {
+    const next = root.dataset.theme === 'light' ? 'dark' : 'light';
+    if (!document.startViewTransition || reduce) { setTheme(next, true); return; }
+    const r = themeBtn.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+    const R = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    document.startViewTransition(() => setTheme(next, true)).ready.then(() =>
+      root.animate({ clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${R}px at ${x}px ${y}px)`] },
+                   { duration: 560, easing: 'cubic-bezier(.16,1,.3,1)', pseudoElement: '::view-transition-new(root)' }));
+  });
+  matchMedia('(prefers-color-scheme: light)').addEventListener('change', e => { if (!store.get('theme')) setTheme(e.matches ? 'light' : 'dark', false); });
+
   function syncDemos(first) {
-    coSync(); drawCerts(); drawRecs(); drawDetail(); drawPeople(); drawQueue(); drawNet(false); drawChat(first || !chat.children.length || chat.children.length === 1);
+    themeSync(); coSync(); drawCerts(); drawRecs(); drawDetail(); drawPeople(); drawQueue(); drawNet(false); drawChat(first || !chat.children.length || chat.children.length === 1);
   }
 
   /* ================= reveal + neon ignition ================= */
