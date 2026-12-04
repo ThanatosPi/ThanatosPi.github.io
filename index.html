@@ -165,46 +165,36 @@ h1 .l2{background:linear-gradient(95deg,var(--cyan) 0%,var(--violet) 45%,var(--m
 .link svg{width:1rem;height:1rem;color:var(--acc);transition:transform .3s var(--out)}
 .link:hover svg{transform:translate(3px,-3px)}
 
-/* demo panels */
-.demo{overflow:hidden;box-shadow:0 30px 60px -30px rgba(0,0,0,.85), 0 0 50px -20px color-mix(in srgb, var(--acc) 60%, transparent);
-  border-color:color-mix(in srgb, var(--acc) 22%, transparent)}
-.demo-head{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1rem 1.2rem;border-bottom:1px solid var(--edge)}
-.demo-head strong{font:700 .95rem/1.2 var(--display);letter-spacing:-.01em}
-.demo-note{font-size:.75rem;color:var(--ink-3);text-align:right}
-.reco{width:100%;border-collapse:collapse;font-size:.92rem}
-.reco th{font:600 .7rem/1 var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);text-align:left;padding:.9rem 1.2rem .5rem}
-.reco td{padding:.85rem 1.2rem;border-top:1px solid var(--edge)}
-.act{font-weight:700}
-.act.liq{color:var(--magenta)}.act.ret{color:var(--cyan)}.act.res{color:var(--amber)}
-.range{font-size:.82rem;color:var(--ink-2);white-space:nowrap;font-variant-numeric:tabular-nums}
-.range b{color:var(--ink)}
-.foot{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem 1.2rem;border-top:1px solid var(--edge);background:rgba(0,0,0,.18)}
-.foot p{margin:0;font-size:.9rem;color:var(--ink-2)}
-
-/* switch */
-.switch{appearance:none;border:0;background:none;cursor:pointer;display:inline-flex;align-items:center;gap:.7rem;color:var(--ink);
-  font:650 .92rem/1 var(--body);padding:.35rem;border-radius:.8rem;-webkit-tap-highlight-color:transparent}
-.switch .track{position:relative;width:3.3rem;height:2rem;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid var(--edge);transition:background .3s var(--out), box-shadow .3s}
-.switch .knob{position:absolute;top:2px;left:2px;width:1.7rem;height:1.7rem;border-radius:999px;background:#fff;box-shadow:0 3px 8px rgba(0,0,0,.45);will-change:transform}
-.switch[aria-checked="true"] .track{background:var(--acc);box-shadow:0 0 18px -2px var(--acc)}
-
-/* queue */
-.queue{list-style:none;margin:0;padding:.3rem 0}
-.queue li{display:grid;grid-template-columns:1fr auto;gap:1rem;align-items:center;padding:.85rem 1.2rem;border-top:1px solid var(--edge)}
-.queue li:first-child{border-top:0}
-.queue .what{font-weight:650}
-.queue .what small{display:block;font-weight:400;font-size:.78rem;color:var(--ink-3)}
-.pill{font:650 .74rem/1 var(--body);padding:.45rem .65rem;border-radius:999px;white-space:nowrap;color:var(--ink-2);background:rgba(255,255,255,.06);border:1px solid var(--edge);
-  transition:background .45s var(--out), color .45s, border-color .45s, box-shadow .45s}
-.pill.ok{color:var(--cyan);border-color:rgba(34,228,255,.5);background:rgba(34,228,255,.12);box-shadow:0 0 14px -4px var(--cyan)}
-.net{display:flex;align-items:center;gap:.5rem;font-size:.78rem;color:var(--ink-3)}
-.net i{width:.55rem;height:.55rem;border-radius:50%;background:var(--magenta);box-shadow:0 0 8px var(--magenta);transition:background .4s, box-shadow .4s}
-.net.on i{background:var(--cyan);box-shadow:0 0 8px var(--cyan)}
-.replay{appearance:none;border:1px solid var(--edge);background:rgba(255,255,255,.06);color:var(--ink);cursor:pointer;font:650 .82rem/1 var(--body);padding:.6rem .85rem;border-radius:.6rem;transition:transform .12s ease-out}
-.replay:active{transform:scale(.95)}
+/* code windows: real excerpts from the repositories */
+.code{overflow:hidden;border-color:color-mix(in srgb, var(--acc) 24%, transparent);
+  box-shadow:0 30px 60px -30px rgba(0,0,0,.85), 0 0 50px -22px color-mix(in srgb, var(--acc) 65%, transparent)}
+.code-head{display:flex;align-items:center;gap:1rem;padding:.7rem .8rem .7rem 1.1rem;border-bottom:1px solid var(--edge);background:rgba(0,0,0,.22)}
+.dots{display:flex;gap:.4rem;flex:none}
+.dots i{width:.65rem;height:.65rem;border-radius:50%;background:rgba(255,255,255,.14)}
+.dots i:first-child{background:var(--acc);box-shadow:0 0 8px var(--acc)}
+.tabs{position:relative;display:flex;gap:.2rem;min-width:0;overflow-x:auto;scrollbar-width:none}
+.tabs button{position:relative;z-index:1;appearance:none;border:0;background:none;cursor:pointer;white-space:nowrap;
+  font:600 .8rem/1 var(--body);color:var(--ink-3);padding:.55rem .75rem;border-radius:.55rem;transition:color .2s;-webkit-tap-highlight-color:transparent}
+.tabs button[aria-selected="true"]{color:var(--ink)}
+.tabs button:hover{color:var(--ink)}
+.tab-ind{position:absolute;top:0;left:0;height:100%;width:0;border-radius:.55rem;background:rgba(255,255,255,.08);box-shadow:inset 0 1px 0 rgba(255,255,255,.1);pointer-events:none}
+.pane{animation:paneIn .35s var(--out)}
+@keyframes paneIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.pane pre{margin:0;max-height:24rem;overflow:auto;padding:1rem 0 1.1rem;tab-size:4;
+  font:400 .8rem/1.7 ui-monospace,"SF Mono","Cascadia Code",Consolas,monospace;color:#e6e3f7;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.15) transparent}
+.pane .ln{display:block;position:relative;padding:0 1.2rem 0 3.6rem;white-space:pre}
+.pane .ln::before{content:attr(data-n);position:absolute;left:0;width:2.6rem;text-align:right;color:var(--ink-3);opacity:.55}
+.pane .note{margin:0;padding:.85rem 1.2rem;font-size:.88rem;line-height:1.5;color:var(--ink-2);border-top:1px solid var(--edge)}
+.pane .note::before{content:"";display:inline-block;width:.45rem;height:.45rem;border-radius:2px;margin-right:.55rem;vertical-align:.1em;background:var(--acc);box-shadow:0 0 8px var(--acc)}
+.tk-k{color:#ff7ae6}.tk-s{color:#ffc56b}.tk-n{color:#b9a8ff}.tk-c{color:#7f79a8;font-style:italic}.tk-t{color:#7fe3ff}.tk-a{color:#ffb02e}
+.code-foot{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.75rem 1.2rem;border-top:1px solid var(--edge);background:rgba(0,0,0,.22);font-size:.75rem;color:var(--ink-3)}
+.code-foot .path{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:ui-monospace,"SF Mono",Consolas,monospace;direction:rtl;text-align:left}
+.src-link{color:var(--acc);font-weight:650;text-decoration:none;white-space:nowrap}
+.src-link:hover{text-decoration:underline}
+.src-note{white-space:nowrap}
 
 /* duo cards */
-.duo{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:1.25rem;padding-top:clamp(2.5rem,5vw,4rem);border-top:1px solid rgba(255,255,255,.06)}
+.duo{display:grid;grid-template-columns:minmax(0,1fr);gap:1.25rem;padding-top:clamp(2.5rem,5vw,4rem);border-top:1px solid rgba(255,255,255,.06)}
 .card{padding:clamp(1.5rem,3vw,2.2rem);border-color:color-mix(in srgb, var(--acc) 22%, transparent);
   box-shadow:0 30px 60px -30px rgba(0,0,0,.85), inset 0 1px 0 color-mix(in srgb, var(--acc) 40%, transparent)}
 .card h3{font-size:clamp(1.6rem,3vw,2.2rem)}
@@ -269,8 +259,7 @@ footer{margin-top:clamp(5rem,10vw,7rem);padding-top:1.4rem;border-top:1px solid 
 @media (max-width:520px){
   body{font-size:1rem}
   .stack{grid-template-columns:1fr}
-  .reco th:nth-child(3),.reco td:nth-child(3){display:none}
-  .foot{flex-direction:column;align-items:stretch}
+  .pane pre{font-size:.72rem}
   .extra dl{grid-template-columns:1fr;gap:.15rem}
   .extra dd{margin-bottom:.7rem}
   .sec-head{grid-template-columns:1fr}
@@ -371,22 +360,35 @@ footer{margin-top:clamp(5rem,10vw,7rem);padding-top:1.4rem;border-top:1px solid 
           <a class="link" href="https://github.com/ThanatosPi/anaquel" target="_blank" rel="noopener"><span data-i18n="an.repo">Ver el repositorio</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
         </div>
-        <div class="glass demo rv">
-          <div class="demo-head"><strong data-i18n="an.demo">Recomendaciones de esta noche</strong><span class="demo-note" data-i18n="demo.sample">datos de ejemplo</span></div>
-          <table class="reco">
-            <thead><tr><th data-i18n="an.th1">Producto</th><th data-i18n="an.th2">Acción</th><th data-i18n="an.th3">Precio · mín &lt; prop &lt; orig</th></tr></thead>
-            <tbody>
-              <tr><td data-i18n="an.r1">Café molido 500 g</td><td class="act liq" data-i18n="an.liq">Liquidar</td><td class="range">$89 &lt; <b>$104</b> &lt; $129</td></tr>
-              <tr><td data-i18n="an.r2">Galletas surtidas</td><td class="act ret" data-i18n="an.ret">Retener</td><td class="range">—</td></tr>
-              <tr><td data-i18n="an.r3">Atún en agua</td><td class="act res" data-i18n="an.res">Resurtir</td><td class="range">—</td></tr>
-            </tbody>
-          </table>
-          <div class="foot">
-            <p id="approve-state" aria-live="polite">Esperando autorización del dueño.</p>
-            <button type="button" class="switch" role="switch" aria-checked="false" id="approve-btn">
-              <span data-i18n="an.btn">Autorizar</span><span class="track" aria-hidden="true"><span class="knob"></span></span>
-            </button>
+        <div class="glass code rv" data-code>
+          <div class="code-head">
+            <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <div class="tabs" role="tablist" aria-label="Archivos" data-i18n-aria="code.files"><span class="tab-ind" aria-hidden="true"></span>
+              <button type="button" role="tab">PriceScale.kt</button>
+              <button type="button" role="tab">DecisionRulesTest.kt</button>
+            </div>
           </div>
+          <div class="pane" role="tabpanel" data-path="app/mobile/src/main/java/mx/anaquel/app/ui/PriceScale.kt" data-start="8" data-note="an.c1"><script type="text/plain">/**
+ * Geometría del control de precio. Ningún precio que devuelve iguala el mínimo ni el original
+ * (BIT-003); los escalones son los de 10 % que caben estrictamente en el rango (BIT-011).
+ */
+class PriceScale(quote: PriceQuote) {
+    private val half = BigDecimal("0.50")
+    val min: BigDecimal = quote.minimum
+    val max: BigDecimal = quote.original
+    val steps: List<BigDecimal> = (1..9)
+        .map { k -> max.multiply(BigDecimal(10 - k)).divide(BigDecimal.TEN, 2, RoundingMode.HALF_UP) }
+        .filter { it > min && it < max }</script></div>
+          <div class="pane" role="tabpanel" data-path="app/mobile/src/test/java/mx/anaquel/app/DecisionRulesTest.kt" data-start="15" data-note="an.c2" hidden><script type="text/plain">    @Test fun bothPriceBoundariesAreStrict() {
+        val quote = rec.quote!!
+        assertFalse(DecisionRules.validPrice(quote.minimum, quote))
+        assertFalse(DecisionRules.validPrice(quote.original, quote))
+        assertFalse(DecisionRules.validPrice("43.39".toBigDecimal(), quote))
+        assertFalse(DecisionRules.validPrice("95.01".toBigDecimal(), quote))
+        assertTrue(DecisionRules.validPrice("43.41".toBigDecimal(), quote))
+        assertTrue(DecisionRules.validPrice("94.99".toBigDecimal(), quote))
+    }</script></div>
+          <div class="code-foot"><span class="path"></span><a class="src-link" href="https://github.com/ThanatosPi/anaquel" target="_blank" rel="noopener" data-i18n="code.public">Repositorio público</a></div>
         </div>
       </article>
 
@@ -400,27 +402,118 @@ footer{margin-top:clamp(5rem,10vw,7rem);padding-top:1.4rem;border-top:1px solid 
           <p data-i18n="re.p3">Diseñé e impartí el taller (3 horas diarias) y construí la app que lo sostiene. 49 pruebas instrumentadas.</p>
           <ul class="tech" aria-label="Tecnologías"><li>Kotlin</li><li>Jetpack Compose</li><li>Room + SQLCipher</li><li>Drive / Sheets API</li><li>OAuth</li></ul>
         </div>
-        <div class="glass demo rv" id="queue-demo">
-          <div class="demo-head"><strong data-i18n="re.demo">Cola de sincronización</strong><span class="net" id="net"><i></i><span>sin red</span></span></div>
-          <ul class="queue">
-            <li><span class="what" data-i18n-html="re.q1">Asistencia del día<small>Room + SQLCipher</small></span><span class="pill">en cola</span></li>
-            <li><span class="what" data-i18n-html="re.q2">Evidencia fotográfica<small>Google Drive</small></span><span class="pill">en cola</span></li>
-            <li><span class="what" data-i18n-html="re.q3">Bitácora<small>Google Sheets</small></span><span class="pill">en cola</span></li>
-          </ul>
-          <div class="foot"><p data-i18n="re.note">Simulación del comportamiento real de la app.</p><button type="button" class="replay" id="replay" data-i18n="re.replay">Repetir</button></div>
+        <div class="glass code rv" data-code>
+          <div class="code-head">
+            <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <div class="tabs" role="tablist" aria-label="Archivos" data-i18n-aria="code.files"><span class="tab-ind" aria-hidden="true"></span>
+              <button type="button" role="tab">Sincronizador.kt</button>
+              <button type="button" role="tab">AppDatabase.kt</button>
+            </div>
+          </div>
+          <div class="pane" role="tabpanel" data-path="app/src/main/java/mx/ulsaneza/registrois/sync/Sincronizador.kt" data-start="35" data-note="re.c1"><script type="text/plain">/** Encola y dispara la subida. La UI no habla con WorkManager directamente. */
+class Sincronizador(private val context: Context) {
+
+    fun pedirSincronizacion() {
+        val trabajo = OneTimeWorkRequestBuilder<TrabajadorSubida>()
+            .setConstraints(
+                Constraints.Builder()
+                    .setRequiredNetworkType(NetworkType.CONNECTED)
+                    .build()
+            )
+            .build()
+        WorkManager.getInstance(context)
+            // KEEP, no REPLACE: REPLACE cancela la subida que va a medias, y si la mata justo
+            // después de que el archivo llegó a Drive pero antes de marcarlo, se vuelve a subir.
+            // Así se llenó de duplicados la carpeta del 30 de agosto.
+            .enqueueUniqueWork(TRABAJO, ExistingWorkPolicy.KEEP, trabajo)
+    }</script></div>
+          <div class="pane" role="tabpanel" data-path="app/src/main/java/mx/ulsaneza/registrois/data/AppDatabase.kt" data-start="110" data-note="re.c2" hidden><script type="text/plain">/**
+ * La contraseña de la base. Se genera una sola vez al azar y se guarda en unas preferencias
+ * cifradas con la llave del Keystore del teléfono, que no sale del hardware.
+ *
+ * Esto protege los datos en reposo: si le sacan el almacenamiento al celular, el archivo de la
+ * base no se puede leer. No protege contra alguien que agarre el teléfono desbloqueado; para
+ * eso está el bloqueo con huella, que por ahora viene apagado.
+ */
+private object Llave {
+    private const val PREFS = "registrois_llave"
+    private const val CLAVE = "passphrase"
+
+    fun obtener(context: Context): ByteArray {
+        val master = MasterKey.Builder(context)
+            .setKeyScheme(MasterKey.KeyScheme.AES256_GCM)
+            .build()
+        val prefs = EncryptedSharedPreferences.create(
+            context,
+            PREFS,
+            master,
+            EncryptedSharedPreferences.PrefKeyEncryptionScheme.AES256_SIV,
+            EncryptedSharedPreferences.PrefValueEncryptionScheme.AES256_GCM,
+        )
+        prefs.getString(CLAVE, null)?.let { return it.toByteArray() }
+
+        val bytes = ByteArray(32).also { SecureRandom().nextBytes(it) }
+        val texto = bytes.joinToString("") { "%02x".format(it) }
+        prefs.edit().putString(CLAVE, texto).apply()
+        return texto.toByteArray()
+    }
+}</script></div>
+          <div class="code-foot"><span class="path"></span><span class="src-note" data-i18n="code.private">Repositorio privado · extracto</span></div>
         </div>
       </article>
 
-      <!-- Biblioteca + CODE128 -->
-      <div class="duo">
-        <article class="glass card prose rv" style="--acc:var(--violet)" id="biblioteca">
+      <!-- Biblioteca -->
+      <article class="proj" style="--acc:var(--violet)" id="biblioteca">
+        <div class="proj-text prose rv">
           <p class="meta" data-i18n="bi.sub">Registro de visitantes · Universidad La Salle · 2025–2026</p>
           <h3 data-i18n="bi.title">Biblioteca</h3>
           <p data-i18n="bi.p1">Un sistema web en uso real para registrar y analizar las visitas a la biblioteca de la universidad.</p>
           <p data-i18n="bi.p2">Backend por capas en Express 5 sobre SQL Server, y un panel con filtros, estadísticas y exportación a PDF y Excel.</p>
           <p data-i18n="bi.p3">Un asistente responde preguntas sobre los datos reales con Google Gemini; si no hay red o API key, un motor de reglas local contesta en su lugar.</p>
           <ul class="tech" aria-label="Tecnologías"><li>React 19</li><li>Vite</li><li>Node.js</li><li>Express 5</li><li>SQL Server</li><li>Gemini API</li></ul>
-        </article>
+        </div>
+        <div class="glass code rv" data-code>
+          <div class="code-head">
+            <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <div class="tabs" role="tablist" aria-label="Archivos" data-i18n-aria="code.files"><span class="tab-ind" aria-hidden="true"></span>
+              <button type="button" role="tab">chatService.js</button>
+            </div>
+          </div>
+          <div class="pane" role="tabpanel" data-path="server/business/services/chatService.js" data-start="40" data-note="bi.c1"><script type="text/plain">export async function responder(pregunta, contexto) {
+    const apiKey = process.env.GEMINI_API_KEY;
+    if (!apiKey) {
+        return { disponible: false };
+    }
+
+    const prompt = construirPrompt(pregunta, contexto);
+    const body = {
+        contents: [{ parts: [{ text: prompt }] }],
+        generationConfig: {
+            temperature: 0.2,
+            maxOutputTokens: 512,
+            // gemini-2.5-flash usa "thinking" por defecto y consume tokens de salida;
+            // lo desactivamos para respuestas cortas y completas.
+            thinkingConfig: { thinkingBudget: 0 }
+        }
+    };
+
+    const { data } = await axios.post(`${GEMINI_URL}?key=${apiKey}`, body, {
+        headers: { 'Content-Type': 'application/json' },
+        timeout: 20000
+    });
+
+    const texto = data?.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
+    if (!texto) {
+        throw new Error('Gemini no devolvió texto');
+    }
+    return { disponible: true, respuesta: texto };
+}</script></div>
+          <div class="code-foot"><span class="path"></span><span class="src-note" data-i18n="code.private">Repositorio privado · extracto</span></div>
+        </div>
+      </article>
+
+      <!-- CODE128 -->
+      <div class="duo">
         <article class="glass card prose rv" style="--acc:var(--magenta)" id="code128">
           <p class="meta">iOS · Android · 2025–2026</p>
           <h3 data-i18n="co.title">Escáner CODE128</h3>
@@ -451,9 +544,10 @@ footer{margin-top:clamp(5rem,10vw,7rem);padding-top:1.4rem;border-top:1px solid 
       </div>
       <div class="extra">
         <div class="glass rv">
-          <h3 data-i18n="tr.cert">Certificaciones 2026</h3>
+          <h3 data-i18n="tr.cert">Certificaciones</h3>
           <dl>
-            <dt>Oracle Academy</dt><dd>Database Foundations</dd>
+            <dt>Oracle</dt><dd>Agentic AI Certified Foundations Associate (2026) · Oracle Data Platform 2025 Certified Foundations Associate · Oracle Cloud Infrastructure 2025 Certified Foundations Associate</dd>
+            <dt>Oracle Academy</dt><dd>Database Foundations (2026)</dd>
             <dt>Anthropic</dt><dd>Claude Code in Action · Claude Platform 101 · Claude Code 101 · Claude 101 · Introduction to Claude Cowork</dd>
             <dt>IBM</dt><dd>Data Analytics for Machine Learning · Machine Learning Methods and Tools</dd>
             <dt>Google</dt><dd data-i18n="tr.google">Certificación de Gemini para estudiantes (K12 y universitarios)</dd>
@@ -557,7 +651,13 @@ footer{margin-top:clamp(5rem,10vw,7rem);padding-top:1.4rem;border-top:1px solid 
       'bi.p3':'Un asistente responde preguntas sobre los datos reales con Google Gemini; si no hay red o API key, un motor de reglas local contesta en su lugar.',
       'co.title':'Escáner CODE128','co.p1':'La misma app nativa dos veces, con las mismas funciones: lectura de códigos CODE128 con la cámara, decodificación de un formato propio y registro persistente.',
       'st.title':'Stack','st.sub':'Lo que uso, por área.','ln.d7':'Modelado relacional','ln.w6':'APIs REST','ln.i1':'Agentes de IA','ln.i4':'Respaldos deterministas',
-      'tr.cert':'Certificaciones 2026','tr.google':'Certificación de Gemini para estudiantes (K12 y universitarios)','tr.lang':'Idiomas','tr.es':'Español','tr.native':'Nativo','tr.en':'Inglés','tr.fr':'Francés','tr.basic':'Básico, en curso',
+      'code.files':'Archivos','code.public':'Repositorio público','code.private':'Código no publicado · extracto',
+      'an.c1':'El control de precio sólo ofrece escalones de 10 % que caen estrictamente entre el mínimo y el original.',
+      'an.c2':'La prueba fija la regla: ni el mínimo ni el original son precios válidos; un centavo hacia adentro, sí.',
+      're.c1':'Cada envío espera a que haya red. KEEP evita que un archivo se suba dos veces: así se corrigió un día con duplicados reales.',
+      're.c2':'La contraseña de la base cifrada se genera una sola vez y se guarda protegida por el Keystore del teléfono.',
+      'bi.c1':'Sin API key el servicio responde «no disponible», y el panel contesta con su motor de reglas local.',
+      'tr.cert':'Certificaciones','tr.google':'Certificación de Gemini para estudiantes (K12 y universitarios)','tr.lang':'Idiomas','tr.es':'Español','tr.native':'Nativo','tr.en':'Inglés','tr.fr':'Francés','tr.basic':'Básico, en curso',
       'co.h':'Hablemos','co.lead':'Si algo de esto le sirve a tu equipo, escríbeme.','co.li':'Escríbeme en LinkedIn','foot':'Hecho a mano en HTML, CSS y JavaScript.'
     },
     en: {
@@ -586,7 +686,13 @@ footer{margin-top:clamp(5rem,10vw,7rem);padding-top:1.4rem;border-top:1px solid 
       'bi.p3':'An assistant answers questions about the real data with Google Gemini; with no network or API key, a local rules engine answers instead.',
       'co.title':'CODE128 Scanner','co.p1':'The same native app twice, with the same features: camera-based CODE128 scanning, decoding of a custom data format and persistent storage.',
       'st.title':'Stack','st.sub':'What I use, by area.','ln.d7':'Relational modeling','ln.w6':'REST APIs','ln.i1':'AI agents','ln.i4':'Deterministic fallbacks',
-      'tr.cert':'Certifications 2026','tr.google':'Gemini certification for students (K12 and university)','tr.lang':'Languages','tr.es':'Spanish','tr.native':'Native','tr.en':'English','tr.fr':'French','tr.basic':'Basic, in progress',
+      'code.files':'Files','code.public':'Public repository','code.private':'Unpublished code · excerpt',
+      'an.c1':'The price control only offers 10 % steps that fall strictly between the minimum and the original.',
+      'an.c2':'The test pins the rule down: neither the minimum nor the original is a valid price; one cent inside, it is.',
+      're.c1':'Every upload waits for a network. KEEP stops a file from being uploaded twice: that is how a day of real duplicates got fixed.',
+      're.c2':'The encrypted database’s password is generated once and kept protected by the phone’s Keystore.',
+      'bi.c1':'With no API key the service answers “unavailable”, and the dashboard replies with its local rules engine.',
+      'tr.cert':'Certifications','tr.google':'Gemini certification for students (K12 and university)','tr.lang':'Languages','tr.es':'Spanish','tr.native':'Native','tr.en':'English','tr.fr':'French','tr.basic':'Basic, in progress',
       'co.h':'Let’s talk','co.lead':'If any of this could help your team, get in touch.','co.li':'Message me on LinkedIn','foot':'Handmade in HTML, CSS and JavaScript.'
     }
   };
@@ -607,7 +713,7 @@ footer{margin-top:clamp(5rem,10vw,7rem);padding-top:1.4rem;border-top:1px solid 
     $$('[data-i18n]').forEach(el => { const v = T[lang][el.dataset.i18n]; if (v != null) el.textContent = v; });
     $$('[data-i18n-html]').forEach(el => { const v = T[lang][el.dataset.i18nHtml]; if (v != null) el.innerHTML = v; });
     $$('[data-i18n-aria]').forEach(el => el.setAttribute('aria-label', T[lang][el.dataset.i18nAria]));
-    syncApprove(); syncQueue(); placeThumb(animate); placeInd(animate);
+    syncCode(); placeThumb(animate); placeInd(animate);
   }
   segBtns.forEach(b => b.addEventListener('click', () => { if (b.dataset.lang !== lang) apply(b.dataset.lang, true); }));
 
@@ -723,33 +829,65 @@ footer{margin-top:clamp(5rem,10vw,7rem);padding-top:1.4rem;border-top:1px solid 
   }
   let sraf = 0;
   addEventListener('scroll', () => { if (!sraf) sraf = requestAnimationFrame(() => { sraf = 0; onScroll(); }); }, { passive: true });
-  addEventListener('resize', () => { placeThumb(false); placeInd(false); onScroll(); });
+  addEventListener('resize', () => { placeThumb(false); placeInd(false); onScroll(); codeWins.forEach(c => c.relayout()); });
 
-  /* ================= Anaquel approve switch ================= */
-  const abtn = $('#approve-btn'), astate = $('#approve-state'), knob = $('#approve-btn .knob');
-  const knobX = new Spring(0, v => knob.style.transform = `translateX(${v}px)`);
-  function syncApprove(animate) {
-    const on = abtn.getAttribute('aria-checked') === 'true';
-    astate.textContent = T[lang][on ? 'an.done' : 'an.wait'];
-    const travel = abtn.querySelector('.track').clientWidth - knob.offsetWidth - 4;
-    animate ? knobX.to(on ? travel : 0, { damping: 0.82, response: 0.3 }) : knobX.set(on ? travel : 0);
+  /* ================= code windows: real excerpts, real line numbers ================= */
+  const KW = new Set('class object interface val var fun private internal public const return if else when for while in is as try catch finally throw override suspend companion import package export async await function new true false null let const this super'.split(' '));
+  const esc = t => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const TOK = /(\/\/[^\n]*|\/\*[\s\S]*?\*\/)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)|(@[A-Za-z]+)|\b(\d+(?:\.\d+)?)\b|\b([A-Za-z_]\w*)\b/g;
+  function highlight(src) {
+    let out = '', last = 0, m;
+    TOK.lastIndex = 0;
+    while ((m = TOK.exec(src))) {
+      out += esc(src.slice(last, m.index)); last = TOK.lastIndex;
+      const [t, com, str, ann, num, word] = m;
+      if (com) out += com.split('\n').map(l => `<span class="tk-c">${esc(l)}</span>`).join('\n');
+      else if (str) out += `<span class="tk-s">${esc(str)}</span>`;
+      else if (ann) out += `<span class="tk-a">${ann}</span>`;
+      else if (num) out += `<span class="tk-n">${num}</span>`;
+      else if (KW.has(word)) out += `<span class="tk-k">${word}</span>`;
+      else if (/^[A-Z][a-z]/.test(word)) out += `<span class="tk-t">${word}</span>`;
+      else out += word;
+    }
+    return out + esc(src.slice(last));
   }
-  abtn.addEventListener('click', () => { abtn.setAttribute('aria-checked', String(abtn.getAttribute('aria-checked') !== 'true')); syncApprove(true); });
-
-  /* ================= Registro sync queue ================= */
-  const pills = $$('#queue-demo .pill'), net = $('#net');
-  let synced = 0, timers = [];
-  function syncQueue() {
-    pills.forEach((p, i) => { p.textContent = T[lang][i < synced ? 're.synced' : 're.queued']; p.classList.toggle('ok', i < synced); });
-    net.classList.toggle('on', synced > 0);
-    net.querySelector('span').textContent = T[lang][synced > 0 ? 're.on' : 're.off'];
+  function dedent(src) {
+    const lines = src.replace(/\s+$/, '').split('\n');
+    const pad = Math.min(...lines.filter(l => l.trim()).map(l => l.match(/^ */)[0].length));
+    return lines.map(l => l.slice(pad)).join('\n');
   }
-  function playQueue() {
-    timers.forEach(clearTimeout); timers = []; synced = 0; syncQueue();
-    if (reduce) { synced = pills.length; syncQueue(); return; }
-    timers.push(setTimeout(() => pills.forEach((_, i) => timers.push(setTimeout(() => { synced = i + 1; syncQueue(); }, 300 + i * 650))), 1300));
-  }
-  $('#replay').addEventListener('click', playQueue);
+  const codeWins = $$('[data-code]').map(win => {
+    const tabs = $$('[role=tab]', win), panes = $$('.pane', win), ind = $('.tab-ind', win), path = $('.code-foot .path', win);
+    const uid = Math.random().toString(36).slice(2, 7);
+    panes.forEach((pane, i) => {
+      const raw = $('script', pane).textContent, start = +pane.dataset.start || 1;
+      const html = highlight(dedent(raw)).split('\n').map((l, j) => `<span class="ln" data-n="${start + j}">${l || ' '}</span>`).join('');
+      pane.insertAdjacentHTML('beforeend', `<pre tabindex="0"><code>${html}</code></pre><p class="note"></p>`);
+      pane.id = `p-${uid}-${i}`; tabs[i].id = `t-${uid}-${i}`;
+      pane.setAttribute('aria-labelledby', tabs[i].id); tabs[i].setAttribute('aria-controls', pane.id);
+    });
+    const x = new Spring(0, v => ind.style.transform = `translateX(${v}px)`), w = new Spring(0, v => ind.style.width = v + 'px');
+    let cur = 0;
+    function show(i, animate) {
+      cur = i;
+      tabs.forEach((t, j) => { t.setAttribute('aria-selected', String(j === i)); t.tabIndex = j === i ? 0 : -1; });
+      panes.forEach((p, j) => p.hidden = j !== i);
+      path.textContent = panes[i].dataset.path; path.title = panes[i].dataset.path;
+      const t = tabs[i], opt = { damping: 1, response: 0.32 };
+      if (animate) { x.to(t.offsetLeft, opt); w.to(t.offsetWidth, opt); } else { x.set(t.offsetLeft); w.set(t.offsetWidth); }
+    }
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => { if (i !== cur) show(i, true); });
+      t.addEventListener('keydown', e => {
+        const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+        if (!d) return; e.preventDefault();
+        const n = (cur + d + tabs.length) % tabs.length; show(n, true); tabs[n].focus();
+      });
+    });
+    show(0, false);
+    return { notes: () => panes.forEach(p => $('.note', p).textContent = T[lang][p.dataset.note] || ''), relayout: () => show(cur, false) };
+  });
+  function syncCode() { codeWins.forEach(c => c.notes()); }
 
   /* ================= reveal + neon ignition ================= */
   const neon = $('#neon');
@@ -758,13 +896,12 @@ footer{margin-top:clamp(5rem,10vw,7rem);padding-top:1.4rem;border-top:1px solid 
     io.unobserve(e.target);
     if (e.target === neon) { neon.classList.add('lit', 'anim'); return; }
     e.target.classList.add('in');
-    if (e.target.id === 'queue-demo') playQueue();
   }), { rootMargin: '0px 0px -12% 0px' });
   $$('.rv').forEach(el => io.observe(el)); io.observe(neon);
 
   apply(lang, false);
   onScroll();
-  (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => { placeThumb(false); placeInd(false); syncApprove(false); });
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => { placeThumb(false); placeInd(false); codeWins.forEach(c => c.relayout()); });
 })();
 </script>
 </body>
